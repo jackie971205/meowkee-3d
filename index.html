@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.5.14</title>
+<title>喵記茶餐廳 3D · 街坊小店 0.5.15</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a180e;font-family:'PingFang TC','PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif}
@@ -701,6 +701,72 @@ body:has(#upgradePanel.show,#card.show,#mk-views:not([hidden]),dialog[open]) #mk
 #mk-stale::backdrop{background:#142e26ab}
 #mk-stale h2{color:#125e4e;font-size:20px;margin:0}
 #mk-stale button{display:block;width:100%;background:#116552;color:#fff;font-size:16px;font-weight:700;border:none;border-radius:12px;padding:13px}
+</style><style>#mk-help{
+ position:fixed;top:calc(61px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:9;
+ display:grid;place-items:center;gap:2px;pointer-events:auto;touch-action:manipulation;min-height:46px;width:50px;padding:4px;
+ border-radius:14px;border:1px solid #fff1c9;background:#ffde91;color:#503822;
+ font:750 12px/1.2 system-ui;box-shadow:0 2px 7px #0003;cursor:pointer
+}
+#mk-help svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+body:has(#upgradePanel.show,#card.show) #mk-help,.mk-case-open #mk-help{display:none}
+body:not(:has(#mk-home)) #mk-help{top:calc(8px + env(safe-area-inset-top))}
+#upgradePanel #upHead .mh-sub,#mk-layout header .mh-sub,#mk-chain header .mh-sub{
+ margin:0 0 0 auto;box-sizing:border-box;flex:none;min-width:36px;width:36px;height:36px;min-height:36px;
+ border:1px solid #ffffff70;background:#ffffff12;color:#ffdf95;padding:0;border-radius:50%;box-shadow:none;font:800 19px/1 system-ui
+}
+#mk-chain header>div{flex:1;min-width:0}
+#mk-chain header small{letter-spacing:0}
+#mk-book,#menu-manual{
+ margin:auto;width:min(466px,95vw);max-width:96vw;height:min(680px,90dvh);
+ max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ overflow:hidden;overscroll-behavior:contain;border:0;border-radius:21px;padding:0;
+ color:#422f24;background:#fff9eb;box-shadow:0 18px 54px #0005;text-align:left;
+ font:500 15px/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;letter-spacing:normal
+}
+.mk-book[open],.mk-book .mk-manual{display:flex;flex-direction:column}
+.mk-book::backdrop{background:#092d26b8}
+.mk-book *{box-sizing:border-box}
+.mk-book [hidden]{display:none!important}
+.mk-book header{display:flex;align-items:center;justify-content:space-between;background:#125c4d;color:#fff5d5;padding:11px 16px;flex-shrink:0}
+.mk-book header h2,#mk-demo-intro .mk-book h2{font-size:18px;line-height:1.25;color:inherit;margin:0;font-weight:800}
+.mk-book button{font:inherit;font-weight:730;color:#165843;min-height:38px;border:0;box-shadow:none;padding:6px 10px;background:#e7efdf;cursor:pointer;border-radius:10px;touch-action:manipulation}
+#mk-help-close,#menu-manual #manual-back{font-size:14px;line-height:1.3;padding:6px 12px;background:#fff2ca;color:#204938}
+.mk-book .mk-manual{min-height:0;flex:auto}
+.mk-book .mh-tools{padding:12px 15px 10px;border-bottom:1px solid #e6d4b2}
+.mk-book input{appearance:none;border:1px solid #d7c8a9;border-radius:12px;background:#fffdf7;color:#3b322c;font:500 16px/1.35 system-ui;padding:9px 12px;width:100%;user-select:text;-webkit-user-select:text;touch-action:auto}
+.mk-book input::placeholder{color:#856c53;font-size:14px}
+.mk-book :focus-visible{outline:3px solid #da8b28;outline-offset:1px}
+.mk-book .mh-tools nav,#mk-demo-intro .mh-tools nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:9px 0 0}
+.mk-book nav button{font-size:14px;padding:4px 0;margin:0;background:#f6edda;color:#67472d}
+.mk-book nav button[aria-pressed=true]{background:#146451;color:white}
+.mk-book .mh-list{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:12px 16px 24px;min-height:0}
+.mk-book aside{background:#fff0c7;border-left:4px solid #dfa654;padding:11px 13px;border-radius:12px;color:#684120;margin-bottom:13px}
+.mk-book aside b{display:block;font-size:16px;color:#743c12}
+.mk-book aside p{font-size:14px;margin:3px 0 0;line-height:1.55}
+.mk-book small{display:block;font-size:13px;color:#835738;font-weight:750;padding:2px 0 6px}
+.mk-book details+details{border-top:1px dashed #dcccad}
+.mk-book summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;cursor:pointer;list-style:none;gap:10px;color:#115643;font-weight:750;font-size:15px;padding:10px 0;line-height:1.45}
+.mk-book summary::-webkit-details-marker{display:none}
+.mk-book summary::after{content:'+';flex:none;font:600 21px/1 system-ui;color:#9b6028}
+.mk-book details[open] summary::after{content:'−'}
+.mk-book details p{margin:0 0 14px;font-size:15px;line-height:1.65}
+@media(max-width:360px),(max-height:540px){
+ .mk-book .mh-tools{padding:7px 9px}
+ .mk-book nav button{font-size:13px;min-height:34px}
+ .mk-book header{padding:6px 12px}
+ .mk-book .mh-list{padding:8px 12px 16px}
+ .mk-book .mh-tools nav,#mk-demo-intro .mh-tools nav{margin-top:6px}
+ .mk-book header h2,#mk-demo-intro .mk-book h2{font-size:16px}
+ .mk-book summary{font-size:14px}
+}
+@media(max-height:450px){
+ #mk-book,#menu-manual{height:96dvh;width:min(590px,96vw)}
+ .mk-book .mh-tools{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:8px}
+ .mk-book .mh-tools nav,#mk-demo-intro .mh-tools nav{margin:0}
+ .mk-book input{padding:6px 8px}
+}
+
+#mk-cases header #mc-help{flex:none;width:38px;height:38px;min-height:38px;margin:0 7px 0 auto;background:#fff1c7;color:#145344;border-radius:50%;font-size:18px;padding:0}
 </style><style>#hint,#decorPanel,.mk-starter #goalPill,.mk-starter #manageBadge,.mk-starter #upgradeBadge{display:none!important}
 #mk-coach,#mk-layout{font-family:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.38;letter-spacing:0;color:#503522;font-size:14px;text-align:left;box-sizing:border-box}
 #mk-coach *,#mk-layout *{box-sizing:border-box}
@@ -802,9 +868,6 @@ body:not(.mk-starter) #toast{top:calc(87px + env(safe-area-inset-top));max-width
  body.mk-guided #mk-coach b{font-size:15px}
 }
 
-#mk-chain .mk-manual details+details{border-top:1px dashed #dacbb3}
-#mk-chain .mk-manual summary{color:#125944;font-size:16px;padding:13px 0;cursor:pointer;font-weight:800}
-#mk-chain .mk-manual p{font-size:15px;line-height:1.65;margin:0 0 13px}
 </style><link rel="stylesheet" href="./menu-a73004a49882.css"><style>body.mk-case-open>:is(.bar,.hud,.badge,#toast,#mk-tickets,#card,#mk-coach,#mk-views,#mk-pot,#hint){display:none!important}
 #mk-cases{position:fixed;inset:0;pointer-events:none;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));font:600 15px/1.35 system-ui,"PingFang HK",sans-serif;color:#244a3c}
 #mk-cases>*{box-sizing:border-box;width:min(100%,390px);box-shadow:0 4px 16px #3e2b1526;border-radius:18px}
@@ -998,13 +1061,6 @@ html[data-mode=menu] body>:not(#mk-demo-intro),html:not([data-mode=menu]) #mk-de
 #mk-games :is(a,summary):active{transform:translateY(1px)}
 #menu-note{font-size:12px;color:#735639;text-align:center;margin:13px 0 2px;line-height:1.5}
 
-#menu-manual{border:0;width:min(410px,94vw);max-width:96vw;max-height:86dvh;padding:0;border-radius:20px;background:#fff8e7;color:#403225;box-shadow:0 18px 54px #0004}
-#menu-manual::backdrop{background:#0b281fbb}
-#menu-manual header{position:sticky;top:0;padding:10px 15px;background:#125b4d;color:white}
-#menu-manual .mk-manual{padding:5px 16px 12px;text-align:left}
-#menu-manual details+details{border-top:1px dashed #dccdb1}
-#menu-manual summary{padding:13px 0;color:#125846;font-size:16px;font-weight:750;cursor:pointer}
-#menu-manual p{margin:0 0 13px;line-height:1.6;font-size:15px}
 @media(max-height:740px){
  #mk-demo-intro .title{padding:8px 0}
  #mk-demo-intro .stars{display:none}
@@ -1039,7 +1095,9 @@ html[data-mode=menu] body>:not(#mk-demo-intro),html:not([data-mode=menu]) #mk-de
 .mk-case-open #mk-home,body:has(#upgradePanel.show,#card.show) #mk-home{display:none}
 .hud:has(#mk-flow){max-width:calc(100vw - 74px - env(safe-area-inset-left) - env(safe-area-inset-right))}
 </style><script>
-window.mkSlot=['story','duo','learn','dining','cases','guide'].includes(new URLSearchParams(location.search).get('play'))?new URLSearchParams(location.search).get('play'):'menu';
+const mkRequested=new URLSearchParams(location.search).get('play');
+window.mkSlot=mkRequested==='guide'?'story':['story','duo','learn','dining','cases'].includes(mkRequested)?mkRequested:'menu';
+if(mkRequested==='guide')try{const u=new URL(location.href);u.searchParams.set('play','story');history.replaceState(null,'',u)}catch{}
 document.documentElement.dataset.mode=window.mkSlot;
 </script></head><body><section id="mk-demo-intro" aria-label="主選單">
 <div class="board">
@@ -1082,18 +1140,13 @@ document.documentElement.dataset.mode=window.mkSlot;
 </svg>
 </div>
 <div class="select">
-<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.14</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>玩法手冊</button></div>
+<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.15</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>幫助</button></div>
 <nav id="mk-games" aria-label="遊戲模式">
-<a href="?play=story&amp;v=0514" id="start-story">
+<a href="?play=story&amp;v=0515" id="start-story">
   <div class="mk-shop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-7h14l2 7Q19 14 15 10Q12 14 9 10Q5 14 3 10M5 13v8h14v-8m-9 8v-6h4v6"/></svg></i>
     <div><strong>正式經營</strong><small id="mk-story-info"></small></div>
   </div>
   <div class="mk-play"><span id="mk-story-state"></span><b id="mk-play-now">開始經營</b></div>
-</a>
-<a href="?play=guide&amp;v=0514" id="start-guide">
-  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7q5 11-8 11T4 10M8 12v1m8-1v1m-6 3q2 2 4 0"/></svg></i>
-  <div><strong>新手教學</strong><em id="mk-lesson-label"></em><small id="mk-guide-info"></small><span class="mk-save" id="mk-guide-state"></span></div>
-  <b aria-hidden="true">›</b>
 </a>
 <details id="mk-extras">
 <summary>
@@ -1102,28 +1155,28 @@ document.documentElement.dataset.mode=window.mkSlot;
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
 </summary>
 <p>試玩唔會改動你嘅正式餐廳。</p>
-<a href="?play=dining&amp;v=0514" id="start-dining">
+<a href="?play=dining&amp;v=0515" id="start-dining">
  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18h22M4 16a8 8 0 0 1 16 0ZM12 7V4m-2 0h4"/></svg></i>
  <div><strong>晚市多人客</strong><em class="mk-last"></em><small>接待 1 至 8 人客，試拼枱同趕出餐</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
 </a>
-<a href="?play=duo&amp;v=0514" id="start-duo">
+<a href="?play=duo&amp;v=0515" id="start-duo">
  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V6l11-3v18zm11-12h8v12h-8M6 9h3m-3 4h3m-3 4h3m7-4h2m-2 4h2"/></svg></i>
  <div><strong>雙店經營</strong><em class="mk-last"></em><small>直接管理旺角同中環兩間舖</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
 </a>
-<a href="?play=learn&amp;v=0514" id="start-learn">
+<a href="?play=learn&amp;v=0515" id="start-learn">
  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM4 9h16M10 9v12M14 15h6"/></svg></i>
  <div><strong>自由練習</strong><em class="mk-last"></em><small>自己試升級、請人同擺枱</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
 </a>
-<a href="?play=cases&amp;v=0514" id="start-cases">
+<a href="?play=cases&amp;v=0515" id="start-cases">
  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l3-5h12l3 5v11zM3 10h18M3 17h18M12 10v7M7 14h1m8 0h1"/></svg></i>
  <div><strong>展示櫃試玩</strong><em>不存檔</em><small>睇明爐燒味同今日甜品</small></div><b aria-hidden="true">›</b>
 </a>
 </details>
 </nav>
-<p id="menu-note">各模式各自儲存，進度只留喺呢個瀏覽器。</p>
+<p id="menu-note">進度自動儲存喺呢個瀏覽器，試玩同正式店分開。</p>
 </div>
 </div>
-<dialog id="menu-manual" aria-labelledby="manual-title"><header><h2 id="manual-title">玩法手冊</h2><button id="manual-back">返回主選單</button></header><div id="manual-text"></div></dialog>
+<dialog class="mk-book" id="menu-manual" aria-labelledby="manual-title"><header><h2 id="manual-title">幫助・經營秘笈</h2><button id="manual-back">返回主選單</button></header><div class="mk-manual" id="manual-text"></div></dialog>
 </section>
 
 <div id="app"></div><div id="grade"></div>
@@ -1282,20 +1335,24 @@ const MKRules = (() => {
    for(let n=0;n<2;n++){try{const s=unpack(store.getItem(key+n));if(!best||s.rev>best.rev)best=s}catch{}}
    return best;
  }
+ // Never combine the cash or revision numbers of two separate restaurants.
+ function readStory(store,base){
+   return readSlots(store,base+'story.')||readSlots(store,base+'guide.');
+ }
  function writeSlot(store,key,s){
    const file=key+(s.rev%2),value=pack(validate(s));
    store.setItem(file,value);
    if(store.getItem(file)!==value)throw Error('Could not verify checkpoint');
    return value;
  }
- return {clone,sites,curve,upgrades,costs,limit,rest,refill,quote,forecast,run,fresh,hours,away,pack,unpack,validate,readSlots,writeSlot};
+ return {clone,sites,curve,upgrades,costs,limit,rest,refill,quote,forecast,run,fresh,hours,away,pack,unpack,validate,readSlots,readStory,writeSlot};
 })();
 
 function mkMainMenu(){
 const el=id=>document.getElementById(id),base='mk.hk.trial.v1.';
 const extras=el('mk-extras'),doc=el('menu-manual');
 const labels={dining:'晚市多人客',duo:'雙店經營',learn:'自由練習'};
-const ids=['story','guide',...Object.keys(labels)];
+const ids=Object.keys(labels);
 const money=save=>'$'+Math.round(save.cash).toLocaleString('en-US');
 const state=save=>MKRules.sites[save.current].name+' · '+save.shops.length+' 間舖 · '+money(save);
 const note=el('menu-note').textContent;
@@ -1304,15 +1361,11 @@ let store,last;
 try{store=localStorage;last=store.getItem(base+'last')}catch{store=null}
 el('menu-note').textContent=store?note:'呢個瀏覽器未能儲存進度，離開前請匯出存檔。';
 const saves=Object.fromEntries(ids.map(id=>[id,store&&MKRules.readSlots(store,base+id+'.')]));
-const {story,guide}=saves;
+const story=store&&MKRules.readStory(store,base);
 el('mk-play-now').textContent=story?'繼續經營':'開始經營';
 el('mk-story-state').textContent=story?state(story):'旺角起家 · 3 張枱 · $500';
-el('mk-story-info').textContent=story?'返自己間舖，賺錢開分店':'由第一間茶餐廳開始，逐區開分店';
-const lesson=guide?.shops[0].lesson;
-const done=guide&&(!lesson||lesson.done||lesson.skip);
-el('mk-lesson-label').textContent=done?(lesson?.skip?'已跳過':'已完成'):'';
-el('mk-guide-state').textContent=guide?'教學店 · '+money(guide):'';
-el('mk-guide-info').textContent=done?'入教學店自由練習':guide?'接住上次嗰步學落單同出餐':'第一次玩？跟阿喵學出餐同請人';
+const l=story?.shops[0]?.lesson;
+el('mk-story-info').textContent=!story?'新手教學隨開舖開始，賺到嘅錢全部保留':l&&!l.skip&&!l.done?'跟阿喵繼續新手教學，隨時可以跳過':'返自己間舖，賺錢開分店';
 const recent=Object.keys(labels).includes(last)&&saves[last]?last:null;
 el('mk-trial-info').textContent=recent?'上次試玩　'+labels[recent]+' · '+money(saves[recent]):'晚市多人客、雙店經營等 4 種玩法';
 for(const id of Object.keys(labels)){
@@ -1321,9 +1374,8 @@ link.querySelector('.mk-save').textContent=saves[id]?state(saves[id]):'';
 link.querySelector('.mk-last').textContent=id===recent?'上次試玩':'';
 }
 }
-el('manual-text').innerHTML=mkHandbook();
-el('start-manual').onclick=()=>doc.showModal();
-el('manual-back').onclick=()=>doc.close();
+const openBook=mkHelpBook(doc,el('manual-text'),el('manual-back'),false);
+el('start-manual').onclick=()=>openBook();
 extras.addEventListener('toggle',()=>{
 if(!extras.open)return;
 const bounds=extras.getBoundingClientRect();
@@ -6120,12 +6172,11 @@ for(const g of Xs)if(g.state==='enter')for(const s of g.items)jobs.set(s,(jobs.g
 return s=>(jobs.get(s)||0)/mkSlots(s);
 }
 
-// A separate, persistent guided shop. Only this slot waits for input.
-// Every hire, plate, bill, purchase and table below uses the regular game code.
+// The first shift belongs to the main shop. Practice keeps its lighter prompts.
 const mkTutor=(()=>{
 let step=0,paused=false,reading=0;
 function active(){
-if(window.mkSlot!=='guide')return false;
+if(window.mkSlot&&window.mkSlot!=='story')return false;
 const l=mkWorld?.lesson;
 return !!l&&!l.skip&&!l.done;
 }
@@ -6134,9 +6185,27 @@ step=0;paused=false;reading=0;
 document.body.classList.remove('mk-guided');
 delete document.body.dataset.lesson;
 }
+
+
+function resume(shop,shops){
+clear();
+if(!active())return;
+const l=shop.lesson;
+if(shops>1||re.filter(s=>s.unlocked).length>2||!re[0].unlocked){l.done=true;return}
+const guests=Xs.filter(g=>g.state!=='leave'&&g.table?.customer===g);
+const tea=guests.find(g=>g.firstTea);
+const mixed=guests.some(g=>new Set(g.items).size>1);
+if(shop.activeSales>0)l.paid=true;
+if(!l.welcome&&(l.paid||l.first||guests.length||re[0].chefHired||re[2].unlocked)){
+l.welcome=true;
+if(l.paid)l.sawCash=true;
+}
+if(!l.paid)l.first=!!tea;
+if(!l.combo)l.tasting=mixed;
+if(l.paid||tea?.servedCount)l.sawOrder=l.boosted=true;
+}
 function showLesson(show,finish){
 const l=mkWorld.lesson,tea=re[0],bun=re[2],first=Xs.find(g=>g.firstTea);
-const read=()=>mkPage.show('orders');
 const save=()=>{mkCoach.refresh();mkWorld.save()};
 function card(n,title,body,button,action,stop=true){
 if(step!==n||paused!==stop)mkFlow.paint(true);
@@ -6144,43 +6213,46 @@ step=n;paused=stop;
 if(document.body.dataset.lesson!=n)document.body.dataset.lesson=n;
 show(n,title,body,button,action);
 }
-if(!l.welcome)return card(1,'由一杯奶茶開始','旺角街坊話「阿喵，唔該一杯熱奶茶！」你有 $500、三張枱同一個奶茶檔。客人會自己入座，飲完先畀錢。試吓做第一單！','開門迎客',()=>{l.welcome=true;bf=.05;save()});
+if(!l.welcome)return card(1,'旺角開張，第一杯奶茶','你有 $'+Math.round(q).toLocaleString('en-US')+' 同 '+cn.length+' 張枱。跟阿喵做第一單，賺到嘅錢同請到嘅廚師都會留低。','開門迎客',()=>{l.welcome=true;bf=.05;save()});
 if(!l.paid){
 if(first?.servedCount)return card(3,'奶茶送到枱喇','等客人飲完就會自動收錢。留意左上角嘅現金。',null,null,false);
 const job=K0(tea);
-if(!job&&!first?.bubble)return card(1,'第一位客人入緊嚟','唔使幫佢揀位。坐低之後，佢頭頂會出現想叫嘅食物。',null,null,false);
-if(!l.sawOrder&&job)return card(2,'客人想飲咩？','睇枱上面個奶茶圖案。撳「睇張單」會見到餐名同數量，睇單唔會幫你出餐。','睇張單',read);
-if(job&&!l.boosted)return card(3,'試吓親手沖茶','撳一次黃色 ⚡ 奶茶檔，或者撳下面「加速沖茶」。連撳會再快啲，唔使畀錢。','加速沖茶',()=>{if(K0(tea))Q0(tea)});
-if(job)return card(3,'沖緊奶茶，做得好！','黃色進度條滿就沖好。放手都會繼續做，有空先再撳。','再加速',()=>{if(K0(tea))Q0(tea)},false);
-return card(3,'沖好喇，睇吓樓面','樓面會去出餐口攞奶茶，再行去客人張枱。唔使拖杯茶過去。',null,null,false);
+if(!job&&!first?.bubble&&first?.state!=='order')return card(1,'第一位客人入緊嚟','唔使幫佢揀位。坐低之後，佢頭頂會出現想叫嘅食物。',null,null,false);
+if(!l.sawOrder&&job)return card(2,'客人想飲咩？','枱上面有杯奶茶。撳「睇張單」，搵出呢位街坊叫咗幾多杯。','睇張單',()=>mkPage.show('orders'));
+if(job&&!l.boosted)return card(3,'試吓親手沖茶','撳「加速沖茶」或者黃色 ⚡ 奶茶檔。每份餐第一撳免費加 8% 進度，之後每撳加少啲。','加速沖茶',()=>{if(K0(tea))Q0(tea)});
+if(job)return card(3,'沖緊奶茶，做得好！','黃條滿就沖好。放手都會繼續整。兩檔一齊忙嗰陣，記得輪住撳。','再加速',()=>{if(K0(tea))Q0(tea)},false);
+return card(3,'沖好喇，睇吓樓面','「待取」係沖好咗，仲喺出餐口。樓面攞起杯茶先變「送緊」，唔使你拖過去。',null,null,false);
 }
-if(!l.sawCash)return card(4,'第一單賺到錢喇！','左上角現金由 $500 變成 $'+Math.round(q).toLocaleString('en-US')+'。每單會扣食材同租金。「淨額」係每分鐘估計賺到嘅錢。','明白喇',()=>{l.sawCash=true;save()});
+if(!l.sawCash)return card(4,'第一單賺到錢喇！','左上角現金而家有 $'+Math.round(q).toLocaleString('en-US')+'。收款要扣食材同租金。「淨額」係估計每分鐘賺幾多，請人後仲要計人工。','明白喇',()=>{l.sawCash=true;save()});
 if(!tea.chefHired){
 const fee=team3.price();
 if(q<fee)return card(5,'繼續賣奶茶','請廚師仲差 $'+Math.ceil(fee-q)+'。有單嗰陣撳奶茶檔加速。',null,null,false);
-return card(5,'請第一位廚師','老闆都識沖茶，請廚師會快啲。撳「去招聘」，揀一位應徵者，再撳金色「聘請」。','去招聘',()=>desk3.show(tea.id));
+return card(5,'請第一位廚師','揀一位廚師，撳「聘請」。茶水專長配奶茶檔，速度加 8%。亦可以揀「快手」加快製作，或者「細心」提升品質。','去招聘',()=>desk3.show(tea.id));
 }
 if(!bun.unlocked){
 if(q<bun.openCost)return card(6,'儲錢開第二檔','仲差 $'+Math.ceil(bun.openCost-q)+'，繼續賣奶茶。',null,null,false);
-return card(6,'加個菠蘿油檔','奶茶有人幫手喇。今次用現金開新檔，客人就可以叫包加奶茶。之後喺「檔口」開更多檔。','開檔 $'+bun.openCost,()=>{
+return card(6,'加個菠蘿油檔','開檔後老闆會先頂檔，唔使即刻再請人。奶茶配菠蘿油，同一張單有兩款就多收 8%。','開檔 $'+bun.openCost,()=>{
 if(!bun.unlocked&&q>=bun.openCost&&Pi(bun)){bf=.1;save()}
 });
 }
 if(!l.combo){
 const s=[bun,tea].find(s=>K0(s));
 return card(7,s?'今次要出兩款餐':'一杯奶茶，一份菠蘿油',
-s?'跟住黃色 ⚡ 撳。見到剔號即係嗰款已上枱，一枱齊餐、食完先收錢。':'同一組客叫兩款唔同餐品，埋單多收 8%。留意枱上面嘅兩個圖案。',
+s?'撳下面個掣加速。見到剔號即係嗰款已上齊。等成張單齊餐、食完就收錢。':'呢張單有兩款，埋單多收 8%。兩杯奶茶只算一款，搭枱嘅兩張單亦唔會合併。',
 s?(s===tea?'加速沖茶':'加速整包'):null,()=>{if(s&&K0(s))Q0(s)},false);
 }
 if(cn.length<4){
 const cost=Ti.wood?0:dn.wood.price;
 if(q<cost)return card(8,'幫多幾枱客埋單','買木枱仲差 $'+Math.ceil(cost-q)+'，等夠錢就可以繼續。',null,null,false);
-return card(8,'套餐埋咗單，加張枱！','入去會先擺好第 4 張木枱。可以直接確認，亦可以拖去另一格。確認先扣 $'+cost+'。','試吓佈置',()=>mkEditor.open(null,'wood'));
+return card(8,'套餐埋咗單，加張枱！','新木枱已預先擺好。兩張木枱同向並排，見到綠線就可以拼枱接大客。確認先扣 $'+cost+'。','試吓佈置',()=>mkEditor.open(null,'wood'));
 }
-if(!l.sawPace)return card(9,'想知邊度慢？','睇左上角檔名。「慢」就幫嗰檔加速。「待取」多就要留意樓面。撳餐品圖睇詳情。','睇出餐速度',read);
-return card(10,'到你做老闆喇！','「檔口」開檔同進化餐品，「經營」請樓面，「佈置」搬枱。唔記得點玩，撳「分店」入面嘅「玩法手冊」。','自己經營',()=>finish(false));
+if(!l.sawPace)return card(9,'塞單要幫邊個？','撳入去睇各檔速度。廚房慢，撳煮緊嘅餐加速。出餐口塞滿，先處理樓面，請多個廚師都清唔到。','睇出餐速度',()=>mkPage.show('pace'));
+const tip=Di===0?'招呼夠 10 位客人埋單，撳左上角「領 $200」攞獎。按人頭計，唔使等足 10 張單。':'撳左上角目標睇里程碑，去「分店」睇開舖條件。';
+return card(10,'呢間舖交畀你喇！',tip+' 唔記得點玩就撳右上角「幫助」。','繼續經營',()=>finish(false));
 }
-function opened(){if(active()&&[2,9].includes(step))reading=step}
+function opened(page){
+if(active()&&(step===2&&page==='orders'||step===9&&page==='pace'))reading=step;
+}
 function closed(){
 if(!active()||!reading)return;
 const l=mkWorld.lesson;
@@ -6190,12 +6262,12 @@ reading=0;mkCoach.refresh();mkWorld.save();
 }
 function note(){
 if(!active())return '';
-if(step===2)return '<aside class="mk-explain"><b>先睇呢張單</b>港式奶茶 × 1，即係一杯。數字係份數，唔係人數。睇完撳右上角 ×，返去沖茶。</aside>';
-if(step===9)return '<aside class="mk-explain"><b>偏慢先需要幫手</b>廚房慢，撳積單嗰檔加速。樓面慢，去「經營」請人或訓練樓面。兩邊空閒，等客人落單就得。睇完撳右上角 ×。</aside>';
+if(reading===2)return '<aside class="mk-explain"><b>先睇呢張單</b>港式奶茶 × 1，即係一杯。數字係份數，唔係人數。睇完撳右上角 ×，返去沖茶。</aside>';
+if(reading===9)return '<aside class="mk-explain"><b>睇清楚邊度慢</b>「待取」即係煮好咗。「塞滿」就要先清出餐口，之後可以去「經營」→「員工訓練」加派樓面。空閒就等下一單。睇完撳 ×。</aside>';
 return '';
 }
-return {active,clear,showLesson,opened,closed,note,
-hold:()=>paused&&active(),
+return {active,clear,resume,showLesson,opened,closed,note,get step(){return step},
+hold:()=>mkReadingHelp?.open||paused&&active(),
 tap(s){if(active()&&step===3&&s===re[0]){mkWorld.lesson.boosted=true;mkCoach.refresh()}},
 wait(){
 if(!active())return false;
@@ -6206,20 +6278,106 @@ return re[2].unlocked&&!l.combo&&!!l.tasting;
 };
 })();
 
-function mkHandbook(){
-const rows=[
-['客人叫咗咩？','客人會自己入座落單。枱頂圖案代表餐品，× 2 即係兩份，剔號代表已上枱。撳圖案查呢枱嘅單，撳左上角時段就睇到全部客人。'],
-['點樣出餐？','廚房自動整餐。連撳廚房嘅食物可以加速。黃條代表下一份餐嘅進度。煮好會擺喺前排出餐口，叫「待取」。樓面攞起就變「送緊」。'],
-['邊度慢？','撳左上角食物圖睇全部檔口。綠色「快」代表近 60 秒出餐平均唔超過 8 秒，而且冇積單。紅色「慢」代表有餐排隊達 6 秒，或落單後 14 秒都未煮好。「塞滿」代表出餐口冇位，要等樓面攞餐。'],
-['應該請邊個？','廚房慢，先幫積單嗰檔加速，或者喺「廚師」安排廚師。樓面慢，就去「經營」聘請或訓練樓面。兩邊空閒可以先留起啲錢。'],
-['點解現金未加？','一組客人食完先埋單，同一組叫兩款或以上會多收 8%。收入會扣食材同租金，當值員工要出糧。「淨額」係按最近生意估算嘅每分鐘淨收入。'],
-['管家會買咩？','喺「經營」入面揀「自動管家」。開啟就會自動請廚師、開檔同進化餐品。留意每級抽成同最近五筆開支，記得留現金出糧。'],
-['點樣快啲上齊餐？','樓面 Lv.5 起可以幫同一張單一程拎兩份同款餐。廚師 Lv.10 起每三輪可雙份同煮，Lv.20 每兩輪一次。暫時冇同款單可以留起一次。'],
-['點先升到級？','撳「檔口」揀餐品。賣夠指定份數同儲夠錢就可以進化餐品。廚師靠出餐累積經驗，喺「廚師名單」睇晉升條件。'],
-['點樣擺枱？','撳「佈置」揀傢俬，拖去綠色範圍，避開入口。木枱同方向並排可以拼枱，卡位唔搭枱。確認先扣錢，取消就照舊。'],
-['下一步做咩？','先令第一間舖穩定出餐。撳「分店」睇開舖條件。遊戲自動儲喺呢個瀏覽器，換機前喺「存檔與私隱」匯出備份。']
+// Shared in the front menu and the shop. The menu exits before the sim starts,
+// so all non-live content is self-contained and only needs the DOM.
+var mkReadingHelp,mkOpenHelp;
+function mkHelpBook(dialog,book,close,live){
+const topics=[
+['新手','跳過教學之後，點樣重溫？','撳上面「新手」就可以逐步翻睇開舖流程。返到店內，賺到嘅錢、請咗嘅人同加咗嘅枱都會保留。睇幫助唔會重新開舖。','教學 回顧 重玩 重新'],
+['新手','點樣開門同落單？','揀「正式經營」，跟阿喵撳「開門迎客」。客人自己入座、揀餐，廚房自動開工。已跳過教學就直接開門，唔使等個掣。'],
+['新手','枱上嘅圖案同數字點睇？','奶茶 ×2 係兩杯，1/2 代表已送到一杯。剔號表示嗰款已上齊。撳枱上圖案查單，撳左上角時段睇「即時餐單」。','客人 點餐 訂單 叫餐'],
+['新手','點樣加速沖奶茶？','撳廚房煮緊嘅餐，教學中亦可以撳「加速沖茶」。黃色進度條滿就整好。左上角餐品圖用嚟睇速度，撳嗰度唔會加速。','點擊 連撳 手動'],
+['新手','點解送咗餐，現金仲未加？','同一組客要上齊餐、食完先埋單。收款會扣食材費同租金。「淨額」係估計每分鐘賺幾多，唔係每單收幾多。','收錢 收入 結帳 賺錢'],
+['新手','點請第一位廚師？','撳「去招聘」，或者「檔口」→「廚師」。先揀檔口，再揀人撳「聘請」。入職費扣一次，當值另計人工。後備唔扣人工。','招募 員工 請人 人手'],
+['新手','點開菠蘿油檔同升級餐品？','教學中直接撳「開檔」。平時撳「檔口」→「檔口」→「可購買」。開咗檔就有老闆頂住。進化要夠現金，有啲餐仲要賣夠指定份數。','解鎖 隱藏款'],
+['新手','兩杯奶茶有冇套餐加成？','冇。同一組客叫兩款或以上先加 8%，例如奶茶加菠蘿油。搭枱嘅客分開落單，唔會夾埋計。','組合 套餐 8%'],
+['新手','點擺枱，點解確認唔到？','撳「佈置」，揀傢俬再拖去綠框位置。避開入口同其他傢俬，要留夠座位畀店內客人。確認先扣錢，取消會還原。','裝修 搬位 木枱 座位'],
+['新手','邊度睇出餐速度？','撳左上角餐品圖。先睇係廚房定樓面慢，再睇每檔啲餐排緊隊、煮緊、待取定送緊。平均出餐時間由落單計到煮好，唔包送餐。','餐牌 進度'],
+['新手','做完教學，下一步做咩？','先招呼夠 10 位客人埋單，撳「領 $200」攞第一份獎金。按人頭計，唔使等 10 張單。之後去「檔口」→「日常」→「里程碑」睇下一個目標。','任務 目標 獎勵'],
+['出餐','「待取」同「送緊」有咩分別？','待取係煮好咗，仲喺出餐口。樓面行緊過去攞都算待取，放上托盤先叫送緊。客人收到餐先算上枱。','傳菜 送餐 托盤'],
+['出餐','廚房慢，應該加速邊一檔？','先幫紅色「慢」嗰檔。排隊滿 6 秒，或者落單後 14 秒都未整好就會提示。若果經常係同一檔慢，睇吓有冇廚師當值。','排隊 積單 卡住'],
+['出餐','出餐口塞滿，點解再撳都冇用？','煮好嘅餐未攞走，新一份就可能要等。去「經營」→「員工訓練」聘請或訓練樓面。偶爾有一兩份待取，可以先等樓面行過去。','待取 樓面慢 送餐 塞單'],
+['出餐','有空枱，點解門口仲有人等？','大組客要夠位先入得，卡位唔搭枱。店內未上嘅餐太多，亦會暫緩入座。先睇有冇積單，再決定要唔要加大枱。','等位 門口 候位 入座'],
+['出餐','展示櫃點樣幫手加速？','撳下面「今日甜品」或者「明爐燒味」轉櫃。有單煮緊時，連撳玻璃櫃就可以加速。顯示「等單」就等客人落單，唔使不停撳。','試玩 展櫃'],
+['秘笈','兩檔同時忙，點撳最抵？','每份餐嘅第一撳加 8% 進度，之後每撳少 1.5 個百分點，最低 2%。兩檔輪住撳，就可以先用晒加得最多嗰幾下。','連撳 加速 免費'],
+['秘笈','幾時撳「巡店」最抵？','見到有幾份餐排緊隊就撳。之後 20 秒內開始整嘅餐，製作時間縮短 20%。已經煮緊嗰份可以用手撳加速。由撳巡店起計，60 秒後先可以再用。','老闆 加速 冷卻'],
+['秘笈','點幫奶茶檔揀廚師？','搵有茶水專長嘅廚師。專長配啱檔口，製作速度加 8%。有啲技能仲要配對先發動，入「廚師」睇詳情先決定。','配對 招聘'],
+['秘笈','點樣一轉送兩份餐？','樓面升到 Lv.5，同一張單有兩份同款餐，就有機會一轉拎晒。廚師升到 Lv.10 每三輪可雙份同煮，Lv.20 每兩輪一次。冇同款單可以儲起一次。','訓練 雙份 出餐 升級'],
+['秘笈','點用兩張木枱接四位客？','去「佈置」將兩張木枱轉到同一方向，再並排擺到出現綠線。兩張都空置就可以拼枱，晚市接家庭客特別有用。','拼枱 搭枱 併枱 餐桌'],
+['秘笈','想儲錢開分店，管家成日使晒？','喺「分店」撳「分次儲款」，存起嘅錢管家用唔到。未用嘅儲款可以全數取回。「經營」→「自動管家」亦可以開啟現金儲備。','自動購買 預算 周轉'],
+['經營','點解生意好，現金反而少咗？','去「分店」→「收支明細」對數。除咗食材同租金，仲要出糧。開咗自動管家會抽成同買嘢，可以去「經營」→「自動管家」睇最近五筆開支，或者暫停。','人工 虧損 淨額 扣錢'],
+['經營','訓練同晉升有咩唔同？','「經營」→「員工訓練」可以提升全店廚房或樓面效率。個別廚師靠出餐累積經驗，喺「檔口」→「廚師」晉升。一鍵升級只會將本店合資格嘅當值廚師各升一階。','人手 升職 後備 專精'],
+['經營','外賣同挑戰點解仲未計數？','去「檔口」→「日常」→「外賣挑戰」睇指定餐品。客人埋單先計，唔使自己送外賣。同一張單有兩份啱嘅餐就計兩份。','訂單 獎金'],
+['經營','點樣開中環分店？','旺角要開夠 3 檔，親自經營收款累計達 $3,000。開舖費 $2,000，付清後要留 $500 周轉。去「分店」→「開舖計劃」睇進度。','解鎖 擴張 其他區'],
+['經營','離線點解冇收入？','代管要有當值廚師，扣晒成本後有盈利先會賺錢。離開滿 1 分鐘，按代管淨收入嘅 2% 計算，最多計 4 小時。','離開 自動 賺錢'],
+['存檔','換手機點樣保留間舖？','遊戲每 15 秒自動儲存，進度跟瀏覽器。換機或者清資料前，去「分店」→「存檔與私隱」匯出備份。喺新機同一頁貼上完整存檔碼，確認前先備份現有進度。','備份 匯入 還原 換機'],
+['存檔','舊教學店去咗邊？','之前只玩過教學，撳「正式經營」就會接住玩。兩間都有就保留正式店，唔會混合兩邊嘅錢。舊教學店可以喺「分店」→「存檔與私隱」另外匯出備份。','合併 教學 存檔'],
+['存檔','試玩會影響正式經營嗎？','晚市多人客、雙店經營、自由練習各自儲存。展示櫃唔存檔。試玩賺到嘅錢唔會帶入正式店。','模式 重設']
 ];
-return '<article class="mk-manual">'+rows.map(([t,d],i)=>'<details'+(!i?' open':'')+'><summary>'+(i+1)+'　'+t+'</summary><p>'+d+'</p></details>').join('')+'</article>';
+const tabs=['全部',...new Set(topics.map(t=>t[0]))];
+book.innerHTML='<div class="mh-tools"><input type="search" autocomplete="off" aria-label="搜尋幫助" placeholder="搜尋問題，例如「塞滿」、「請人」"><nav aria-label="幫助分類">'+tabs.map(t=>'<button type="button">'+t+'</button>').join('')+'</nav></div><div class="mh-list"><aside><b></b><p></p></aside><small role="status"></small><section>'+topics.map(([group,title,body])=>'<details><summary>'+title+'</summary><p>'+body+'</p></details>').join('')+'</section></div>';
+const input=book.querySelector('input'),list=book.querySelector('.mh-list'),note=list.querySelector('aside');
+const count=list.querySelector('small'),buttons=[...book.querySelectorAll('nav button')],rows=[...list.querySelectorAll('details')];
+const norm=s=>s.toLowerCase().replace(/\s+/g,'').replace(/[桌台檯]/g,'枱').replace(/厨/g,'廚').replace(/师/g,'師').replace(/钱/g,'錢').replace(/档/g,'檔').replace(/单/g,'單');
+const index=topics.map(item=>norm(item.join(' ')));
+function filter(tab){
+const query=norm(input.value);
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(tabs[i]===tab)));
+let hits=0;
+rows.forEach((row,i)=>{
+const match=(tab==='全部'||topics[i][0]===tab)&&index[i].includes(query);
+row.hidden=!match;
+row.open=match&&!!query&&!hits;
+if(match)hits++;
+});
+note.hidden=!!query||tab!=='全部';
+count.textContent=!hits?'搵唔到相關問題，試吓「奶茶」、「樓面」或者「存檔」。':query?'搵到 '+hits+' 條問題':tab==='新手'?'新手教學重溫 · 由第一單到領獎':tab==='秘笈'?'阿喵教路 · 撳問題睇秘笈':tab==='全部'?'常見問題':'關於'+tab;
+list.scrollTop=0;
+}
+input.oninput=()=>filter('全部');
+input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}};
+buttons.forEach((b,i)=>b.onclick=()=>{input.value='';filter(tabs[i])});
+close.onclick=()=>dialog.close();
+return function open(){
+if(dialog.open)return;
+let title='第一次開舖？',desc='揀「正式經營」就有阿喵帶你做第一單。想翻睇步驟，撳「新手」。';
+if(live){
+if(mkCases?.active){
+title='展示櫃點玩？';desc='撳下面兩個掣轉櫃。有餐煮緊，連撳玻璃櫃可以加速。'+(window.mkSlot==='cases'?'呢度係示範，唔會存檔。':'');
+}else if(mkTutor.active()){
+title='新手教學 · 第 '+mkTutor.step+' 步';
+const info=de('mk-coach');
+title+='　'+info.querySelector('b').textContent;
+desc=info.querySelector('span').textContent;
+}else{
+[title,desc]=mkFlow.summary(mkFlow.scan());
+if(title==='暫時冇餐要出'&&!mkWorld.door.length)desc='等客人落單就得。想睇點樣配廚師、拼枱同儲錢，撳「秘笈」。';
+}
+}
+note.querySelector('b').textContent=title;
+note.querySelector('p').textContent=desc;
+input.value='';filter('全部');
+dialog.showModal();close.focus({preventScroll:true});
+};
+}
+function mkInstallHelp(){
+const button=document.createElement('button');
+button.id='mk-help';button.type='button';button.setAttribute('aria-haspopup','dialog');
+button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.5 12 14m0 3v.1"/></svg>幫助';
+const dlg=mkReadingHelp=document.createElement('dialog');
+dlg.id='mk-book';dlg.className='mk-book';dlg.setAttribute('aria-labelledby','mh-title');
+dlg.innerHTML='<header><h2 id="mh-title">幫助・經營秘笈</h2><button id="mk-help-close">返回</button></header><div class="mk-manual"></div>';
+document.body.append(button,dlg);
+mkOpenHelp=mkHelpBook(dlg,dlg.querySelector('.mk-manual'),de('mk-help-close'),true);
+button.onclick=mkOpenHelp;
+dlg.addEventListener('keydown',e=>e.stopPropagation());
+
+
+for(const previous of [de('upClose'),de('ml-cancel'),document.querySelector('#mk-chain header [data-mk=close]')]){
+const btn=document.createElement('button');btn.className='mh-sub';btn.type='button';
+btn.textContent='?';btn.setAttribute('aria-label','幫助');btn.setAttribute('aria-haspopup','dialog');
+btn.onclick=mkOpenHelp;previous.before(btn);
+}
 }
 
 // New shops start on a real, editable plan. A v1 plan saved only additions to eight permanent tables.
@@ -6273,16 +6431,16 @@ const data=mkDecode(code);mkEditor.open(data);return {ok:true,count:data.items.l
 }
 var mkSampleCount=0;function mkFirstOrder(s){if(window.mkSlot==="cases"){s.party=1;return [[re[8],re[6]],[re[6]],[re[8]]][mkSampleCount++%3]}
 const l=mkWorld?.lesson;
-if(l&&!l.first&&!l.paid&&!l.skip){
+if(l&&!l.first&&!l.paid&&!l.skip&&!l.done){
 s.firstTea=true;s.party=1;l.first=true;return [re[0]];
 }
-if(l&&!l.skip&&!l.combo&&!l.tasting&&re[2].unlocked){
+if(l&&!l.skip&&!l.done&&!l.combo&&!l.tasting&&re[2].unlocked){
 l.tasting=true;return [re[0],re[2]];
 }
 return __cp25.orderItems(s);
 }
 function mkDescribe(t){
-if(mkTutor.active()&&!mkWorld.lesson.sawOrder){mkPage.show('orders');return}
+if(mkTutor.active()&&!mkWorld.lesson.sawOrder&&!mkWorld.lesson.paid){mkPage.show('orders');return}
 if(t.book){const groups=t.book.filter(a=>a.state==='reserved');if(groups.length>1){Ea((cn.indexOf(t)+1)+' 號枱 · 分開落單',groups.map(a=>'<p><b>'+mkTableName(a)+'　'+a.customer.party+' 位</b><br>'+mkDishList(a.customer).map(i=>i.s.name+' ×'+i.n+'（已上 '+i.done+'）').join('、')+'</p>').join(''));return}t=groups[0]||t}
 const guest=t.customer;
 if(!guest)return;
@@ -6290,7 +6448,7 @@ const items=mkDishList(guest).map(({s,n,done})=>'<div class="mk-itemline">'+mkIc
 Ea(mkTableName(t)+'　'+guest.party+' 位　·　已上 '+guest.servedCount+'/'+guest.items.length,items.join(''));
 }
 function mkMakeCoach(){
-const root=document.createElement('aside');root.id='mk-coach';root.hidden=true;
+const root=document.createElement('aside');root.id='mk-coach';root.setAttribute('aria-live','polite');root.hidden=true;
 root.innerHTML='<div><small></small><b></b><span></span></div><button id="mk-next"></button><button id="mk-skip">跳過</button>';
 document.body.append(root);
 const next=de('mk-next'),skip=de('mk-skip'),tag=root.querySelector('small'),head=root.querySelector('b'),line=root.querySelector('span');
@@ -6308,7 +6466,11 @@ if(!highlight||root.hidden||Ws!=='overview'){pot.hidden=true;return}
 const p=new D(highlight.x,2.36,highlight.z).project(Xt);
 const x=(p.x+1)*innerWidth/2,y=(1-p.y)*innerHeight/2;
 pot.hidden=p.z>1||x<2||x>innerWidth-2||y<100||y>innerHeight-235;
-if(!pot.hidden){pot.style.left=xe(x,52,innerWidth-52)+'px';pot.style.top=y+'px'}
+if(!pot.hidden){
+pot.style.left=xe(x,64,innerWidth-64)+'px';pot.style.top=y+'px';
+const r=pot.getBoundingClientRect(),bar=de('mk-flow').getBoundingClientRect();
+if(r.left<bar.right&&r.top<bar.bottom+6)pot.style.top=(bar.bottom+6+r.height)+'px';
+}
 }
 function show(n,a,b,label,fn){
 run=fn;const key=[n,a,b,label].join('|');
@@ -6345,7 +6507,7 @@ if(job?.task.cust===guest)return show(1,'第一杯港式奶茶','撳奶茶檔可
 if(guest?.state==='order')return show(1,'沖好喇，送緊去！','老闆會自動送餐同收錢。');
 return show(1,'旺角開張，第一位街坊嚟喇！','阿喵，留杯奶茶畀我呀！等佢坐低落單，老闆就會沖茶。');
 }
-if(!tea.chefHired)return show(2,'請隻喵幫手沖茶','揀一位奶茶檔廚師。比較入職費同每分鐘人工。','去招聘',()=>desk3.show(tea.id));
+if(!tea.chefHired)return show(2,'請隻喵幫手沖茶','揀一位奶茶檔廚師。茶水專長有加成，亦要留意每分鐘人工。','去招聘',()=>desk3.show(tea.id));
 if(!bun.unlocked){
 const cost=bun.openCost;
 if(q<cost)return show(3,'儲錢開菠蘿油檔','仲差 $'+Math.ceil(cost-q)+'，撳奶茶檔幫手加速。',K0(tea)?'加速沖茶':'',()=>{if(K0(tea))Q0(tea)});
@@ -6676,9 +6838,12 @@ function mkShowcases(){
 const sample=window.mkSlot==='cases',targets=[];
 const root=document.createElement('section');root.id='mk-cases';root.hidden=true;
 root.setAttribute('aria-label','展示櫃');
-const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=0514">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
+const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=0515">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
 root.innerHTML='<header>'+back+'</header><div class="mc-body"><div class="mc-info"><div id="mc-icon"></div><div><b id="mc-name"></b><div id="mc-wait"></div></div><strong id="mc-time"></strong><button id="mc-open">檔口詳情</button></div><div class="mc-track"><i></i></div><span id="mc-tip"></span></div><nav aria-label="切換展示櫃"></nav>';
 document.body.append(root);
+const help=document.createElement('button');help.type='button';help.id='mc-help';help.textContent='?';
+help.setAttribute('aria-label','幫助');help.setAttribute('aria-haspopup','dialog');help.onclick=mkOpenHelp;
+root.querySelector('header').lastElementChild.before(help);
 const nav=root.querySelector('nav'),bar=root.querySelector('.mc-track i');
 const cases=[{s:re.find(s=>s.id==='dessert'),key:'desserts',name:'今日甜品',x:-8.3,az:.5},{s:re.find(s=>s.id==='siumei'),key:'roasts',name:'明爐燒味',x:8.3,az:-.5}];
 const signs=[Wl,Rl,g0,x0,at.userData.sideSign,rn.userData.sideSign];
@@ -6997,20 +7162,21 @@ if(under)return line.y+39;
 function board(action){
 const x=scan(),door=mkWorld.door;
 const wait=door.length?'門口 '+door.length+' 組等位 · 最耐 '+Math.max(...door.map(mkWaited))+' 秒':'門口暫時冇人等位';
+const guided=mkTutor.active();
 const items=x.rows.sort((a,b)=>(String(b.s.idx)===focusBay)-(String(a.s.idx)===focusBay)).map(a=>{
 const text=[a.label==='等取'?'出餐口已滿':'',a.waiting?'排隊 '+a.waiting:'',a.count>a.waiting?'煮緊 '+(a.count-a.waiting):'',a.done?'待取 '+a.done:'',a.moving?'送緊 '+a.moving:''].filter(Boolean).join(' · ')||'暫時冇單';
-return '<button class="mk-stall-row" '+(String(a.s.idx)===focusBay?'aria-current="true"':'')+' data-pace="'+a.label+'" data-mk="bay:'+a.s.idx+'">'+mkIcon(a.s)+
+return '<button class="mk-stall-row" '+(guided?'disabled ':'')+(String(a.s.idx)===focusBay?'aria-current="true"':'')+' data-pace="'+a.label+'" data-mk="bay:'+a.s.idx+'">'+mkIcon(a.s)+
 '<span><b>'+a.s.name+'</b><small>'+text+(a.count?'<br>已等最耐 '+Math.floor(a.old+.000001)+' 秒':'')+'</small></span><span><em>'+(a.label==='等取'?'塞滿':a.label)+'</em><small>'+(a.n?'平均 '+a.mean.toFixed(1)+' 秒':'未有平均')+'</small></span></button>';
 }).join('');
-return '<div class="mk-bar"><h3>各檔出餐</h3><b>撳圖睇檔口</b></div><div class="mk-pass-line">出餐口待取 <b>'+x.held+' 份</b>　樓面送緊 <b>'+x.onWay+' 份</b></div><p>平均時間由落單計到煮好，統計最近 60 秒。<br><b>'+wait+'</b></p>'+
-'<section class="mk-bays">'+items+'</section>'+panel(action,x)+action('orders','即時餐單','quiet');
+return '<div class="mk-bar"><h3>各檔出餐</h3><b>'+(guided?'睇每檔狀態':'撳圖睇檔口')+'</b></div><div class="mk-pass-line">出餐口待取 <b>'+x.held+' 份</b>　樓面送緊 <b>'+x.onWay+' 份</b></div><p>平均時間由落單計到煮好，統計最近 60 秒。<br><b>'+wait+'</b></p>'+
+'<section class="mk-bays">'+items+'</section>'+panel(action,x)+(guided?'':action('orders','即時餐單','quiet'));
 }
 function mount(){
 button=document.createElement('button');button.id='mk-flow';button.type='button';
 button.title='查看出餐速度同即時餐單';
 button.onclick=e=>{
 focusBay=e.target.closest('[data-bay]')?.dataset.bay??'';
-mkPage.show(mkTutor.active()?'orders':'pace');
+mkPage.show(mkTutor.active()&&!mkWorld.lesson.paid?'orders':'pace');
 };
 pass=document.createElement('div');pass.id='mk-pass-count';pass.hidden=true;
 document.body.append(pass);
@@ -7030,9 +7196,9 @@ const average=n?'近 60 秒上枱 '+n+' 份 · 每份平均<br>落單 → 煮好
 return '<article class="mk-pace"><h3>'+title+'</h3><p>'+tip+'</p><div class="mk-lanes">'+
 lane(k,'廚房','排隊 '+x.waiting+' · 煮緊 '+x.cooking)+lane(f,'樓面','待取 '+x.held+' · 送緊 '+x.onWay)+'</div>'+
 '<p class="mk-mean">'+average+'</p>'+
-(f.slow?action('floor','睇樓面人手','quiet'):kitchen?action('stall:'+a.s.idx,'睇'+a.s.name+'檔','quiet'):'')+'</article>';
+(mkTutor.active()?'':f.slow?action('floor','睇樓面人手','quiet'):kitchen?action('stall:'+a.s.idx,'睇'+a.s.name+'檔','quiet'):'')+'</article>';
 }
-return {order,snapshot,ready,served,reset,invalidate,scan,mount,paint,panel,board,placePass};
+return {summary,order,snapshot,ready,served,reset,invalidate,scan,mount,paint,panel,board,placePass};
 })();
 
 // Shop training is separate from promotions of individual cats. One rank adds
@@ -7249,8 +7415,9 @@ seated.push({seat,places:g.table.places.map(p=>({seat:cn.indexOf(p.t),slots:p.sl
 }
 return seated;
 }
-function restoreTables(rows){
-if(!Zi)mkFlow.reset();
+function restoreTables(rows,keepFlow=false){
+
+if(!keepFlow)mkFlow.reset();else mkFlow.invalidate();
 
 for(const o of rows){
 if(!Number.isInteger(o.seat)||!cn[o.seat]||!Number.isInteger(o.party)||o.party<1||o.party>8||!Array.isArray(o.items)||!o.items.length||o.items.length>21||o.bills.length+o.pending.length!==o.items.length)throw Error('Bad table');
@@ -7413,7 +7580,7 @@ const elapsed=Math.max(0,(Date.now()-s.savedAt)/1000);
 for(const a of Object.values(r.ads||{})){a[0]=Math.max(0,Math.ceil(a[0]-elapsed));a[1]=Math.max(0,Math.ceil(a[1]-elapsed))}
 return r;
 }
-function enter(i){
+function enter(i,keepFlow=false){
 world.current=i;
 mkBuyDelay=2.6;_f=0;
 const s=world.shops[i],raw=row(i);
@@ -7428,7 +7595,8 @@ shift3=s.payClock||0;bf=s.delay??.15;Kl(s.hygiene??100);
 for(const k of ['delivery','challenge'])v[k]=mkRestoreExtra(k,s.live?.[k]);
 si.length=0;
 for(const log of s.salesLog||[])si.push({...log,t:nn+log.t});
-restoreTables(s.scene);Qt=s.guide??0;
+restoreTables(s.scene,keepFlow);Qt=s.guide??0;
+mkTutor.resume(s,world.shops.length);
 de('card').classList.remove('show');de('upgradePanel').classList.remove('show');desk3?.leave(true);
 de('chainName').textContent=siteName(i);de('chainName').dataset.site=String(i);
 Ir();Es();Ui();St();Dr("overview");
@@ -7677,7 +7845,7 @@ const nativeSave=window.__meowArchive;delete window.__meowArchive;
 let d=null;
 try{
 seen=readPair();
-d=R.readSlots({getItem:k=>seen[+k.slice(-1)]},key);
+d=R.readSlots({getItem:k=>seen[+k.slice(-1)]},key);if(!d&&window.mkSlot==='story')d=R.readSlots(localStorage,'mk.hk.trial.v1.guide.');
 }catch{}
 if(nativeSave)try{let n=R.unpack(nativeSave);if(!d||d.rev<n.rev)d=n}catch{}
 if(!d&&window.mkSlot==="dining"){
@@ -7734,7 +7902,7 @@ const plan=mkAllocate(draft.items,s.scene);
 if(!plan||mkIssue(draft.items))throw Error('Invalid seating');
 s.scene.forEach((g,i)=>{g.places=plan[i];g.seat=g.places[0].seat});
 s.raw.decor='MKDECOR1.'+btoa(JSON.stringify({v:2,items,inventory:draft.inventory,floorStyle:draft.floor,wallStyle:draft.wall}));
-world.cash-=price;enter(world.current);
+world.cash-=price;enter(world.current,true);
 
 mkRoomSync();Ui();St()}),
 get sleeping(){return sleeping},get current(){return world.current},get time(){return world.time}};
@@ -7818,12 +7986,12 @@ return '<article><div class="mk-bar"><h3>'+u.name+'</h3><b>Lv.'+n+' / 4</b></div
 }
 function render(reset=false){
 const s=C.summary(),g=s.gate,store=s.shops[s.current];
-dlg.querySelector('h2').textContent=({home:'我的分店',manual:'玩法手冊',ledger:'收支明細',fit:'店舖投資',sites:'集團舖位',buy:'確認買入舖位',road:'開舖計劃',pace:'檔口速度',orders:'即時餐單',expand:'擴建儲款',branch:'開舖儲款',cats:'集團調職',privacy:'存檔與私隱',offer:g.to||'開業',recall:'調回後備',restore:'還原備份'})[tab];
+dlg.querySelector('h2').textContent=({home:'我的分店',ledger:'收支明細',fit:'店舖投資',sites:'集團舖位',buy:'確認買入舖位',road:'開舖計劃',pace:'檔口速度',orders:'即時餐單',expand:'擴建儲款',branch:'開舖儲款',cats:'集團調職',privacy:'存檔與私隱',offer:g.to||'開業',recall:'調回後備',restore:'還原備份'})[tab];
 for(const btn of dlg.querySelectorAll('footer button'))btn.setAttribute('aria-current',String(btn.dataset.mk===tab));
 const warning=s.unwritable?'<p class="danger">儲存失敗，請先匯出備份。</p>':'';
 let h=warning+`<div class="mk-bank"><span>集團現金</span><strong>${money(s.cash)}</strong></div>`;
 if(tab==='home'){h+=action('lobby','返回主選單','quiet');
-h+=card(store);h+=action('manual','玩法手冊 · 由落單到開分店','quiet');
+h+=card(store);h+=action('manual','幫助 · 經營秘笈','quiet');
 h+='<div class="mk-district"><div><b>'+s.shops.length+' / 10 間舖</b><p>其他分店淨賺 '+money(s.shops.reduce((a,t)=>a+(t.active?0:t.profile.net),0))+'/分</p></div>'+action('road','開舖計劃','quiet')+'</div>';
 if(s.shops.length>1)h+='<div class="mk-others">'+s.shops.filter(t=>!t.active).map(card).join('')+'</div>';
 h+=target(g,s.cash);
@@ -7850,10 +8018,8 @@ const plan=MKRules.curve[i];
 return '<div class="mk-stat"><span>'+(i+1)+'　'+t.name+'</span><b>'+(s.shops[i]?'已開業':money(plan[0]))+'</b></div>'+
 (plan&&!s.shops[i]?'<p>'+MKRules.sites[i-1].area+' · '+plan[2]+' 檔'+(plan[4]?' · '+plan[4]+' 位廚師':'')+' · 親營 '+money(plan[3])+'</p>':'');
 }).join('')+'</article>';
-}else if(tab==='manual'){
-h=mkHandbook()+action('orders','睇即時餐單')+action('home','返回分店','quiet');
 }else if(tab==='pace'){
-h=mkFlow.board(action);
+h=mkTutor.note()+mkFlow.board(action);
 }else if(tab==='orders'){
 const tables=C.orders();
 const left=C.secondsLeft;
@@ -7894,6 +8060,7 @@ if(!s.team.length)h+='<article><h3>第一位夥伴</h3><p>請廚師返嚟，離�
 h+='<article><h3>'+team3.cats[selected.id].name+' 轉做後備？</h3><p>'+s.shops[selected.site].name+' 會少一位當值廚師。未補人之前，嗰個檔口唔會有代管收入。</p>'+action('transfer','確認調回')+action('cats','取消','quiet')+'</article>';
 }else if(tab==='privacy'){
 h=warning+'<article><h3>本機存檔</h3><p>每 15 秒自動儲存。離線滿 1 分鐘後，按代管淨收入 2% 計算，額度最多 4 小時。每玩 1 分鐘補 12 分鐘額度。移除遊戲或清除瀏覽器資料前，請先匯出存檔。</p>'+action('export','匯出備份')+'<textarea aria-label="集團存檔碼" spellcheck="false" autocorrect="off" maxlength="3000000" placeholder="貼上 MKCHAIN4. 或 MKSAVE3. 存檔碼"></textarea>'+action('restore','用存檔碼還原','quiet')+'<p role="status"></p></article><article><h3>私隱說明</h3><p>呢個試玩版唔需要帳戶。進度存在本機，遊戲唔會向開發者傳送個人資料，亦冇廣告追蹤。匯出後由你決定將備份交俾邊個。清除網站資料或刪除 App 可移除本機進度，另外儲存嘅備份要分開刪除。</p></article>';
+if(guideArchive())h+=action('exportGuide','匯出舊教學店備份','quiet');
 }else if(tab==='restore'){
 h='<article><h3>取代目前進度？</h3><p>還原會覆蓋現有現金、人手同所有分店。舊招聘版只可轉移當時經營中嘅一間舖到旺角，已封存嘅舊分店無法重建。</p>'+action('confirm','確認取代')+action('privacy','取消','quiet')+'</article>';
 }
@@ -7903,11 +8070,14 @@ const top=list.scrollTop;
 if(list.dataset.content!==h){list.innerHTML=h;list.dataset.content=h}
 list.scrollTop=reset?0:top;
 }
+function guideArchive(){
+if(window.mkSlot==='story')try{return MKRules.readSlots(localStorage,'mk.hk.trial.v1.guide.')}catch{}
+}
 function change(t,msg=''){tab=t;info=msg;render(true)}
 function show(first='home'){
 if(Zi)tc(false);
 de('upgradePanel').classList.remove('show');de('card').classList.remove('show');
-if(first==='orders'){mkFlow.paint(true);mkTutor.opened()}
+if(first==='orders'||first==='pace'){mkFlow.paint(true);mkTutor.opened(first)}
 change(first);if(!dlg.open)dlg.showModal();
 clearInterval(timer);timer=setInterval(()=>{if(dlg.open&&!C.sleeping&&['home','expand','branch','pace','orders','offer','ledger','road','fit','buy','sites'].includes(tab)&&!dlg.querySelector(':active'))render()},2000)
 }
@@ -7915,6 +8085,7 @@ dlg.addEventListener('close',()=>{clearInterval(timer);mkTutor.closed()});
 dlg.onclick=e=>{
 const b=e.target.closest('button[data-mk]');if(!b||b.disabled)return;
 const [op,x,y]=b.dataset.mk.split(':');
+if(op==='manual'){mkOpenHelp();return}
 if(op==='lobby'){if(!C.save()){change('privacy','未能儲存，請先匯出進度。');return}mkReturnHome();return}
 if(op==='close'){dlg.close();mkTutor.closed();return}
 if(['add','take','pay'].includes(op)){
@@ -7941,9 +8112,11 @@ else change('home','未能完成，請再確認現金同進度。');return
 }
 if(op==='choose'){selected={id:+x,site:+y};change('recall');return}
 if(op==='transfer'){const ok=C.transfer(selected.id,selected.site);change('cats',ok?'已調回後備':'未能調職，請再試');return}
-if(op==='export'){
-const box=list.querySelector('textarea');box.value=C.exportCode();box.focus();box.select();
-list.querySelector('[role=status]').textContent='已選取完整存檔碼，請複製保存。';
+if(op==='export'||op==='exportGuide'){
+const old=op==='exportGuide'&&guideArchive();
+if(op==='exportGuide'&&!old){change('privacy','未能讀取舊教學店。');return}
+const box=list.querySelector('textarea');box.value=old?'MKCHAIN4.'+btoa(unescape(encodeURIComponent(MKRules.pack(old)))):C.exportCode();box.focus();box.select();
+list.querySelector('[role=status]').textContent=old?'已選取舊教學店存檔碼。想查看舊店，可以喺「自由練習」備份後還原。':'已選取完整存檔碼，請複製保存。';
 if(window.webkit?.messageHandlers?.meowKee)C.native('share',box.value);
 return
 }
@@ -8258,7 +8431,7 @@ template.innerHTML='<p class="mk-explain-ops">'+(mkPart===3?'全部檔口都開�
 var mkPage;
 function mkReturnHome(){
 try{localStorage.setItem('mk.hk.trial.v1.last',window.mkSlot)}catch{}
-const u=new URL(location.href);u.search='?v=0514';u.hash='';location.assign(u.href);
+const u=new URL(location.href);u.search='?v=0515';u.hash='';location.assign(u.href);
 }
 function bootChain(){
 v.serviceCount=0;Er();mkLoadFloor(mkStarter());
@@ -8277,6 +8450,7 @@ home.onclick=()=>{if(!mkWorld.save()){mkPage.show('privacy');return}mkReturnHome
 document.body.append(home);
 try{localStorage.setItem('mk.hk.trial.v1.last',window.mkSlot)}catch{}
 }
+mkInstallHelp();
 const period=de('pop');period.setAttribute('aria-label','用餐時段及即時餐單');
 period.setAttribute('role','button');period.tabIndex=0;period.style.pointerEvents='auto';period.style.cursor='pointer';
 period.onclick=()=>mkPage.show('orders');period.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();period.click()}};
