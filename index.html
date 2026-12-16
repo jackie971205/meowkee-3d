@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.5.9</title>
+<title>喵記茶餐廳 3D · 街坊小店 0.5.10</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a180e;font-family:'PingFang TC','PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif}
@@ -493,18 +493,42 @@ function meowDesk(T,h){
 
 #toast{transition-property:opacity,transform}
 /* One shared speed control and a drill-down inside the existing ticket sheet. */
-.hud #mk-flow{order:9;display:grid;grid-template-columns:1.18fr 1fr 10px;align-items:center;
- box-sizing:border-box;width:min(280px,100%);cursor:pointer;touch-action:manipulation;pointer-events:auto;color:#fff8e1;
- min-height:52px;padding:4px 9px;margin:0;gap:7px;background:#103e35f7;
- border:1px solid #ecdfb4ba;border-radius:15px;box-shadow:0 3px 10px #23372b33;
- font:700 13px/1.23 -apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif}
-#mk-flow span{min-width:0;text-align:left}
-#mk-flow span+span{padding-left:10px;border-left:1px solid #fff5d75c}
-#mk-flow b{display:inline-block;padding:2px 7px;background:#b9f6cb;color:#084a3b;border-radius:6px;font-size:14px}
-#mk-flow .idle b{background:#ffffff19;color:#f1f7f2}
-#mk-flow .slow b{background:#ffbf99;color:#772408}
-#mk-flow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff9e2;margin:3px 0 0 2px;font-size:12px}
-#mk-flow:after{content:'›';color:#ffd68c;font-size:21px;line-height:1}
+.hud #mk-flow{order:9;display:grid;gap:4px;box-sizing:border-box;
+ max-width:100%;width:max-content;min-width:min(194px,100%);cursor:pointer;touch-action:manipulation;pointer-events:auto;color:#fff8e1;
+ padding:6px 9px;margin:0;background:#103e35f7;border:1px solid #ecdfb4ba;border-radius:16px;box-shadow:0 3px 10px #23372b33;
+ font:700 12px/1.25 -apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif}
+#mk-flow .mk-speed-head,#mk-flow .mk-plates{display:flex;align-items:center;gap:6px}
+#mk-flow .mk-speed-head{justify-content:space-between;min-width:0}
+#mk-flow b:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#mk-flow b:last-child{flex:none}
+#mk-flow b.late{color:#ffbb98}
+#mk-flow .mk-plates>span,#mk-flow strong{position:relative;display:grid;justify-items:center;flex-shrink:0}
+#mk-flow .mk-dish,#mk-flow strong{width:39px;height:39px;border-radius:50%;background-color:#fff6dc;box-shadow:inset 0 0 0 2px var(--tag)}
+#mk-flow strong{border:1px solid #ffffff60;background:#ffffff16;color:#ffe0a5;place-items:center;font-size:13px}
+[data-pace]{--tag:#80531d}
+[data-pace=慢]{--tag:#bd3424}
+[data-pace=快]{--tag:#007746}
+[data-pace=空閒]{--tag:#586461}
+[data-pace=空閒] i{filter:grayscale(.65);opacity:.78}
+[data-pace=等取],[data-pace=已出]{--tag:#315b92}
+#mk-flow em,#mk-chain .mk-stall-row em{background:var(--tag);color:white;font-style:normal;font-weight:800;display:inline-block;text-align:center;min-width:25px;font-size:11px;line-height:15px;border-radius:8px;padding:0 5px}
+#mk-flow em{position:relative;margin-top:-6px;box-shadow:0 0 0 1px #fff5d7}
+#mk-chain .mk-bays{overflow:hidden;border:1px solid #e7d4b6;border-radius:16px;margin:7px 0 13px}
+#mk-chain .mk-stall-row{display:grid;grid-template-columns:43px 1fr auto;gap:7px;text-align:left;align-items:center;color:#493725;border-radius:0;background:#fffdf5;margin:0;padding:9px}
+#mk-chain .mk-stall-row+.mk-stall-row{border-top:1px dashed #dfd2bc}
+#mk-chain .mk-stall-row[data-pace=慢]{background:#fff1e4}
+#mk-chain .mk-stall-row[aria-current=true]{box-shadow:inset 4px 0 var(--tag);padding-left:11px}
+#mk-chain .mk-stall-row span:last-child{text-align:right}
+#mk-chain .mk-stall-row b{color:#3a3025;font-size:15px}
+#mk-chain .mk-stall-row small{display:block;margin-top:3px;font-size:12px;font-weight:550;color:#725e44}
+#mk-chain .mk-stall-row em{line-height:21px;font-size:13px;min-width:35px}
+@media(max-width:369px){
+ #mk-flow .mk-dish,#mk-flow strong{width:36px;height:36px}
+ #mk-flow .mk-plates{gap:5px}
+ #mk-chain .mk-stall-row{gap:5px;padding:8px 6px}
+ #mk-chain .mk-stall-row b{font-size:14px}
+ #mk-chain .mk-stall-row small{font-size:11px}
+}
 .hud:has(#mk-flow){width:min(343px,calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
 .hud #goalPill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #mk-chain .mk-pace{margin:9px 0 12px;background:white;padding:13px}
@@ -521,7 +545,7 @@ function meowDesk(T,h){
 #mk-chain .mk-lanes em{font-style:normal;font-size:12px;padding:2px 6px;border-radius:6px;background:#fff9}
 #mk-chain .mk-lanes .slow em{color:#fff;background:#a14517}
 @media(max-width:360px){
- .hud #mk-flow{gap:4px;padding:4px 7px}#mk-flow small{font-size:11px}
+ .hud #mk-flow{gap:4px;padding:4px 7px}
  .hud .pill{padding:3px 7px}
  #mk-chain .mk-lanes>div{font-size:12px;padding:8px}
 }
@@ -817,7 +841,7 @@ document.documentElement.dataset.mode=window.mkSlot;
 </svg>
 </div>
 <div class="select">
-<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.9</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>玩法手冊</button></div>
+<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.10</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>玩法手冊</button></div>
 <nav id="mk-games" aria-label="遊戲模式"></nav>
 <p id="menu-note">每個模式獨立存檔，進度留喺呢個瀏覽器。</p>
 </div>
@@ -1018,7 +1042,7 @@ if(list.some(x=>x.id===preferred&&x.saved))last=preferred;
 const pick=last||'guide';
 list.sort((a,b)=>Number(b.id===pick)-Number(a.id===pick));
 nav.innerHTML=list.map(({id,title,desc,icon,saved})=>
-'<a href="?play='+id+'&amp;v=059" id="start-'+id+'"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg></i>'+
+'<a href="?play='+id+'&amp;v=0510" id="start-'+id+'"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg></i>'+
 '<div><strong>'+title+'</strong><small>'+desc+'</small></div>'+
 (saved?'<em>繼續</em>':'')+'<b aria-hidden="true">›</b></a>').join('');
 if(!store)de('menu-note').textContent='呢個瀏覽器未能儲存進度，離開前請先匯出存檔。';
@@ -5736,7 +5760,7 @@ const cost=Ti.wood?0:dn.wood.price;
 if(q<cost)return card(8,'幫多幾枱客埋單','買木枱仲差 $'+Math.ceil(cost-q)+'，等夠錢就可以繼續。',null,null,false);
 return card(8,'套餐埋咗單，加張枱！','入去會先擺好第 4 張木枱。可以直接確認，亦可以拖去另一格。確認先扣 $'+cost+'。','試吓佈置',()=>mkEditor.open(null,'wood'));
 }
-if(!l.sawPace)return card(9,'想知邊度慢？','睇左上角「廚房｜樓面」。撳入去睇平均要等幾多秒，先決定幫手整餐定送餐。','睇出餐速度',read);
+if(!l.sawPace)return card(9,'想知邊度慢？','撳左上角嘅食物圖。紅色「慢」代表呢檔有客等得耐，綠色「快」代表出餐快。','睇出餐速度',read);
 return card(10,'到你做老闆喇！','「升級」開檔同進化餐品，「管理」請樓面，「佈置」搬枱。唔記得點玩，撳「分店」入面嘅「玩法手冊」。','自己經營',()=>finish(false));
 }
 function opened(){if(active()&&[2,9].includes(step))reading=step}
@@ -5769,7 +5793,7 @@ function mkHandbook(){
 const rows=[
 ['客人叫咗咩？','客人會自己入座落單。枱頂圖案代表餐品，× 2 即係兩份，剔號代表已上枱。撳圖案查呢枱嘅單，撳左上角時段就睇到全部客人。'],
 ['點樣出餐？','廚房自動整餐。想快啲就連撳出餐口嗰款食物，進度條滿，樓面就會去攞餐。冇單就等下一位客。'],
-['邊度慢？','撳「廚房｜樓面」。等開工或整緊都計廚房，整好等拎同送緊就計樓面。上面係而家等得最耐嗰份，下面係最近 60 秒上枱嘅平均時間。'],
+['邊度慢？','撳左上角食物圖睇全部檔口。綠色「快」代表近 60 秒出餐平均唔超過 8 秒，而且冇積單。紅色「慢」代表有餐排隊達 6 秒，或落單後 14 秒都未煮好。「等取」係出餐口擺滿，等樓面攞餐。'],
 ['應該請邊個？','廚房慢，先幫積單嗰檔加速，或者喺「升級」入面嘅招聘中心安排廚師。樓面慢，就去「管理」聘請或訓練樓面。兩邊空閒可以先留起啲錢。'],
 ['點解現金未加？','一組客人食完先埋單，同一組叫兩款或以上會多收 8%。收入會扣食材同租金，當值員工要出糧。「淨額」係按最近生意估算嘅每分鐘淨收入。'],
 ['點先升到級？','撳「升級」揀檔口。賣夠指定份數同儲夠錢就可以進化餐品。廚師靠出餐累積經驗，喺「招聘中心」嘅「我的團隊」睇晉升條件。'],
@@ -6233,7 +6257,7 @@ function mkShowcases(){
 const sample=window.mkSlot==='cases',targets=[];
 const root=document.createElement('section');root.id='mk-cases';root.hidden=true;
 root.setAttribute('aria-label','展示櫃');
-const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=059">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
+const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=0510">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
 root.innerHTML='<header>'+back+'</header><div class="mc-body"><div class="mc-info"><div id="mc-icon"></div><div><b id="mc-name"></b><div id="mc-wait"></div></div><strong id="mc-time"></strong><button id="mc-open">檔口詳情</button></div><div class="mc-track"><i></i></div><span id="mc-tip"></span></div><nav aria-label="切換展示櫃"></nav>';
 document.body.append(root);
 const nav=root.querySelector('nav'),bar=root.querySelector('.mc-track i');
@@ -6372,7 +6396,7 @@ return z;
 // Track individual plates. "nn" counts simulated seconds, so background time,
 // table moves and leaving the shop must never become delivery time.
 const mkFlow=(()=>{
-let recent=[],button,next=0,last='';
+let recent=[],cooks=[],button,focusBay='',next=0,last='';
 function order(job,saved){
 const known=Number.isFinite(saved?.age)&&saved.age>=0;
 job.placed=nn-(known?saved.age:0);
@@ -6383,21 +6407,29 @@ return job;
 function snapshot(job){
 return {age:+(nn-job.placed).toFixed(4),wait:job.readyAt==null?null:+(nn-job.readyAt).toFixed(4),partial:!!job.partial};
 }
-function ready(job){job.readyAt=nn}
+function ready(job){
+job.readyAt=nn;
+if(!job.partial&&Number.isFinite(job.placed)&&nn>=job.placed)cooks.push({s:job.station,at:nn,time:nn-job.placed});
+}
 function served(job){
 if(job.partial||!Number.isFinite(job.placed)||!Number.isFinite(job.readyAt))return;
 recent.push({at:nn,k:job.readyAt-job.placed,f:nn-job.readyAt});
 }
-function reset(){recent=[];next=0}
+function reset(){recent=[];cooks=[];next=0}
 function scan(){
 while(recent.length&&recent[0].at<nn-60)recent.shift();
+while(cooks.length&&cooks[0].at<nn-60)cooks.shift();
 const stalls=new Map();
+for(const s of re)if(s.unlocked)stalls.set(s,{s,count:0,waiting:0,done:0,moving:0,old:0,queue:0,total:0,n:0});
+for(const p of cooks){
+const a=stalls.get(p.s);
+if(a){a.n++;a.total+=p.time}
+}
 let waiting=0,cooking=0,held=0,onWay=0,oldFloor=0,pickup=0;
 for(const job of In){
 if(job.type!=='serve')continue;
 const s=job.station;
-if(!stalls.has(s))stalls.set(s,{s,count:0,waiting:0,done:0,old:0,queue:0});
-const a=stalls.get(s);
+const a=stalls.get(s);if(!a)continue;
 if(job.snap?.cooked){
 a.done++;held++;pickup=Math.max(pickup,nn-job.readyAt);continue;
 }
@@ -6411,6 +6443,7 @@ for(const w of $e){
 const j=w.task;
 if(j?.type!=='serve')continue;
 for(const plate of j.side?[j,j.side]:[j]){
+const a=stalls.get(plate.station);if(a)a.moving++;
 onWay++;oldFloor=Math.max(oldFloor,nn-plate.readyAt);
 }
 }
@@ -6419,10 +6452,19 @@ onWay++;oldFloor=Math.max(oldFloor,nn-plate.readyAt);
 let blocked=0,oldKitchen=0,slowest=null,worst=0;
 for(const a of stalls.values()){
 oldKitchen=Math.max(oldKitchen,a.old);
-if(!a.count)continue;
-if(a.waiting&&a.done>=4){blocked+=a.waiting;continue}
+a.mean=a.n?a.total/a.n:null;
+a.active=a.count+a.done+a.moving;
 const score=Math.max(a.queue/6,a.old/14);
-if(score>worst){slowest=a;worst=score}
+
+
+if(!a.active)a.label='空閒';
+else if(a.waiting&&a.done>=4){a.label='等取';blocked+=a.waiting;continue}
+else if(score>=1)a.label='慢';
+else if(a.waiting)a.label='排隊';
+else if(a.n&&a.mean<=8&&a.old<=8)a.label='快';
+else if(!a.count)a.label='已出';
+else a.label='煮緊';
+if(score>worst||(score>0&&score===worst&&a.waiting>slowest.waiting)){slowest=a;worst=score}
 }
 const kSlow=worst>=1,fSlow=pickup>=4||oldFloor>=9||blocked>0;
 const kN=waiting+cooking,fN=held+onWay;
@@ -6430,7 +6472,7 @@ const k={count:kN,slow:kSlow,status:kSlow?'偏慢':blocked?'等取餐':!kN?'空�
 const f={count:fN,slow:fSlow,status:fSlow?'偏慢':!fN?'空閒':held?'待送':'順暢',old:oldFloor};
 const n=recent.length;
 if(n){k.avg=recent.reduce((x,d)=>x+d.k,0)/n;f.avg=recent.reduce((x,d)=>x+d.f,0)/n}
-return {k,f,n,slowest,waiting,cooking,held,onWay,blocked,pickup};
+return {k,f,n,slowest,waiting,cooking,held,onWay,blocked,pickup,rows:[...stalls.values()]};
 }
 function summary(x){
 const {k,f,slowest:a,blocked}=x;
@@ -6441,31 +6483,50 @@ if(k.slow)return ['慢喺「'+a.s.name+'」','呢檔仲有 '+a.count+' 份未煮
 if(!k.count&&!f.count)return ['暫時冇餐要出',mkWorld.door.length?'門口有客等位，留意枱位安排。':'等下一張單再睇。'];
 return [x.waiting?'有餐排隊，暫時未算慢':'出餐順暢','暫時唔使加人，留意有冇餐等得太耐。'];
 }
-function part(lane,name,line){
-const type=lane.slow?'slow':lane.count?'go':'idle';
-const status=lane.slow?'慢':!lane.count?'空閒':lane.status==='等取餐'?'等取餐':'順暢';
-return '<span class="'+type+'"><b>'+name+status+'</b><small>'+line+'</small></span>';
+const rank={'慢':0,'等取':1,'快':2,'排隊':3,'煮緊':4,'已出':5,'空閒':6};
+function tile(a){
+return '<span data-bay="'+a.s.idx+'" data-pace="'+a.label+'" title="'+a.s.name+' · '+a.label+'">'+mkIcon(a.s)+'<em>'+a.label+'</em></span>';
 }
 function paint(force=false){
 if(!button||(!force&&nn<next))return;
 next=nn+.45;
-const {k,f,slowest:a,waiting,held,blocked}=scan();
-const kLine=k.slow?a.s.name+' · '+a.count+'份':blocked?'等樓面取餐':waiting?waiting+'份等開工':k.count?'煮緊 '+k.count+'份':'等落單';
-const fLine=held?held+'份等送餐':f.count?'送緊 '+f.count+'份':'冇餐等送';
-const h=part(k,'廚房',kLine)+part(f,'樓面',fLine);
-if(h!==last){button.innerHTML=h;last=h}
+const {k,f,rows,slowest,blocked}=scan();
+const cap=innerWidth<370?5:6;
+const shown=rows.length<=cap?rows:rows.slice().sort((a,b)=>(b===slowest)-(a===slowest)||rank[a.label]-rank[b.label]).slice(0,cap-1);
+shown.sort((a,b)=>a.s.x-b.s.x);
+const left=rows.length-shown.length;
+const title=k.slow?'廚房慢 · '+slowest.s.name:blocked?'廚房等取餐':k.count?'廚房順暢':'廚房空閒';
+const floor=f.slow?'樓面慢 · '+f.count+'份':f.count?'樓面順暢':'樓面空閒';
+const h='<span class="mk-speed-head"><b class="'+(k.slow?'late':'')+'">'+title+'</b><b class="'+(f.slow?'late':'')+'">'+floor+' ›</b></span>'+
+'<span class="mk-plates">'+shown.map(tile).join('')+(left?'<strong>+'+left+'</strong>':'')+'</span>';
+if(h===last)return;
+button.innerHTML=h;last=h;
+button.setAttribute('aria-label',title+'，'+floor+'。'+shown.map(a=>a.s.name+a.label).join('，')+'。查看全部檔口');
+}
+function board(action){
+const x=scan();
+const items=x.rows.sort((a,b)=>(String(b.s.idx)===focusBay)-(String(a.s.idx)===focusBay)).map(a=>{
+const text=a.label==='等取'?'出餐口已滿':a.count?(a.waiting?'排隊 '+a.waiting:'煮緊 '+a.count)+' 份 · 最耐 '+Math.floor(a.old+.000001)+' 秒':a.done?'待攞 '+a.done+' 份':a.moving?'送緊 '+a.moving+' 份':'暫時冇單';
+return '<button class="mk-stall-row" '+(String(a.s.idx)===focusBay?'aria-current="true"':'')+' data-pace="'+a.label+'" data-mk="bay:'+a.s.idx+'">'+mkIcon(a.s)+
+'<span><b>'+a.s.name+'</b><small>'+text+'</small></span><span><em>'+a.label+'</em><small>'+(a.n?'平均 '+a.mean.toFixed(1)+' 秒':'未有平均')+'</small></span></button>';
+}).join('');
+return '<div class="mk-bar"><h3>各檔出餐</h3><b>撳圖睇檔口</b></div><p>近 60 秒由落單到煮好，唔計送餐。</p>'+
+'<section class="mk-bays">'+items+'</section>'+panel(action,x)+action('orders','即時餐單','quiet');
 }
 function mount(){
 button=document.createElement('button');button.id='mk-flow';button.type='button';
 button.title='查看出餐速度同即時餐單';
-button.onclick=()=>mkPage.show('orders');
+button.onclick=e=>{
+focusBay=e.target.closest('[data-bay]')?.dataset.bay??'';
+mkPage.show(mkTutor.active()?'orders':'pace');
+};
 const hud=document.querySelector('.hud');hud.append(button);paint(true);
 const offsetToast=()=>de('toast').style.top=Math.ceil(hud.getBoundingClientRect().bottom+8)+'px';
 if(window.ResizeObserver)new ResizeObserver(offsetToast).observe(hud);
 offsetToast();
 }
-function panel(action){
-const x=scan(),{k,f,n,slowest:a}=x;
+function panel(action,x=scan()){
+const {k,f,n,slowest:a}=x;
 const [title,tip]=summary(x);
 function lane(o,name,line){
 return '<div class="'+(o.slow?'slow':o.count?'go':'idle')+'"><b>'+name+'<em>'+o.status+'</em></b><span>'+line+'</span><span>'+(o.count?'最耐 '+Math.floor(o.old)+' 秒':'暫時冇單')+'</span></div>';
@@ -6477,7 +6538,7 @@ lane(k,'廚房','排隊 '+x.waiting+' · 煮緊 '+x.cooking)+lane(f,'樓面','�
 '<p class="mk-mean">'+average+'</p>'+
 (f.slow?action('floor','睇樓面人手','quiet'):kitchen?action('stall:'+a.s.idx,'睇'+a.s.name+'檔','quiet'):'')+'</article>';
 }
-return {order,snapshot,ready,served,reset,scan,mount,paint,panel};
+return {order,snapshot,ready,served,reset,scan,mount,paint,panel,board};
 })();
 
 // Shop training is separate from promotions of individual cats. One rank adds
@@ -7166,7 +7227,7 @@ return '<article><div class="mk-bar"><h3>'+u.name+'</h3><b>Lv.'+n+' / 4</b></div
 }
 function render(reset=false){
 const s=C.summary(),g=s.gate,store=s.shops[s.current];
-dlg.querySelector('h2').textContent=({home:'我的分店',manual:'玩法手冊',ledger:'收支明細',fit:'店舖投資',sites:'集團舖位',buy:'確認買入舖位',road:'開舖計劃',orders:'即時餐單',expand:'擴建儲款',branch:'開舖儲款',cats:'集團調職',privacy:'存檔與私隱',offer:g.to||'開業',recall:'調回後備',restore:'還原備份'})[tab];
+dlg.querySelector('h2').textContent=({home:'我的分店',manual:'玩法手冊',ledger:'收支明細',fit:'店舖投資',sites:'集團舖位',buy:'確認買入舖位',road:'開舖計劃',pace:'檔口速度',orders:'即時餐單',expand:'擴建儲款',branch:'開舖儲款',cats:'集團調職',privacy:'存檔與私隱',offer:g.to||'開業',recall:'調回後備',restore:'還原備份'})[tab];
 for(const btn of dlg.querySelectorAll('footer button'))btn.setAttribute('aria-current',String(btn.dataset.mk===tab));
 const warning=s.unwritable?'<p class="danger">儲存失敗，請先匯出備份。</p>':'';
 let h=warning+`<div class="mk-bank"><span>集團現金</span><strong>${money(s.cash)}</strong></div>`;
@@ -7200,6 +7261,8 @@ return '<div class="mk-stat"><span>'+(i+1)+'　'+t.name+'</span><b>'+(s.shops[i]
 }).join('')+'</article>';
 }else if(tab==='manual'){
 h=mkHandbook()+action('orders','睇即時餐單')+action('home','返回分店','quiet');
+}else if(tab==='pace'){
+h=mkFlow.board(action);
 }else if(tab==='orders'){
 const tables=C.orders();
 const left=C.secondsLeft;
@@ -7255,7 +7318,7 @@ if(Zi)tc(false);
 de('upgradePanel').classList.remove('show');de('card').classList.remove('show');
 if(first==='orders'){mkFlow.paint(true);mkTutor.opened()}
 change(first);if(!dlg.open)dlg.showModal();
-clearInterval(timer);timer=setInterval(()=>{if(dlg.open&&!C.sleeping&&['home','expand','branch','orders','offer','ledger','road','fit','buy','sites'].includes(tab)&&!dlg.querySelector(':active'))render()},2000)
+clearInterval(timer);timer=setInterval(()=>{if(dlg.open&&!C.sleeping&&['home','expand','branch','pace','orders','offer','ledger','road','fit','buy','sites'].includes(tab)&&!dlg.querySelector(':active'))render()},2000)
 }
 dlg.addEventListener('close',()=>{clearInterval(timer);mkTutor.closed()});
 dlg.onclick=e=>{
@@ -7276,7 +7339,7 @@ if(op==='upgrade'){
 const ok=C.improvement(+x,+y);
 info=ok?'':'未能完成，請核對等級同周轉金。';render();if(ok)C.native('haptic','success');return
 }
-if(op==='stall'&&re[+x]?.unlocked){dlg.close();ui(re[+x]);return}
+if((op==='stall'||op==='bay')&&re[+x]?.unlocked){dlg.close();ui(re[+x]);return}
 if(op==='floor'){dlg.close();ui(null,'manage');de('upList').scrollTop=0;return}
 if(op==='hire'){dlg.close();desk3.show();return}
 if(op==='offer')selected=C.summary().gate.index;
@@ -7305,7 +7368,7 @@ return {show,restore:code=>{show();change('privacy');const box=list.querySelecto
 var mkPage;
 function mkReturnHome(){
 try{localStorage.setItem('mk.hk.trial.v1.last',window.mkSlot)}catch{}
-const u=new URL(location.href);u.search='?v=059';u.hash='';location.assign(u.href);
+const u=new URL(location.href);u.search='?v=0510';u.hash='';location.assign(u.href);
 }
 function bootChain(){
 v.serviceCount=0;Er();mkLoadFloor(mkStarter());
