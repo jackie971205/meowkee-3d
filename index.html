@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.5.11</title>
+<title>喵記茶餐廳 3D · 街坊小店 0.5.12</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a180e;font-family:'PingFang TC','PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif}
@@ -884,22 +884,39 @@ html[data-mode=menu] body>:not(#mk-demo-intro),html:not([data-mode=menu]) #mk-de
 #mk-demo-intro h2{font-size:19px;margin:0}
 #start-manual,#manual-back{color:#12614e;box-shadow:none;background:#e3efdc;border:0;min-height:38px;padding:5px 11px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700}
 #mk-demo-intro :is(button,i) svg,#mk-home svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;width:18px;height:18px}
-#mk-demo-intro nav{margin-top:8px;display:grid;gap:6px}
-#mk-demo-intro a{background:#fffdf5;padding:9px 12px;text-decoration:none;border:1px solid #e9d9b9;border-radius:15px;color:#432f1e;box-shadow:0 2px #eadbbd;min-height:61px}
-#mk-demo-intro a>div{flex:1;min-width:0}
-#mk-demo-intro a strong{font-size:16px;line-height:1.3}
-#mk-demo-intro a small{display:block;font-size:12.5px;line-height:1.32;margin-top:2px;color:#755b42}
-#mk-demo-intro a i{flex:none;display:grid;place-items:center;color:#91602d;background:#fdebbf;border-radius:11px;width:36px;height:36px}
-#mk-demo-intro a i svg{width:23px;height:23px}
-#mk-demo-intro a em{font:700 12px/1.25 system-ui;color:#0c6753;background:#e0f1e3;padding:4px 7px;border-radius:8px}
-#mk-demo-intro a b{font:500 24px/1 Arial;color:#937557}
-#mk-demo-intro a:first-child{color:#fff9e8;background:#126353;box-shadow:0 3px #083d34;border-color:#126353;margin-bottom:3px;min-height:68px}
-#mk-demo-intro a:first-child :is(b,small){color:#fff3c8}
-#mk-demo-intro a:first-child i,#mk-demo-intro a:first-child em{background:#ffd881;color:#603417}
-#mk-demo-intro a:first-child strong{font-size:18px}
-#mk-demo-intro a:hover{filter:brightness(.97)}
-#mk-demo-intro a:active{transform:translateY(2px)}
-#menu-note{font-size:12px;color:#735639;text-align:center;margin:13px 0 0;line-height:1.35}
+#mk-demo-intro nav{margin-top:10px;display:grid;gap:11px}
+#mk-demo-intro #mk-games a,#mk-extras>summary,.mk-shop,.mk-play{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none}
+#mk-demo-intro #mk-games a,#mk-extras{border-radius:17px;color:#432f1e;background:#fffdf5;border:1px solid #e4d3b2;box-shadow:0 2px #e6d5b5}
+#mk-demo-intro #mk-games a,#mk-extras>summary{padding:13px;min-height:70px;cursor:pointer}
+#mk-extras>summary{list-style:none}
+#mk-extras>summary::-webkit-details-marker{display:none}
+#mk-extras>summary>svg{width:19px;fill:none;stroke:#735e43;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mk-extras[open]>summary>svg{transform:rotate(180deg)}
+#mk-extras[open] #mk-trial-info{display:none}
+#mk-extras p{font-size:13px;margin:0 13px 9px;color:#68533b;line-height:1.4}
+#mk-demo-intro #mk-games #mk-extras a{border:none;box-shadow:none;border-top:1px dashed #e4d3b2;border-radius:0;padding:12px 0;margin:0 13px}
+#mk-games :is(summary,a,.mk-shop)>div{flex:1;min-width:0}
+#mk-games strong{font-size:17px;font-weight:780;line-height:1.25}
+#mk-games small,.mk-save{display:block;font-size:13px;line-height:1.5;margin-top:3px;color:#725536}
+#mk-games .mk-save{color:#146350;font-size:12px;font-weight:600}
+#mk-games i{flex:none;display:grid;place-items:center;color:#8a591f;background:#ffebbf;border-radius:12px;width:39px;height:39px}
+#mk-demo-intro #mk-games i svg{width:24px;height:24px}
+#mk-games em{font:650 11px/1.35 system-ui;color:#145c4b;background:#deeee1;padding:3px 6px;border-radius:7px;margin-left:8px;display:inline-block;vertical-align:2px}
+#mk-games :is(em,.mk-save):empty{display:none}
+#mk-games b{font:500 24px/1 Arial;color:#937557}
+#mk-demo-intro #mk-games #start-story{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;color:#fff9e8;background:#115f4e;border:1px solid #0e5444;box-shadow:0 3px #073f36}
+#start-story strong{font-size:21px;letter-spacing:.035em}
+#start-story small{color:#e6f6ec}
+#start-story i{color:#6e4418;background:#ffdb8d;width:44px;height:44px}
+#mk-demo-intro #start-story i svg{width:28px;height:28px}
+.mk-play{justify-content:space-between;border-top:1px solid #ffffff40;padding-top:12px}
+#mk-story-state{color:#fff8d7;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.5;font-weight:650}
+#mk-games #mk-play-now{background:#ffda83;border-radius:12px;box-shadow:0 2px #bb8126;color:#503414;font:800 16px/1.2 system-ui;white-space:nowrap;padding:12px}
+#mk-play-now::after{content:' ›'}
+#mk-games :is(a,summary):focus-visible{outline:3px solid #ef7c38;outline-offset:2px}
+#mk-games :is(a,summary):active{transform:translateY(1px)}
+#menu-note{font-size:12px;color:#735639;text-align:center;margin:13px 0 2px;line-height:1.5}
+
 #menu-manual{border:0;width:min(410px,94vw);max-width:96vw;max-height:86dvh;padding:0;border-radius:20px;background:#fff8e7;color:#403225;box-shadow:0 18px 54px #0004}
 #menu-manual::backdrop{background:#0b281fbb}
 #menu-manual header{position:sticky;top:0;padding:10px 15px;background:#125b4d;color:white}
@@ -907,29 +924,35 @@ html[data-mode=menu] body>:not(#mk-demo-intro),html:not([data-mode=menu]) #mk-de
 #menu-manual details+details{border-top:1px dashed #dccdb1}
 #menu-manual summary{padding:13px 0;color:#125846;font-size:16px;font-weight:750;cursor:pointer}
 #menu-manual p{margin:0 0 13px;line-height:1.6;font-size:15px}
-@media(max-height:780px){
- #mk-demo-intro .title{padding:10px 0}
+@media(max-height:740px){
+ #mk-demo-intro .title{padding:8px 0}
  #mk-demo-intro .stars{display:none}
- #mk-demo-intro .hero svg{height:17dvh}
- #mk-demo-intro a,#mk-demo-intro a:first-child{min-height:55px;padding:7px 10px}
+ #mk-demo-intro .hero svg{height:18dvh}
 }
 @media(max-height:655px),(max-width:350px){
  #mk-demo-intro{padding:calc(6px + env(safe-area-inset-top)) 7px calc(6px + env(safe-area-inset-bottom))}
- #mk-demo-intro .title p{display:none}
+ #mk-demo-intro .title p,#mk-demo-intro .stars{display:none}
  #mk-demo-intro .title{padding:4px}
- #mk-demo-intro .hero svg{height:16dvh}
+ #mk-demo-intro .hero svg{height:17dvh}
  #mk-demo-intro .select{padding:6px 9px 9px}
- #mk-demo-intro a,#mk-demo-intro a:first-child{min-height:49px;padding:4px 7px;gap:6px}
- #mk-demo-intro a strong,#mk-demo-intro a:first-child strong{font-size:15px}
- #mk-demo-intro a small{font-size:11.5px}
- #mk-demo-intro a i{width:30px;height:32px}
- #mk-demo-intro a em{padding:3px 4px}
- #menu-note{margin-top:8px;font-size:11px}
+ #mk-demo-intro nav{gap:8px;margin-top:6px}
+ #mk-demo-intro #mk-games a,#mk-extras>summary{min-height:58px;padding:8px;gap:8px}
+ #mk-demo-intro #mk-games #start-story{padding:11px;gap:8px}
+ #mk-games #mk-play-now{font-size:14px;padding:11px 10px}
+ #mk-games strong{font-size:15px}
+ #start-story strong{font-size:18px}
+ #mk-games small,#mk-story-state,#mk-games .mk-save{font-size:12px}
+ #mk-games i{width:33px;height:33px}
+ #mk-extras p{font-size:12px}
+ #mk-demo-intro #mk-games #mk-extras a{margin:0 8px}
+ .mk-play{padding-top:8px;gap:7px}
+ #menu-note{margin-top:9px;font-size:11px}
 }
 @media(min-width:730px) and (max-height:770px){
  #mk-demo-intro .board{display:grid;grid-template-columns:1fr 1.1fr;width:min(860px,100%)}
  #mk-demo-intro .hero{display:flex;flex-direction:column;justify-content:center}
  #mk-demo-intro .hero svg{height:auto}
+ #mk-demo-intro .hero{position:sticky;top:0;max-height:100dvh;align-self:start;min-height:min(91dvh,460px)}
 }
 #mk-home{position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));pointer-events:auto;z-index:8;display:grid;gap:2px;justify-items:center;padding:5px 7px;border:1px solid #f9e8bb96;background:#133f36ef;color:#fff3cf;box-shadow:0 2px 7px #0003;border-radius:14px;min-height:46px;font-size:11px;font-weight:750;line-height:1.2}
 .mk-case-open #mk-home,body:has(#upgradePanel.show,#card.show) #mk-home{display:none}
@@ -978,9 +1001,45 @@ document.documentElement.dataset.mode=window.mkSlot;
 </svg>
 </div>
 <div class="select">
-<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.11</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>玩法手冊</button></div>
-<nav id="mk-games" aria-label="遊戲模式"></nav>
-<p id="menu-note">每個模式獨立存檔，進度留喺呢個瀏覽器。</p>
+<div class="head"><h2>主選單 <small style="font-size:11px;color:#896441">0.5.12</small></h2><button id="start-manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>玩法手冊</button></div>
+<nav id="mk-games" aria-label="遊戲模式">
+<a href="?play=story&amp;v=0512" id="start-story">
+  <div class="mk-shop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-7h14l2 7Q19 14 15 10Q12 14 9 10Q5 14 3 10M5 13v8h14v-8m-9 8v-6h4v6"/></svg></i>
+    <div><strong>正式經營</strong><small id="mk-story-info"></small></div>
+  </div>
+  <div class="mk-play"><span id="mk-story-state"></span><b id="mk-play-now">開始經營</b></div>
+</a>
+<a href="?play=guide&amp;v=0512" id="start-guide">
+  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7q5 11-8 11T4 10M8 12v1m8-1v1m-6 3q2 2 4 0"/></svg></i>
+  <div><strong>新手教學</strong><em id="mk-lesson-label"></em><small id="mk-guide-info"></small><span class="mk-save" id="mk-guide-state"></span></div>
+  <b aria-hidden="true">›</b>
+</a>
+<details id="mk-extras">
+<summary>
+  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7M17.5 14v7"/></svg></i>
+  <div><strong>其他試玩模式</strong><small id="mk-trial-info"></small></div>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+<p>試玩唔會改動你嘅正式餐廳。</p>
+<a href="?play=dining&amp;v=0512" id="start-dining">
+ <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18h22M4 16a8 8 0 0 1 16 0ZM12 7V4m-2 0h4"/></svg></i>
+ <div><strong>晚市多人客</strong><em class="mk-last"></em><small>接待 1 至 8 人客，試拼枱同趕出餐</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
+</a>
+<a href="?play=duo&amp;v=0512" id="start-duo">
+ <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V6l11-3v18zm11-12h8v12h-8M6 9h3m-3 4h3m-3 4h3m7-4h2m-2 4h2"/></svg></i>
+ <div><strong>雙店經營</strong><em class="mk-last"></em><small>直接管理旺角同中環兩間舖</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
+</a>
+<a href="?play=learn&amp;v=0512" id="start-learn">
+ <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM4 9h16M10 9v12M14 15h6"/></svg></i>
+ <div><strong>自由練習</strong><em class="mk-last"></em><small>自己試升級、請人同擺枱</small><span class="mk-save"></span></div><b aria-hidden="true">›</b>
+</a>
+<a href="?play=cases&amp;v=0512" id="start-cases">
+ <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l3-5h12l3 5v11zM3 10h18M3 17h18M12 10v7M7 14h1m8 0h1"/></svg></i>
+ <div><strong>展示櫃試玩</strong><em>不存檔</em><small>睇明爐燒味同今日甜品</small></div><b aria-hidden="true">›</b>
+</a>
+</details>
+</nav>
+<p id="menu-note">各模式各自儲存，進度只留喺呢個瀏覽器。</p>
 </div>
 </div>
 <dialog id="menu-manual" aria-labelledby="manual-title"><header><h2 id="manual-title">玩法手冊</h2><button id="manual-back">返回主選單</button></header><div id="manual-text"></div></dialog>
@@ -1151,42 +1210,44 @@ const MKRules = (() => {
 })();
 
 function mkMainMenu(){
-const de=id=>document.getElementById(id);
-const rows=[
-['guide','跟阿喵開舖','新手教學 · 十步學識做生意','M4 10 3 3l6 3q3-1 6 0l6-3-1 7q5 11-8 11T4 10M8 12v1m8-1v1m-6 3q2 2 4 0'],
-['story','由旺角起家','由 $500 同三張木枱開始','M3 10l2-7h14l2 7Q19 14 15 10Q12 14 9 10Q5 14 3 10M5 13v8h14v-8m-9 8v-6h4v6'],
-['dining','晚市多人客','1–8 人客 · 拼枱、搭枱、繁忙出餐','M1 18h22M4 16a8 8 0 0 1 16 0ZM12 7V4m-2 0h4'],
-['duo','雙店經營','旺角 ＋ 中環 · 管理兩間舖','M2 21V6l11-3v18zm11-12h8v12h-8M6 9h3m-3 4h3m-3 4h3m7-4h2m-2 4h2'],
-['learn','自由練習','獨立練習檔 · 試升級同佈置','M4 3h16v18H4zM4 9h16M10 9v12M14 15h6'],
-['cases','展示櫃試玩','明爐燒味 ＋ 今日甜品 · 不存檔','M3 20V9l3-5h12l3 5v11zM3 10h18M3 17h18M12 10v7M7 14h1m8 0h1']
-];
-const nav=de('mk-games'),doc=de('menu-manual');
-const base='mk.hk.trial.v1.';
+const el=id=>document.getElementById(id),base='mk.hk.trial.v1.';
+const extras=el('mk-extras'),doc=el('menu-manual');
+const labels={dining:'晚市多人客',duo:'雙店經營',learn:'自由練習'};
+const ids=['story','guide',...Object.keys(labels)];
+const money=save=>'$'+Math.round(save.cash).toLocaleString('en-US');
+const state=save=>MKRules.sites[save.current].name+' · '+save.shops.length+' 間舖 · '+money(save);
+const note=el('menu-note').textContent;
 function render(){
-let last='',latest=0,preferred='',store;
-try{store=localStorage;preferred=store.getItem(base+'last')}catch{}
-const list=rows.map(([id,title,desc,icon])=>{
-let saved;
-if(id!=='cases'&&store)saved=MKRules.readSlots(store,base+id+'.');
-if(saved){
-if(saved.time>latest){last=id;latest=saved.time}
-if(id==='guide'&&(saved.shops[0].lesson?.done||saved.shops[0].lesson?.skip))title='教學店 · 自由經營';
-desc=MKRules.sites[saved.current].name+' · '+saved.shops.length+' 間舖 · $'+Math.round(saved.cash).toLocaleString('en-US');
+let store,last;
+try{store=localStorage;last=store.getItem(base+'last')}catch{store=null}
+el('menu-note').textContent=store?note:'呢個瀏覽器未能儲存進度，離開前請匯出存檔。';
+const saves=Object.fromEntries(ids.map(id=>[id,store&&MKRules.readSlots(store,base+id+'.')]));
+const {story,guide}=saves;
+el('mk-play-now').textContent=story?'繼續經營':'開始經營';
+el('mk-story-state').textContent=story?state(story):'旺角起家 · 3 張枱 · $500';
+el('mk-story-info').textContent=story?'返自己間舖，賺錢開分店':'由第一間茶餐廳開始，逐區開分店';
+const lesson=guide?.shops[0].lesson;
+const done=guide&&(!lesson||lesson.done||lesson.skip);
+el('mk-lesson-label').textContent=done?(lesson?.skip?'已跳過':'已完成'):'';
+el('mk-guide-state').textContent=guide?'教學店 · '+money(guide):'';
+el('mk-guide-info').textContent=done?'入教學店自由練習':guide?'接住上次嗰步學落單同出餐':'第一次玩？跟阿喵學出餐同請人';
+const recent=Object.keys(labels).includes(last)&&saves[last]?last:null;
+el('mk-trial-info').textContent=recent?'上次試玩　'+labels[recent]+' · '+money(saves[recent]):'晚市多人客、雙店經營等 4 種玩法';
+for(const id of Object.keys(labels)){
+const link=el('start-'+id);
+link.querySelector('.mk-save').textContent=saves[id]?state(saves[id]):'';
+link.querySelector('.mk-last').textContent=id===recent?'上次試玩':'';
 }
-return {id,title,desc,icon,saved};
+}
+el('manual-text').innerHTML=mkHandbook();
+el('start-manual').onclick=()=>doc.showModal();
+el('manual-back').onclick=()=>doc.close();
+extras.addEventListener('toggle',()=>{
+if(!extras.open)return;
+const bounds=extras.getBoundingClientRect();
+const panel=el('mk-demo-intro');
+if(bounds.bottom>innerHeight-8)panel.scrollTop+=Math.min(bounds.top-10,bounds.bottom-innerHeight+12);
 });
-if(list.some(x=>x.id===preferred&&x.saved))last=preferred;
-const pick=last||'guide';
-list.sort((a,b)=>Number(b.id===pick)-Number(a.id===pick));
-nav.innerHTML=list.map(({id,title,desc,icon,saved})=>
-'<a href="?play='+id+'&amp;v=0511" id="start-'+id+'"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg></i>'+
-'<div><strong>'+title+'</strong><small>'+desc+'</small></div>'+
-(saved?'<em>繼續</em>':'')+'<b aria-hidden="true">›</b></a>').join('');
-if(!store)de('menu-note').textContent='呢個瀏覽器未能儲存進度，離開前請先匯出存檔。';
-}
-de('manual-text').innerHTML=mkHandbook();
-de('start-manual').onclick=()=>doc.showModal();
-de('manual-back').onclick=()=>doc.close();
 render();
 addEventListener('pageshow',e=>{if(e.persisted)render()});
 addEventListener('storage',e=>{if(!e.key||e.key.startsWith(base))render()});
@@ -6486,7 +6547,7 @@ function mkShowcases(){
 const sample=window.mkSlot==='cases',targets=[];
 const root=document.createElement('section');root.id='mk-cases';root.hidden=true;
 root.setAttribute('aria-label','展示櫃');
-const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=0511">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
+const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=0512">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
 root.innerHTML='<header>'+back+'</header><div class="mc-body"><div class="mc-info"><div id="mc-icon"></div><div><b id="mc-name"></b><div id="mc-wait"></div></div><strong id="mc-time"></strong><button id="mc-open">檔口詳情</button></div><div class="mc-track"><i></i></div><span id="mc-tip"></span></div><nav aria-label="切換展示櫃"></nav>';
 document.body.append(root);
 const nav=root.querySelector('nav'),bar=root.querySelector('.mc-track i');
@@ -7946,7 +8007,7 @@ template.innerHTML='<p class="mk-explain-ops">'+(mkPart===3?'全部檔口都開�
 var mkPage;
 function mkReturnHome(){
 try{localStorage.setItem('mk.hk.trial.v1.last',window.mkSlot)}catch{}
-const u=new URL(location.href);u.search='?v=0511';u.hash='';location.assign(u.href);
+const u=new URL(location.href);u.search='?v=0512';u.hash='';location.assign(u.href);
 }
 function bootChain(){
 v.serviceCount=0;Er();mkLoadFloor(mkStarter());
