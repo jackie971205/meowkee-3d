@@ -1,0 +1,376 @@
+/* Meow Kee · shared chef simulation, independent of rendering and saves */
+
+function mkFoodType(s){
+ return ({"milktea":"茶水","pinebun":"烘焙","eggtart":"烘焙","noodle":"粉麵","cartnoodle":"粉麵","siumei":"熱廚","coffee":"茶水","dessert":"甜品","frenchtoast":"烘焙","satay":"粉麵","wonton":"粉麵","curry":"熱廚","porkchop":"熱廚","redbean":"甜品"})[typeof s==='string'?s:s?.id]||'其他';
+}
+function createMeowTeam(h) {
+  const posts='milktea pinebun eggtart noodle cartnoodle siumei coffee dessert frenchtoast satay wonton curry porkchop redbean'.split(' ');
+  const families=['茶水','烘焙','粉麵','熱廚','甜品'];
+  const family=posts.map(k=>families.indexOf(mkFoodType(k)));
+  const pay=[26,30,32,36,43,52,38,42,41,46,46,52,62,48];
+  const fees=[120,180,240,280,420,650,780,920,1100,1300,1500,1800,2100,2500];
+  const stages=['見習學徒','初級廚師','熟練廚師','資深廚師','星級大廚'];
+  const gates=[5,10,15,20], tuition=[180,600,1500,3600];
+  const xp=[0,5,12,20,30,45,65,90,118,150,195,245,305,375,450,540,640,750,870,1000];
+  const skills=['孖住煮 · 同款有排隊時，10% 機會多煮一份','快手 · 製作速度 +15%','細心 · 品質 +12 點','頂得住 · 積單 3 份起速度 +30%','招牌 · 落單比重 +25%','精打細算 · 人工 −25%','甜品師 · 甜品檔品質 +20 點'];
+
+  skills.push('茶膽調配 · 茶水檔速度 +18%，品質 +4 點','烘焙控溫 · 烘焙檔品質 +12 點，速度 +8%','輪流煮麵 · 粉麵有 2 份未煮好時，速度 +25%','爐火純青 · 累計做滿 30 份，熱廚檔品質 +18 點','甜品推介 · 甜品檔落單比重 +18%，品質 +9 點');
+  const cats=[['阿橘',2,0,'#ed9b48','爽朗'],['黑仔',3,1,'#57555c','好動'],['白雪',0,2,'#fdf5e8','文靜'],['肥波',3,3,'#b47b56','沉着'],['花花',1,4,'#f0c497','親人'],['墨墨',0,5,'#716e83','節儉'],['布甸',4,6,'#efb865','溫柔'],['小麥',1,1,'#d09b60','好動'],['豆丁',2,3,'#c08767','沉着'],['荔枝',4,4,'#edb8b0','親人'],['阿虎',3,0,'#d08747','爽朗'],['芝麻',2,5,'#998e86','節儉'],['桃桃',1,2,'#f5c1a8','文靜'],['青檸',0,1,'#c3b89e','好動'],['阿福',3,5,'#ceb397','節儉'],['椰絲',4,0,'#fff7ed','爽朗'],['奶蓋',0,3,'#f7cea6','沉着'],['栗子',2,2,'#95634e','文靜']].map(([name,team,skill,fur,mood],id)=>({id,name,team,skill,fur,mood,specialty:families[team],ability:skills[skill]}));
+  
+  // The first 18 IDs stay stable. Later hires have distinct names and specialities.
+  const familyNames=Array.from('梁陳林周何黃許郭張楊鄧羅葉吳徐李謝胡');
+  const givenNames=['小魚','阿米','豆沙','小葵','多士','芒果','糖糖','小茶','阿霧'];
+  const coats=['#d3995e','#979797','#f2dbb5','#d9ae78','#aa8372','#b9b9b9','#e1d8ca'];
+  for(let a=0;a<givenNames.length;a++)for(let b=0;b<18;b++){
+    const template=cats[(b+a*5)%18];
+    const skill=b<9 ? template.team+7 : template.skill;
+    cats.push({...template,classic:template.skill,variant:skill,skill,ability:skills[skill],id:cats.length,name:familyNames[b]+givenNames[a],fur:coats[(b+2*a)%7]});
+  }
+  let B, index, owned;
+  const order=cats.map(c=>c.id);
+  for(let i=0;i<6;i++){
+    order.splice(order.indexOf(18+i),1);order.splice(5+3*i,0,18+i);
+  }
+  function offset(cursor,n){return order[(order.indexOf(cursor%cats.length)+n)%order.length]}
+  const int=(n,max)=>Number.isFinite(n)?Math.max(0,Math.min(max,Math.floor(n))):0;
+  const post=k=>posts.indexOf(k);
+  const at=k=>index[k]||null;
+  const match=(id,k)=>id!=null && !!cats[id] && cats[id].team===family[post(k)];
+  const wage=(k,id=at(k)?.id)=>Math.round((h.pool?.()?.rate(id)??pay[post(k)])*(cats[id]?.skill===5?.75:1));
+  function price(){
+    const n=B.people.length,base=fees[Math.min(fees.length-1,n)];
+    if(!n||!h.ownerShift?.())return base;
+    return Math.max(base,n===1?900:1260+60*(n-2))
+  }
+  function level(p){
+    if(!p)return 0;
+    let n=1,cap=(gates[p.rank]||21)-1;
+    while(n<cap&&p.xp>=xp[n]) n++;
+    return n;
+  }
+  function next(p){
+    if(!p||p.rank>=4)return null;
+    const level=gates[p.rank],need=xp[level-1];
+    return {level,need,cost:tuition[p.rank],ready:p.xp>=need,title:stages[p.rank+1]};
+  }
+  function effects(k,p=at(k),load=0){
+    if(!p)return {speed:1,quality:0,draw:1};
+    let cat=cats[p.id],steps=level(p)-1;
+    const own=match(p.id,k)?cat.skill:-1;
+    const bonus=cat.skill===1?.15:cat.skill===3&&load>=3?.3:own===7?.18:own===8?.08:own===9&&load>=2?.25:0;
+    const quality=2+steps+p.rank+(p.focus==="taste"?5*(p.craft||0):0)+2*Math.max(0,steps-9)+(p.rank>=2?7:0)+(p.rank>=3?10:0)+(p.rank===4?12:0)+(cat.skill===2?12:own===6?20:own===7?4:own===8?12:own===10&&p.xp>=30?18:own===11?9:0);
+    return {speed:(1+steps*.03)*(1+(p.focus==="pace"?.1*(p.craft||0):0))*(p.rank>=1?1.12:1)*(1+bonus)*(match(p.id,k)?1.08:1),quality,draw:cat.skill===4?1.25:own===11?1.18:1};
+  }
+  function refresh(){
+    index=Object.create(null);owned=new Map;
+    for(const p of B.people){owned.set(p.id,p);if(p.post&&p.site===h.site())index[p.post]=p}
+  }
+  function sync(k){
+    if(k) h.mirror(k,at(k),level(at(k)));
+  }
+  function syncAll(){refresh();posts.forEach(sync)}
+  function load(data,legacy=[]){
+    const fresh=data?.v!==1||!Array.isArray(data.people);
+    B={v:1,abilities:1,people:[],tickets:fresh?2:int(data.tickets,99),total:fresh?0:int(data.total,1e9),cursor:fresh?0:int(data.cursor,100000),until:fresh?h.now()+300000:Math.min(h.now()+300000,int(data.until,1e14)),branch:fresh?0:int(data.branch,10000)};
+    for(const r of (fresh?legacy:data.people).slice(0,cats.length)){
+      if(!r||!Number.isInteger(r.id)||!cats[r.id]||B.people.some(p=>p.id===r.id))continue;
+      const site=fresh?0:int(r.site,9);const k=posts.includes(r.post)&&(site!==h.site()||h.open(r.post))&&!B.people.some(p=>p.post===r.post&&p.site===site)?r.post:null;
+      const old=Math.max(1,int(r.level,20)),rank=fresh?gates.filter(g=>g<=old).length:int(r.rank,4);
+      B.people.push({id:r.id,site,post:k,rank,batches:int(r.batches,5),focus:r.focus==='taste'||r.focus==='pace'?r.focus:null,craft:rank===4?int(r.craft,3):0,xp:Math.max(int(r.xp,1e8),fresh?xp[old-1]:0,rank?xp[gates[rank-1]-1]:0)});
+    }
+    for(const c of cats.slice(18))c.skill=c.variant,c.ability=skills[c.variant];
+    for(const p of B.people){
+      const c=cats[p.id];
+      if(p.id>=18&&(!data?.abilities||data.people.find(x=>x?.id===p.id)?.classic)){
+        p.classic=true;c.skill=c.classic;c.ability=skills[c.classic];
+      }
+    }
+    syncAll();return B;
+  }
+  function roll(){
+    const now=h.now();
+    if(B.until<=now){const t=1+Math.floor((now-B.until)/300000);B.cursor=offset(B.cursor,3*t);B.until+=t*300000}
+    const ids=[];
+    for(let n=0;n<cats.length&&ids.length<3;n++){
+      const id=offset(B.cursor,n);
+      if(!owned.has(id))ids.push(id);
+    }
+    return ids;
+  }
+  function reroll(){
+    const list=roll();if(!B.tickets||cats.length-owned.size<=3)return false;
+    B.cursor=offset(list.at(-1),1);B.tickets--;B.until=h.now()+300000;return true;
+  }
+  function hire(k,id,quote=price(),reserve=false){
+    const pool=h.pool?.();
+    if(reserve){
+      if(!pool||pool.room()&&posts.some(x=>h.open(x)&&!at(x))||!roll().includes(id)||owned.has(id)||quote!==price()||!h.spend(quote))return false;
+      B.people.push({id,site:h.site(),post:null,xp:0,rank:0});refresh();return true
+    }
+    if(pool&&!pool.room())return false;
+    if(!posts.includes(k)||!h.open(k)||at(k)||!roll().includes(id)||owned.has(id)||quote!==price()||!h.spend(quote))return false;
+    const p={id,site:h.site(),post:k,xp:0,rank:0};
+    B.people.push(p);refresh();sync(k);return true;
+  }
+  function move(id,dest){
+    const p=owned.get(id);
+    if(!p||p.post&&p.site!==h.site()||dest===p.post||(dest!==null&&(!posts.includes(dest)||!h.open(dest))))return false;
+    const from=p.post,other=at(dest);
+    if(!from&&dest&&!other&&h.pool?.()&&!h.pool().room())return false;
+    if(other)other.post=from;
+    p.post=dest;p.site=h.site();refresh();sync(from);sync(dest);return true;
+  }
+  function promote(id,rank){
+    const p=owned.get(id),step=next(p);
+    if(!step?.ready||p.post&&p.site!==h.site()||p.rank!==rank||!h.spend(step.cost))return false;
+    p.rank++;sync(p.post);return true;
+  }
+  function batch(){
+    const staff=B.people.filter(p=>p.post&&p.site===h.site()&&next(p)?.ready);
+    const total=staff.reduce((a,p)=>a+next(p).cost,0);
+    return {staff,total,key:h.site()+'-'+total+'-'+staff.map(p=>[p.id,p.post,p.rank].join('.')).join('-')};
+  }
+  function promoteAll(key){
+    const b=batch();
+    if(!b.staff.length||key!==b.key||!h.spend(b.total))return null;
+    for(const p of b.staff){p.rank++;sync(p.post)}
+    return b;
+  }
+  function certification(p){
+    if(!p||p.rank!==4||(p.craft||0)>=3)return null;
+    const stage=p.craft||0;
+    return {stage,need:[1300,2100,3500][stage],price:[5500,15000,40000][stage]};
+  }
+  function train(id,focus,stage){
+    const p=owned.get(id),offer=certification(p);
+    if(!offer||offer.stage!==stage||!p.post||p.site!==h.site()||!['pace','taste'].includes(focus)||p.focus&&p.focus!==focus||p.xp<offer.need||!h.spend(offer.price))return false;
+    p.focus=focus;p.craft=stage+1;sync(p.post);return true;
+  }
+  function finish(id){
+    const p=owned.get(id);if(!p)return;
+    const old=level(p);p.xp=Math.min(1e8,p.xp+1);B.total++;
+    if(B.total%100===0)B.tickets=Math.min(99,B.tickets+1);
+    if(p.post&&p.site===h.site())sync(p.post);
+    const g=next(p);
+    if(g?.need===p.xp)h.message(cats[id].name+' 可以晉升至 Lv.'+g.level+'！');
+    else if(old<level(p))h.message(cats[id].name+' 升到 Lv.'+level(p)+'！');
+  }
+  function branch(){
+    B.people.forEach(p=>p.post=null);B.tickets=Math.min(99,B.tickets+2);
+    B.branch++;syncAll();
+  }
+  return {batch,promoteAll,posts,post,stages,gates,tuition,xp,cats,level,at,match,wage,price,next,effects,load,roll,reroll,hire,move,promote,certification,train,finish,branch,person:id=>owned.get(id),data:()=>B};
+}
+
+/* Shared recruitment UI. Host supplies prices, save hook and current kitchen facts. */
+function meowDesk(T,h){
+ const d=document.createElement('section');
+ d.id='mk-team';d.lang='zh-Hant';d.setAttribute('aria-label','廚師管理');d.hidden=true;
+ d.innerHTML='<nav aria-label="廚師分類"></nav><div class="mk-position"><label for="mk-post">安排到</label><select id="mk-post"></select></div><section class="mk-list"></section><footer aria-live="polite"></footer>';
+ h.panel.append(d);
+ let expanded=null,entering=false;
+ const el=s=>d.querySelector(s),nav=el('nav'),post=el('select'),list=el('.mk-list'),foot=el('footer');
+ const money=n=>'$'+(+n.toFixed(2)).toLocaleString('en-US');
+ const salary=(k,id)=>money(T.wage(k,id)*h.discount());
+ const avatar=c=>{
+  const ink=c.id===1||c.id===5||c.id===17?'#fff9de':'#4b3023';
+  const patches=['#ffcf87','#8a848f','#f4d7be','#dfad7e','#fbdfad','#9994a0','#ffe3aa'];
+  return '<svg viewBox="0 0 68 70" width="54" height="56" aria-hidden="true"><circle cx="34" cy="37" r="31" fill="'+['#fee7b7','#dceee1','#fadfd3','#dae8eb'][c.id%4]+'"/><path d="M18 66Q34 52 50 66" fill="#14715b"/><path d="M10 41L9 19Q9 14 24 27Q34 23 45 27Q60 14 60 19L58 41C65 70 3 70 10 41Z" fill="'+c.fur+'" stroke="#674831" stroke-width="1.6"/><path d="M13 25l8 5-8 4zm43 0-8 5 8 4z" fill="#ee9990"/><path d="M26 29l2 7m6-7v8m8-8-2 7" stroke="'+patches[c.skill%patches.length]+'" stroke-width="3.3" stroke-linecap="round"/><g stroke="'+ink+'" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="'+(c.id%3===0?'M20 44q3-6 6 0m16 0q3-6 6 0':'M23 42v3m22-3v3')+'"/><path d="M29 50q3 4 5 0q2 4 5 0" stroke-width="1.6"/></g><path d="M31 47h6l-3 4z" fill="#bd7163"/><path d="M15 48h4m30 0h4" stroke="#ffab98" stroke-width="3.5" stroke-linecap="round"/><path d="M22 27l-1-7q-12-9 4-12q8-12 18 0q16 1 6 12l-2 7Z" fill="#fffdf8" stroke="#73533e" stroke-width="1.6"/><path d="M22 21h26" stroke="#bda489" stroke-width="1.5"/><path d="M27 60l7 3 7-3v8l-7-3-7 3Z" fill="#d9683e"/></svg>';
+ };
+ let key,tab,signature='',timer,note='',until=0;
+ const tell=s=>{note=s;until=Date.now()+4500};
+ const badge=(c)=>'<span class="mk-badge'+(T.match(c.id,key)?' good':'')+'">'+c.specialty+(T.match(c.id,key)?' +8%':'專長')+'</span>';
+ const btn=(op,title,id='',disabled=false,secondary=false,quote='')=>'<button class="'+(secondary?'alt':'')+'" data-op="'+op+'" data-cat="'+id+'" data-quote="'+quote+'" '+(disabled?'disabled':'')+'>'+title+'</button>';
+ // Inside meowDesk. Individual training stays in the detail view so a group
+// promotion can never commit somebody to an irreversible specialization.
+function roster(people){
+ const batch=T.batch(),n=batch.staff.length,short=batch.total>h.cash(),current=h.site();
+ const groups=new Map([[current,[]]]);
+ for(const p of people){
+   const site=p.post?p.site:-1;
+   if(!groups.has(site))groups.set(site,[]);
+   groups.get(site).push(p);
+ }
+ function chef(p,active){
+   const c=T.cats[p.id],lv=T.level(p),g=T.next(p),course=T.certification(p);
+   const match=p.post&&T.match(c.id,p.post);
+   const badge='<span class="mk-badge'+(match?' good':'')+'">'+c.specialty+(match?' +8%':'專長')+'</span>';
+   const onPool=h.pool?.()&&p.post&&p.site===0,now=onPool&&h.pool().here(p);
+   const place=onPool?(now?'煮緊 '+h.food(now.id,0):'等單中')+'<br>優先 '+h.label(p.post):p.post?(p.site===0?'優先 ':'')+h.food(p.post,p.site):'後備 · 唔扣人工';
+   const talent=c.ability+(p.post&&p.site!==0&&c.skill>=6&&!match?'（未配對）':'');
+   const title='<div class="mk-who">'+avatar(c)+'<div><div class="mk-name"><b>'+c.name+' Lv.'+lv+'</b>'+badge+'</div><div class="mk-post-tag">'+place+'</div></div></div>';
+   const detail='<div class="mk-skill">'+talent+(p.rank>=2&&expanded===p.id&&p.site!==0?'<br>繁忙支援 · 有兩份或以上排隊，最早一份等滿 6 秒，可加開一爐。':'')+'</div>';
+   let step='',actions='';
+   if(active){
+     if(g?.ready){
+       const next=T.level({...p,rank:p.rank+1});
+       step='升至 Lv.'+next+' · '+['速度額外 +12%','每 3 輪多煮 1 份，塞單可加開一爐','品質額外 +10 點','每 2 輪可多煮 1 份'][p.rank];
+       actions=btn('advance','晉升 '+money(g.cost),p.id,g.cost>h.cash(),false,p.rank);
+     }else if(g){
+       step=lv+1===g.level?'再做 '+(g.need-p.xp)+' 份可晉升 Lv.'+g.level+' · '+money(g.cost):'再做 '+(T.xp[lv]-p.xp)+' 份自動升 Lv.'+(lv+1);
+     }else{
+       step=course?(course.need>p.xp?'再做 '+(course.need-p.xp)+' 份可專精':'可專精')+' · '+money(course.price):'已完成專精';
+     }
+     const open=expanded===p.id;
+     if(open)step=match?'專長配對 · 速度 +8%':'調到'+c.specialty+'檔可加速 8%';
+     actions=btn('inspect',open?'收起':course?'專精':'詳情',p.id,false,true).replace('<button ','<button aria-expanded="'+open+'" ')+(open?'':actions);
+   }
+   return '<article class="mk-member" data-staff="'+c.id+'">'+title+detail+(active?'<div class="mk-act"><small>'+step+'</small>'+actions+'</div>'+(expanded===p.id?card(p.id,p,true):''):'')+'</article>';
+ }
+ if(!people.length)return '<div class="mk-first-hire"><p>未有廚師。揀一位有合適專長嘅拍檔，佢會自動煮餐。</p>'+btn('first','去招聘')+'</div>';
+ let html='<div class="mk-batch"><div><b>本店可晉升 '+n+' 位</b><small>'+(n?(short?'仲差 '+money(Math.ceil(batch.total-h.cash())):'每位晉升一階'):'做夠份數就可以晉升')+'</small></div>'+btn('batch',n?'一鍵升級<br>'+money(batch.total):'一鍵升級','',!n||short,false,batch.key)+'</div>';
+ for(const [site,staff] of groups){
+   const active=site===current;
+   html+='<h3>'+(site<0?'後備':h.branch(site))+' · '+staff.length+' 位'+(active?'當值':site<0?'':'代管')+'</h3>';
+   if(!staff.length)html+='<p>本店未有當值廚師，去「招聘」請人或安排後備。</p>';
+   html+=staff.sort((a,b)=>T.post(a.post)-T.post(b.post)).map(p=>chef(p,active)).join('');
+ }
+ if([...groups.keys()].some(i=>i>=0&&i!==current))html+='<p>要晉升其他店嘅廚師，先切換分店。跨店調職請去「分店」。</p>';
+ return html;
+}
+ function card(id,person,inline=false){
+   const c=T.cats[id],mine=person?.post===key,spot=person?.post,g=T.next(person),lv=T.level(person),full=!!T.at(key);
+   let details='',action='',cost=T.price(),label='';
+   if(person){
+     const e=T.effects(spot||key,person);
+     label=spot?(h.pool?.()?'優先 ':'')+h.label(spot)+' · '+mkFoodType(spot):'後備 · 唔扣人工';
+     if(mine){
+       details='<div class="mk-spec"><span>'+h.seconds(key).toFixed(1)+' 秒／份</span><span>品質 +'+e.quality+' 點</span><span>'+salary(key,id)+'／分</span></div>';
+     }
+     const need=g?g.need:person.xp;const perks=['快手備料 · 速度額外 +12%','雙份同煮 · 每 3 輪可多煮 1 份，品質再加 7 點','精製 · 品質額外 +10 點','招牌雙拼 · 每 2 輪可多煮 1 份，品質再加 12 點'];if(mine&&person.rank)details+='<small class="mk-advance">已學識 '+perks[person.rank-1]+'</small>';
+     if(mine&&g){
+       const nextLv=T.level({...person,rank:person.rank+1}),short=g.level===lv+1,more=Math.max(0,T.xp[lv]-person.xp);
+       details+='<small class="mk-advance">'+(short?'晉升至 Lv.'+nextLv+' · '+perks[person.rank]:'再做 '+more+' 份自動升 Lv.'+(lv+1)+' · 品質 +'+(lv>=10?3:1)+' 點')+'</small>';
+     }
+     details+='<div class="mk-progress"><span>'+T.stages[person.rank]+(g?' · 晉升進度':' · 滿級')+'</span><span>'+person.xp.toLocaleString()+(g?.ready?' 份 · 已達標':(g?' / '+need.toLocaleString():'')+' 份')+'</span></div><div class="mk-meter"><i style="width:'+Math.min(100,100*person.xp/Math.max(1,need))+'%"></i></div>';
+     if(mine){
+       action=btn('rest','轉後備',id,false,true);
+       if(!g){
+         const course=T.certification(person);
+         const path=person.focus==='taste'?'調味':'快手';
+         if(person.craft)details+='<small class="mk-advance">'+path+'專精 '+person.craft+' / 3</small>';
+         if(course){
+           const lock=person.xp<course.need||h.cash()<course.price;
+           details+='<small class="mk-advance">專精 '+(course.stage+1)+' · 累計 '+course.need+' 份 · '+money(course.price)+(person.focus?'':' · 選定後固定路線')+'</small>';
+           if(!person.focus||person.focus==='taste')action+=btn('taste','調味 · 品質 +5',id,lock,false,course.stage);
+           if(!person.focus||person.focus==='pace')action+=btn('pace','快手 · 基本速度 +10%',id,lock,false,course.stage);
+         }
+       }
+       if(g)action+=btn('up',(g.ready?'升至 Lv.'+T.level({...person,rank:person.rank+1}):'Lv.'+g.level+' 晉升')+' · '+money(g.cost),id,!g.ready||h.cash()<g.cost,false,person.rank);
+       if(g&&g.ready&&h.cash()<g.cost)details+='<small>仲差 '+money(g.cost-h.cash())+'，經驗會繼續累積</small>';
+     }else{
+       let name=full?T.cats[T.at(key).id].name:'';
+       action='<small>到任後 '+salary(key,id)+'／分</small>'+btn('move',full?(spot?'同'+name+'互換':'接替'+name):h.pool?.()&&!spot&&!h.pool().room()?'當值已滿':h.pool?.()?'優先呢檔':'調入此檔',id,!!(!full&&!spot&&h.pool?.()&&!h.pool().room()),false,spot||'-');
+     }
+   }else{
+     const pool=h.pool?.(),bench=pool&&(!pool.room()||T.posts.every(k=>!h.open(k)||T.at(k)));
+     label=c.mood+' · 當值 '+salary(key,id)+'／分';
+     action=bench?'<small>只入後備 · '+money(cost)+'</small>'+btn('bench','聘作後備',id,h.cash()<cost,false,cost):'<small>'+(!full?'入職費 '+money(cost):'先安排現任轉後備')+'</small>'+btn('hire',full?'已有廚師':h.cash()<cost?'尚欠 '+money(cost-h.cash()):'聘請 '+c.name,id,full||h.cash()<cost,false,cost);
+   }
+   if(inline)return '<div class="mk-details">'+details+'<div class="mk-act">'+action+'</div></div>';
+   return '<article class="'+(mine?'here':'')+'"><div class="mk-who">'+avatar(c)+'<div><div class="mk-name"><b>'+c.name+(person?' Lv.'+lv:'')+'</b>'+badge(c)+'</div><span>'+label+'</span></div></div><div class="mk-skill">'+c.ability+'</div>'+details+'<div class="mk-act">'+action+'</div></article>'
+ }
+ function paint(reset=false){
+   if(d.hidden)return; if(!h.open(key)){key='milktea';tab='roster'}
+   const b=T.data(),ids=T.roll(),people=b.people.filter(p=>!p.post||p.site===h.site()),cur=T.at(key),cash=h.cash(),left=Math.ceil((b.until-Date.now())/1000);
+   const wage=h.total(),debt=h.debt(),pool=h.pool?.(),shift=pool?.desk();
+   el('.mk-position label').textContent=pool?'優先檔口':'安排到';
+   h.banner('廚師管理',h.branch(h.site())+' · 全店人工 '+money(wage)+'/分'+(debt>.01?' · 欠薪 '+money(debt):''),money(cash));
+   const options=T.posts.filter(k=>h.open(k)).map(k=>'<option value="'+k+'">'+h.label(k)+' · '+mkFoodType(k)+' · '+(T.at(k)?T.cats[T.at(k).id].name:pool?'全隊支援':'待聘')+'</option>').join('');
+   if(post._options!==options){post.innerHTML=options;post._options=options}
+   post.value=key;
+   const free=T.cats.length-b.people.length,items=people.slice().sort((a,b)=>(b.post===key)-(a.post===key)||(!b.post)-(!a.post));
+   d.dataset.tab=tab;
+   const menu='<button data-op="list" aria-pressed="'+(tab==='list')+'">廚師名單</button><button data-op="market"  aria-pressed="'+(tab==='market')+'">招聘</button><button data-op="roster" aria-pressed="'+(tab==='roster')+'">調配同專精</button>';
+   if(nav._last!==menu){nav.innerHTML=menu;nav._last=menu}
+   let body='';
+   if(tab==='list')body=roster(b.people);else if(tab==='market'){
+     body='<div class="mk-caption"><span>下輪 <time></time> · 券 '+b.tickets+'</span>'+btn('reroll','換一批 · 1 券','',!b.tickets||free<=3,true)+'</div>';
+     if(!cur&&(!pool||shift.room)&&h.income()!=null&&h.income()<wage+T.wage(key,null)*h.discount())body+='<p class="mk-warn">近一分鐘收咗 '+money(h.income())+'，請人後可能唔夠出糧。可以先進化餐品，或者調後備上工。</p>';
+     if(cur&&!pool)body+='<p>呢個檔口已有廚師，可以揀空位，或者去「調配同專精」換人。</p>';
+     body+=ids.map(id=>card(id,null)).join('')||'<p>所有貓咪都已經加入團隊！</p>';
+     body+='<p>專長配對可加快製作 8%。每做滿 100 份送 1 張招聘券，開分店送 2 張。入職費按已聘人數計。</p>';
+   }else{
+     body+=items.map(p=>card(p.id,p)).join('')||'<p>未有廚師，去「招聘」揀第一位拍檔。</p>';
+     body+=pool?'<p>當值廚師全店走位。揀優先檔口再互換，或安排後備接替。人工跟職級計。</p>':'<p>先揀上面嘅檔口，再調入廚師。互換保留等級同經驗，人工跟檔口計。後備唔出糧。</p>';
+   }
+   if(pool)body='<div class="roster70"><b>全店共用 · 廚師 '+shift.count+' / '+shift.cap+'</b><br>'+(shift.room?'優先檔口冇單，會自動幫其他檔。':'更位已滿 · '+shift.next+'。後備免薪。')+'</div>'+body;
+   if(signature!==body){
+     const offset=list.scrollTop,focus=document.activeElement,sel=focus?.dataset?.op;
+     list.innerHTML=body;signature=body;
+     if(sel&&focus.dataset.cat!==undefined)list.querySelector('[data-op="'+sel+'"][data-cat="'+focus.dataset.cat+'"]')?.focus({preventScroll:true});
+     list.scrollTop=reset?0:offset;
+   }
+   if(reset)list.scrollTop=0;
+   if(el('time'))el('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+   foot.textContent=Date.now()<until?note:tab==='list'?'專長配對有 8% 速度加成。專精要自己揀。':(tab==='market'?'每 5 分鐘更新 · 配對專長，速度 +8%':'雙份同煮只會處理同款等候中嘅訂單');
+ }
+ function leave(silent=false){
+   if(d.hidden)return;
+   clearInterval(timer);d.hidden=true;h.panel.classList.remove('mk-crew');
+   if(!silent)d.dispatchEvent(new Event('close'));
+ }
+ function refresh(){
+   if(!entering&&!d.hidden)return;
+   if(!entering){key='milktea';tab='list';expanded=null}
+   entering=false;d.hidden=false;h.panel.classList.add('mk-crew');
+   paint(true);
+   if(expanded!=null){
+     const row=list.querySelector('[data-staff="'+expanded+'"]');
+     if(row)list.scrollTop+=row.getBoundingClientRect().top-list.getBoundingClientRect().top-5;
+   }
+   clearInterval(timer);timer=setInterval(paint,950);
+ }
+ function show(k,view){
+   key=k&&h.open(k)?k:T.posts.find(x=>h.open(x)&&!T.at(x))||'milktea';
+   tab=view||(k&&T.at(key)?'list':k&&T.data().people.some(p=>!p.post)?'roster':'market');
+   expanded=k&&tab==='list'?T.at(key)?.id??null:null;
+   until=0;entering=true;h.enter();
+ }
+ post.onchange=()=>{key=post.value;until=0;paint(true)};
+ d.addEventListener('click',e=>{
+   const b=e.target.closest('[data-op]');if(!b||b.disabled)return;
+   const a=b.dataset.op,id=Number(b.dataset.cat),quote=b.dataset.quote,c=T.cats[id],p=T.person(id);
+
+   if(a==='batch'){
+     const result=T.promoteAll(quote);
+     if(result){
+       h.after(result.staff[0].post,result.staff[0].id,'promote',result.staff.length);
+       tell('已晉升 '+result.staff.length+' 位廚師，共扣 '+money(result.total));
+     }else tell('人選或現金有變，未扣費。');
+     paint(true);return
+   }
+   if(a==='inspect'&&p?.post&&p.site===h.site()){
+     const before=b.closest('article').getBoundingClientRect().top;
+     key=p.post;expanded=expanded===id?null:id;paint();
+     const row=list.querySelector('[data-staff="'+id+'"]');
+     if(row){
+       const clip=list.getBoundingClientRect(),r=row.getBoundingClientRect();
+       const shift=expanded==null?r.top-before:r.top-Math.max(clip.top+3,Math.min(before,clip.bottom-r.height-4));
+       list.scrollTop+=shift;
+     }
+     return
+   }
+   if(a==='first'){tab='market';until=0;paint(true);return}
+   if(a==='list'||a==='market'||a==='roster'){
+     if(a==='market'&&T.at(key))key=T.posts.find(x=>h.open(x)&&!T.at(x))||key;
+     tab=a;expanded=null;until=0;paint(true);return
+   }
+   let valid=false,msg='';
+   if(a==='reroll'){valid=T.reroll();msg='新一批應徵者到咗'}
+   if(a==='bench'){valid=T.hire(key,id,+quote,true);msg=c.name+' 已入後備，未當值唔扣人工'}
+   if(a==='hire'){valid=T.hire(key,id,+quote);msg=c.name+' 開工喇！'}
+   if(a==='advance'&&p?.post&&p.site===h.site()){valid=T.promote(id,+quote);if(valid){h.after(p.post,id,'promote');tell(c.name+' 晉升到 Lv.'+T.level(p));paint();return}}
+   if((a==='taste'||a==='pace')&&p?.post===key){valid=T.train(id,a,+quote);msg=c.name+' 完成專精訓練'}if(a==='up'&&p?.post===key){valid=T.promote(id,+quote);msg=c.name+' 晉升到 Lv.'+T.level(p)}
+   if(a==='move'&&p&&(p.post||'-')===quote){valid=T.move(id,key);msg=c.name+(h.pool?.()?' 優先處理':' 調到')+h.label(key)}
+   if(a==='rest'&&p?.post===key){valid=T.move(id,null);msg=c.name+' 已轉後備'}
+   const stay=tab==='list'&&expanded===id;
+   if(valid){
+     if(stay){if(a==='rest')expanded=null}
+     else if(a!=='reroll')tab='roster';
+     h.after(key,id,a==='up'?'promote':a);tell(msg)
+   }else tell('名單或現金有變，未扣費，請再揀。');
+   paint(!stay)
+ });
+ return {show,refresh,leave}
+}
