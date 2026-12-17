@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.6.7</title>
-<link rel="stylesheet" href="./menu-067-47cf08ae5b4c.css"><script src="./staff-066-90928f286896.js"></script><script>
+<title>喵記茶餐廳 3D · 街坊小店 0.6.8</title>
+<link rel="stylesheet" href="./menu-068-f4527565c040.css"><script src="./staff-066-90928f286896.js"></script><script>
 const mkRequested=new URLSearchParams(location.search).get('play');
 window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=window.mkSlot;
 </script></head><body><section id="mk-demo-intro" aria-label="主選單">
@@ -46,7 +46,7 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
 </svg>
 </div>
 <div class="select">
-<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.6.7　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
+<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.6.8　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
 <div id="toast"></div>
@@ -71,7 +71,7 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
   <button id="upgrade">⬆️ 升級<span id="upgradeBadge"></span></button><button id="patrolBtn">👑 巡店</button><button id="manageBtn">🏮 經營<span id="manageBadge"></span></button><button id="decorBtn">🛋️ 佈置</button><button id="outfit">🏪 分店</button><button id="soundBtn" title="聲效開關">🔊</button><button id="quality" title="流暢/省電">⚙️</button>
  </div>
 </div>
-<script src="./dispatch-067-64b078675fe2.js"></script>
+<script src="./dispatch-068-da927976e3ee.js"></script>
 <script>(()=>{
 function left66(shop){
  const n=shop.ship60?.orders?.length||0;
@@ -92,7 +92,7 @@ const nav=document.getElementById('mk-games');
 function render(){
  let s;try{s=mkReadStory60(localStorage)}catch{}
  const label=s?MKRules.sites[s.current].name+' · '+({house:'傳統茶餐廳',ship:'純外賣',fine:'高級冰室'}[s.shops[s.current]?.mode60]||'傳統茶餐廳')+' · $'+Math.floor(s.cash).toLocaleString():'旺角總店 · 跟阿喵做第一單';
- nav.innerHTML='<a href="?play=story&v=067" id="play60"><strong>'+(s?'繼續經營':'開始經營')+' ›</strong><small>'+label+'</small></a><div class="intro60"><b>① 旺角</b>　開傳統茶餐廳<br><b>② 中環</b>　可選純外賣廚房<br><b>③ 尖沙咀</b>　再加高級冰室</div><small>新分店可以沿用舊玩法，原舖繼續營業。</small>';
+ nav.innerHTML='<a href="?play=story&v=068" id="play60"><strong>'+(s?'繼續經營':'開始經營')+' ›</strong><small>'+label+'</small></a><div class="intro60"><b>① 旺角</b>　開傳統茶餐廳<br><b>② 中環</b>　可選純外賣廚房<br><b>③ 尖沙咀</b>　再加高級冰室</div><small>新分店可以沿用舊玩法，原舖繼續營業。</small>';
 }
 render();addEventListener('pageshow',render);addEventListener('storage',render)
 }
@@ -4550,43 +4550,62 @@ const hands65=(()=>{
  const beats=tapRule67();
   let brew=null;
  function brewing(j){
-  if(brew&&(!live()||!open(brew.j)||!In.includes(brew.j)||brew.j.snap?.cooked||performance.now()-brew.last>18000||performance.now()-brew.t>35000))brew=null;
+  if(brew&&(!live()||!open(brew.j)||!In.includes(brew.j)||brew.j.snap?.cooked||performance.now()-brew.last>20000||performance.now()-brew.t>44000))brew=null;
   return !!brew&&(!j||brew.j===j)
  }
- function make(j,step){
+ function make(j,step,value){
   const time=performance.now();
   if(step==='start'){
    if(brewing()||!j||j!==tea()||j.station!==re[0])return false;
-   brew={j,t:time,last:time,pulls:0,milk:null,amount:null,tilt:null,worked:-1e6};
-   return true
+   // The request stays with this ticket, including across cancels and restores.
+   const z=j.snap;
+   if(![0,1,2].includes(z.taste68))z.taste68=Math.abs(Math.floor((j.placed??nn)*997))%3;
+   brew={j,t:time,last:time,pulls:[],milk:null,amount:null,tilt:null,worked:-1e6,targets:teaPlan68(z.taste68)};
+   return brew.targets
   }
-  if(!brewing(j))return false;
-  const b=brew;
+  if(!j||!brewing(j))return false;
+  const b=brew,plan=b.targets;
   if(step==='cancel'){brew=null;return true}
-  if(step==='pull'&&b.pulls<2&&(!b.pulls||time-b.last>=170))b.pulls++;
-  else if(step==='milk'&&b.pulls===2&&b.milk===null)b.milk=time;
+  let hit=null;
+  if(step==='pull'&&b.pulls.length<2&&(!b.pulls.length||time-b.last>=145)&&Number.isFinite(value)&&value>=.16&&value<=1){
+   hit=plan.hit(0,value);b.pulls.push(hit)
+  }
+  else if(step==='milk'&&b.pulls.length===2&&b.milk===null)b.milk=time;
   else if(step==='stop'&&b.milk!==null&&b.amount===null){
    const ms=time-b.milk;
    if(ms<110){b.milk=null;return false}
-   b.amount=Math.min(1,ms/2000)
+   b.amount=Math.min(1,ms/plan.milkMs);hit=plan.hit(1,b.amount);b.aim=time
   }
-  else if(step==='tilt'&&b.amount!==null&&b.tilt===null)b.tilt=time;
+  else if(step==='tilt'&&b.amount!==null&&b.tilt===null){
+   b.tilt=time;b.x=plan.aim(time-b.aim);hit=plan.hit(2,b.x)
+  }
   else if(step==='finish'&&b.tilt!==null&&time-b.tilt>=600){
    brew=null;
-   const z=j.snap,s=j.station,own=post===0,good=b.amount>=.42&&b.amount<=.74;
+   const z=j.snap,s=j.station,own=post===0;
+   const stars=+b.pulls.every(Boolean)+Number(plan.hit(1,b.amount))+Number(plan.hit(2,b.x));
+   const quality=[4,7,11,14][stars];
    if(own){z.cat=null;cooked++}
-   z.rate=Math.max(0,z.rate||0)+(good?14:4);
-   z.brew65=true;z.hand67=good;
+   z.rate=Math.max(0,z.rate||0)+quality;
+   z.brew65=true;z.hand67=stars>=2;z.grade68=stars;
    const result=win(j);
    mkDone(j,s);mkFlow.invalidate();gt('coin');
-   return {...result,good,extra:good?Math.min(9,Math.round(z.menu*.30)):0}
+   return {...result,stars,quality,extra:teaExtra68(z,z.menu)}
   }else return false;
   b.last=time;b.worked=nn;
-  return true
+  return {hit,t:time,x:b.x,level:b.amount}
  }
-
+ function chime68(hit,n){
+  const c=S0();if(!c)return;
+  try{
+   const a=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+   const hz=hit?[659,784,988,1175][n]:392;
+   a.frequency.setValueAtTime(hz,t);a.frequency.exponentialRampToValueAtTime(hz*(hit?1.12:.92),t+.14);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.052,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+   a.connect(g);g.connect(c.destination);a.start();a.stop(t+.27)
+  }catch{}
+ }
  function reset(){brew=null;firstPass=false;beats.reset();ownJob=relieved=null;hold=false;goldAt=at=restUntil=priorityUntil=notice=-1e6;chain=sent=cooked=saved=0;post=-1;floor=false}
- return {working,left:()=>Math.ceil(Math.max(0,10-nn+at)),canGold:()=>nn-goldAt>=7,gold:()=>{goldAt=nn},live,local,tea,ready,pour,send,streak,icon:mkIcon,pause:v=>hold=v,held:j=>!!hold&&j===hold,reset,shift,state,label,skip,strike:beats.strike,make,brewing,resting,payroll,matches,
+ return {working,left:()=>Math.ceil(Math.max(0,10-nn+at)),canGold:()=>nn-goldAt>=7,gold:()=>{goldAt=nn},live,local,tea,ready,pour,send,streak,icon:mkIcon,pause:v=>hold=v,held:j=>!!hold&&j===hold,reset,shift,state,label,skip,strike:beats.strike,make,chime68,brewing,resting,payroll,matches,
   choose:()=>{if(live())business60.show('owner66')},station:tpost,
   list:()=>re.filter(s=>s.unlocked).map(s=>({name:s.name,idx:s.idx,icon:mkIcon(s),hired:s.chefHired})),
   rates:()=>({cook:re[post]?.chefHired?za(re[post]):0,floor:wr()?uM()/wr():0})}
@@ -5116,7 +5135,7 @@ function mkTablePerk(t,n){
 const r=mkTablePct(t,n);
 return r?dn[t].name+' +'+r+'%':'';
 }
-function Yf(){let n=mkArrival(arguments[0]);if(!n)return!1;let e=$p[Math.floor(Math.random()*$p.length)],t=Ha({...e,scale:.54});t.group.position.set(0,0,9.3),K.add(t.group);let i=re.filter(r=>r.unlocked!==!1),s={char:t,look:$p.indexOf(e),table:n,state:"enter",path:[],cb:null,speed:2.15,timer:0,waitT:0,station:i[0]};return window.__cp25?(s.party=n.party,s.items=mkFirstOrder(s),s.servedCount=0,s.billItems=[],s.eatPlan=mkTutor.active()?4:__cp25.eatPlan(s)*(mkWorld?.here522?.().mode60==="house"?.80:1)*(mkHome67()?dayView67().r.eat:1),s.station=s.items[0]):(s.party=1,s.items=[i[Math.floor(Math.random()*i.length)]],s.servedCount=0,s.billItems=[],s.station=s.items[0]),s.terms={...mkWorld?.terms521(),meal60:!!s.meal60},s.offerType=n.type,mkSetGuest(n,s),Xs.push(s),bs(s,[[n.seat.x,n.seat.z]],()=>{s.state="order",mkGather(s),t.group.position.set(n.seat.x,.53,n.seat.z),t.group.rotation.y=Math.atan2(n.x-n.seat.x,n.z-n.seat.z),s.bubble=mkAnchor(),s.bubble.position.set(n.x,2.15,n.z),K.add(s.bubble),s.items.forEach(r=>In.push(mkFlow.order({type:"serve",cust:s,station:r,table:n})))}),!0}function Ly(n){mkFlow.served(n.task);let{cust:e,table:t,station:i}=n.task;n.tray.visible=!1,n.food&&(n.tray.remove(n.food),n.food.traverse(c=>{c.isMesh&&!js.has(c.geometry)&&c.geometry.dispose()}),n.food=null);let s=e.servedCount||0,r=[[-.28,-.18],[.28,-.18],[-.28,.22],[.28,.22],[0,-.34],[0,.38]][s%6],a=mkDishOnTable(t,i,s,e.items.length);t.foods=t.foods||[],t.foods.push(a),t.food=a,e.servedCount=(e.servedCount||0)+1,e.billItems=e.billItems||[],e.billItems.push({id:i.id,price:n.task.menu??i.price,idx:i.idx,hand67:!!n.task.snap?.hand67,tip65:n.task.snap?.tip65||0,quality:n.task.rate??0,equip:i.equip,trait:-1}),i.sold=(i.sold||0)+1,e.servedCount>=e.items.length?e.bubble&&(K.remove(e.bubble),e.bubble.material.map?.dispose(),e.bubble.material.dispose(),e.bubble=null):window.__cp25&&__cp25.refreshBubble(e),e.state="eat";let o=e.eatPlan||4;e.servedCount===1?e.timer=o:e.timer=Math.max(e.timer||0,o*(e.servedCount<e.items.length?.45:.22));if(e.terms?.f60?.service61&&e.terms.f60.d&&e.offerType==="booth"&&e.servedCount===e.items.length)e.timer=Math.max(e.timer,15);n.task=null,n.state="idle"}
+function Yf(){let n=mkArrival(arguments[0]);if(!n)return!1;let e=$p[Math.floor(Math.random()*$p.length)],t=Ha({...e,scale:.54});t.group.position.set(0,0,9.3),K.add(t.group);let i=re.filter(r=>r.unlocked!==!1),s={char:t,look:$p.indexOf(e),table:n,state:"enter",path:[],cb:null,speed:2.15,timer:0,waitT:0,station:i[0]};return window.__cp25?(s.party=n.party,s.items=mkFirstOrder(s),s.servedCount=0,s.billItems=[],s.eatPlan=mkTutor.active()?4:__cp25.eatPlan(s)*(mkWorld?.here522?.().mode60==="house"?.80:1)*(mkHome67()?dayView67().r.eat:1),s.station=s.items[0]):(s.party=1,s.items=[i[Math.floor(Math.random()*i.length)]],s.servedCount=0,s.billItems=[],s.station=s.items[0]),s.terms={...mkWorld?.terms521(),meal60:!!s.meal60},s.offerType=n.type,mkSetGuest(n,s),Xs.push(s),bs(s,[[n.seat.x,n.seat.z]],()=>{s.state="order",mkGather(s),t.group.position.set(n.seat.x,.53,n.seat.z),t.group.rotation.y=Math.atan2(n.x-n.seat.x,n.z-n.seat.z),s.bubble=mkAnchor(),s.bubble.position.set(n.x,2.15,n.z),K.add(s.bubble),s.items.forEach(r=>In.push(mkFlow.order({type:"serve",cust:s,station:r,table:n})))}),!0}function Ly(n){mkFlow.served(n.task);let{cust:e,table:t,station:i}=n.task;n.tray.visible=!1,n.food&&(n.tray.remove(n.food),n.food.traverse(c=>{c.isMesh&&!js.has(c.geometry)&&c.geometry.dispose()}),n.food=null);let s=e.servedCount||0,r=[[-.28,-.18],[.28,-.18],[-.28,.22],[.28,.22],[0,-.34],[0,.38]][s%6],a=mkDishOnTable(t,i,s,e.items.length);t.foods=t.foods||[],t.foods.push(a),t.food=a,e.servedCount=(e.servedCount||0)+1,e.billItems=e.billItems||[],e.billItems.push({id:i.id,price:n.task.menu??i.price,idx:i.idx,grade68:n.task.snap?.grade68,hand67:!!n.task.snap?.hand67,tip65:n.task.snap?.tip65||0,quality:n.task.rate??0,equip:i.equip,trait:-1}),i.sold=(i.sold||0)+1,e.servedCount>=e.items.length?e.bubble&&(K.remove(e.bubble),e.bubble.material.map?.dispose(),e.bubble.material.dispose(),e.bubble=null):window.__cp25&&__cp25.refreshBubble(e),e.state="eat";let o=e.eatPlan||4;e.servedCount===1?e.timer=o:e.timer=Math.max(e.timer||0,o*(e.servedCount<e.items.length?.45:.22));if(e.terms?.f60?.service61&&e.terms.f60.d&&e.offerType==="booth"&&e.servedCount===e.items.length)e.timer=Math.max(e.timer,15);n.task=null,n.state="idle"}
 function mkRunnerStep(w,dt,t,pose){
 if(w===$e[0])mkUnfold();
 if(!w.path.length)mkStand(w);
@@ -5128,7 +5147,7 @@ return mkMoveStep(w,dt,t,pose);
 }
 function Dy(n,e,t){if(hands65.held(n.task)||hands65.held(n.task?.side))return;if(!mkRunnerStep(n,e,t,n.tray.visible?"serve":"walk"))if(n.state==="cleaningToilet")Si(n.char,t,"cook"),n.timer-=e,n.timer<=0&&(Kl(100),Un("\u2728 洗手間乾淨晒",-11.4,2.6,5.2,"#14532d"),n.task=null,n.state="idle");else if(n.state==="clearing"){if(Si(n.char,t,"cook"),n.timer-=e,n.timer<=0){let i=n.task.table;i.dirty&&(K.remove(i.dirty),i.dirty.traverse(s=>{s.isMesh&&!js.has(s.geometry)&&s.geometry.dispose()}),i.dirty=null),mkClearSeat(i),n.task=null,n.state="idle",Un("\u2728 執好枱",i.x,2.2,i.z,"#14532d")}}else Si(n.char,t,"idle")}function Uy(n,e,t){if(n.state==="eat"&&n.servedCount<n.items.length)n.finishDelay=(n.finishDelay||0)+e;if(!qf(n,e,t,"walk")){if(n.state==="order"||n.state==="wait"){if(Si(n.char,t,"sit"),n.waitT+=e,n.bubble){let i=1+Math.min(.25,n.waitT*.02);n.bubble.scale.set(1.45*i,.36*i,1),n.bubble.position.y=2.15+Math.sin(t*3)*.05}}else if(n.state==="eat"&&(Si(n.char,t,"eat"),n.timer-=e,n.timer<=0&&(n.servedCount||0)>=(n.items?n.items.length:1))){const rows61=[],pair61=n.terms?.meal60&&n.waitT+(n.finishDelay||0)<=25?new Set(n.items.slice(0,2).map(x=>x.idx)):null;
 let tips65=0,i=0,s=null,r=n.billItems&&n.billItems.length?n.billItems:[n.station],combo=new Set(r.map(o=>o.idx)).size>=2,seatPct=mkTablePct(n.offerType,n.party);for(let o of r){let c=window.__parity&&__parity.paymentCalc?__parity.paymentCalc({station:o,quality:o.quality}):null,l=c?c.total:o.price;l=Math.round(l*(n.terms?.price??1)*100)/100;if(combo)l=Math.round(l*108)/100;if(seatPct)l=Math.round(l*(100+seatPct))/100;if(pair61?.delete(o.idx))l=Math.round(l*125)/100;
-if(o.tip65>0&&o.tip65<=9){const bonus=Math.round(l*o.tip65)/100;tips65+=bonus;l+=bonus}if(o.idx===0&&o.hand67===true)l+=Math.min(9,Math.round(o.price*.30));i+=l,rows61.push({amt:l,idx:o.idx}),(!s||c.qualityAmt+c.tipAmt>s.qualityAmt+s.tipAmt)&&(s=c)}
+if(o.tip65>0&&o.tip65<=9){const bonus=Math.round(l*o.tip65)/100;tips65+=bonus;l+=bonus}if(o.idx===0&&o.hand67===true)l+=teaExtra68(o,o.price);i+=l,rows61.push({amt:l,idx:o.idx}),(!s||c.qualityAmt+c.tipAmt>s.qualityAmt+s.tipAmt)&&(s=c)}
 if(n.terms?.f60)i=Math.round(i*fine60.bill(n)*100)/100;
 if(tips65){if(Number.isFinite(n.terms?.food))n.terms.foodTotal=Math.max(0,i-tips65)*n.terms.food;Un('連擊小費 +$'+tips65.toFixed(2),n.table.x,2.8,n.table.z,'#12634c')}
 mkReceipt61(rows61,i);
@@ -6149,7 +6168,7 @@ const topics=[['經營','總部同分店點分錢？','左上係本店現金，�
 ['新手','旺角幾時轉市？','左上角睇時間，撳入去睇下個市。早餐、午市、下午茶各 5 分鐘，晚市 6 分鐘。轉場 1 分鐘停派新籌，手上客單照做。名氣達 90，午市同晚市有短暫爆紅，最多等 48 組。','時間 排隊 等位 時鐘'],
 ['新手','旺角點頂更？','撳下方「頂更」，揀一個檔口或自己送餐，亦可以兩樣都做。奶茶檔撳「親手沖茶」。其他檔按住做餐，綠色放手，有廚師加 35 個百分點，冇廚師加 23 個百分點。自己煮嗰份廚師唔加經驗。轉店或重新入遊戲會交返員工。','頂替 廚師 樓面 頂更 自動 省人工'],
 ['新手','頂更點計人工？','接手做餐，該檔廚師冇煮緊其他餐，先會暫停計薪。頂樓面送啱餐，一位樓面最多休息 4 秒，當值有薪先慳到錢。免薪家人唔會計多份收入。','人工 慳錢'],
-['新手','旺角點沖茶同送餐？','奶茶單未加速前，撳「親手沖茶」。上下拉兩次，按住落奶到綠色，放手再斟茶。斟完即出餐，啱比例品質 +14，埋單另加餐牌價三成（四捨五入，最多 $9）。其他 +4。離開就交返廚房。連撳、親手做、金色出餐每份只可揀一樣。拖餐去綠圈或發光餐單。放錯交返樓面。','親自 沖茶 拖拉 送餐'],
+['新手','旺角點沖茶同送餐？','奶茶單未加速前，撳「親手沖茶」。上掃到綠區再掃落，兩次都準得一星。再按客人口味落奶，入綠區放手。最後等壺嘴對準杯心撳斟茶。每步一星，零至三星品質 +4／7／11／14。兩星加價 22%，三星 30%（四捨五入，最多 $9）。失手照出餐。離開就交返廚房。連撳、親手做、金色出餐每份只可揀一樣。拖餐去綠圈或發光餐單。放錯交返樓面。','親自 沖茶 拖拉 送餐'],
 ['新手','連擊有咩用？','沖啱茶或送啱餐，10 秒內再成功就連擊。小費由該份餐價 2% 升到 6%，同一份最多 9%，埋單先收。唔操作照常營業。','連擊 小費'],
 ['新手','請咗廚師，我仲可以做咩？','等廚師自己煮到倒數變金色，撳金色秒數或餐品就即刻出餐，嗰份品質加 15 點。之前已經撳過加速，嗰份就唔會變金色。錯過唔扣錢。旺角堂食每次完美出餐後，隔 7 秒先會再有金色機會。','金色 完美 出餐 加速'],
 ['新手','點解送咗餐，現金仲未加？','同一組客要上齊餐、食完先埋單。收款會扣食材費同租金。撳左上角「淨額」睇今分鐘嘅實際收支。','收錢 收入 結帳 賺錢'],
@@ -6762,7 +6781,7 @@ function mkShowcases(){
 const sample=window.mkSlot==='cases',targets=[];
 const root=document.createElement('section');root.id='mk-cases';root.hidden=true;
 root.setAttribute('aria-label','展示櫃');
-const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=067">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
+const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=068">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
 root.innerHTML='<header>'+back+'</header><div class="mc-body"><div class="mc-info"><div id="mc-icon"></div><div><b id="mc-name"></b><div id="mc-wait"></div></div><strong id="mc-time"></strong><button id="mc-open">檔口詳情</button></div><div class="mc-track"><i></i></div><span id="mc-tip"></span></div><nav aria-label="切換展示櫃"></nav>';
 document.body.append(root);
 const help=document.createElement('button');help.type='button';help.id='mc-help';help.textContent='?';
@@ -7502,7 +7521,7 @@ let snap=job.snap||null;
 pending.push({idx:job.station.idx,snap});times.push(mkFlow.snapshot(job));
 if(job.side){pending.push({idx:job.side.station.idx,snap:job.side.snap});times.push(mkFlow.snapshot(job.side))}
 }
-const bills=(g.billItems||[]).map(it=>({idx:it.idx,price:it.price,quality:it.quality||0,hand67:!!it.hand67,tip65:it.tip65||0,equip:it.equip||0}));
+const bills=(g.billItems||[]).map(it=>({idx:it.idx,price:it.price,quality:it.quality||0,grade68:it.grade68,hand67:!!it.hand67,tip65:it.tip65||0,equip:it.equip||0}));
 const items=g.items.map(s=>s.idx);
 if(!bills.length&&!pending.length)items.forEach(idx=>{pending.push({idx,snap:null});times.push({age:0,wait:null,partial:false})});
 if(bills.length+pending.length!==items.length)throw Error('Outstanding order missing');
@@ -9610,7 +9629,7 @@ template.innerHTML='<p class="mk-explain-ops">'+(mkPart===3?'全部檔口都開�
 var mkPage;
 function mkReturnHome(){
 try{localStorage.setItem('mk.60.main.last',window.mkSlot)}catch{}
-const u=new URL(location.href);u.search='?v=067';u.hash='';location.assign(u.href);
+const u=new URL(location.href);u.search='?v=068';u.hash='';location.assign(u.href);
 }
 function bootChain(){
 v.serviceCount=0;Er();mkLoadFloor(mkStarter());
