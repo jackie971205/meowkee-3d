@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.6.8</title>
-<link rel="stylesheet" href="./menu-068-a5e8e3073615.css"><script src="./staff-066-90928f286896.js"></script><script>
+<title>喵記茶餐廳 3D · 街坊小店 0.6.9</title>
+<link rel="stylesheet" href="./menu-069-daf19471721d.css"><script src="./staff-066-90928f286896.js"></script><script>
 const mkRequested=new URLSearchParams(location.search).get('play');
 window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=window.mkSlot;
 </script></head><body><section id="mk-demo-intro" aria-label="主選單">
@@ -46,7 +46,7 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
 </svg>
 </div>
 <div class="select">
-<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.6.8　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
+<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.6.9　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
 <div id="toast"></div>
@@ -71,7 +71,7 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
   <button id="upgrade">⬆️ 升級<span id="upgradeBadge"></span></button><button id="patrolBtn">👑 巡店</button><button id="manageBtn">🏮 經營<span id="manageBadge"></span></button><button id="decorBtn">🛋️ 佈置</button><button id="outfit">🏪 分店</button><button id="soundBtn" title="聲效開關">🔊</button><button id="quality" title="流暢/省電">⚙️</button>
  </div>
 </div>
-<script src="./dispatch-068-da927976e3ee.js"></script>
+<script src="./dispatch-069-6083578f62eb.js"></script>
 <script>(()=>{
 function left66(shop){
  const n=shop.ship60?.orders?.length||0;
@@ -87,14 +87,14 @@ function mkReadStory60(store,pair){
  const root='mk.hk.trial.v1.';
  return MKRules.readSlots(store,root+'story.',true)||MKRules.readSlots(store,root+'guide.',true);
 }
-function mkMainMenu(){
+function mkMainMenu(){const demo=practiceRoast69();
 const nav=document.getElementById('mk-games');
 function render(){
  let s;try{s=mkReadStory60(localStorage)}catch{}
  const label=s?MKRules.sites[s.current].name+' · '+({house:'傳統茶餐廳',ship:'純外賣',fine:'高級冰室'}[s.shops[s.current]?.mode60]||'傳統茶餐廳')+' · $'+Math.floor(s.cash).toLocaleString():'旺角總店 · 跟阿喵做第一單';
- nav.innerHTML='<a href="?play=story&v=068" id="play60"><strong>'+(s?'繼續經營':'開始經營')+' ›</strong><small>'+label+'</small></a><div class="intro60"><b>① 旺角</b>　開傳統茶餐廳<br><b>② 中環</b>　可選純外賣廚房<br><b>③ 尖沙咀</b>　再加高級冰室</div><small>新分店可以沿用舊玩法，原舖繼續營業。</small>';
+ nav.innerHTML='<a href="?play=story&v=069" id="play60"><strong>'+(s?'繼續經營':'開始經營')+' ›</strong><small>'+label+'</small></a><div class="intro60"><b>① 旺角</b>　開傳統茶餐廳<br><b>② 中環</b>　可選純外賣廚房<br><b>③ 尖沙咀</b>　再加高級冰室</div><small>新分店可以沿用舊玩法，原舖繼續營業。</small><button type="button" id="practice69">試斬叉燒飯　·　不計入存檔</button>';document.getElementById('practice69').onclick=demo;
 }
-render();addEventListener('pageshow',render);addEventListener('storage',render)
+render();if(new URLSearchParams(location.search).get('practice')==='bbq')demo();addEventListener('pageshow',render);addEventListener('storage',render)
 }
 if(window.mkSlot==='menu'){mkMainMenu();return}
 var business60;
@@ -4461,7 +4461,8 @@ const hands65=(()=>{
  }
  const tpost=()=>re[post]??re[0];
  const working=()=>!!ownJob&&!ownJob.snap.cooked&&In.includes(ownJob);
- const tea=()=>live()&&!working()?In.find(j=>open(j)&&j.station===tpost()&&j.snap&&!j.snap.cooked&&!j.snap.paired&&!j.snap.brew65&&!j.snap.tapCount&&mkTimeLeft(j.snap)>=1.8&&j.snap.progress<.65):null;
+ const candidate=s=>live()&&!working()&&!brewing()?In.find(j=>open(j)&&j.station===s&&j.snap&&!j.snap.cooked&&!j.snap.paired&&!j.snap.brew65&&!j.snap.tapCount&&([0,6].includes(s.idx)?mkTimeLeft(j.snap)>.45&&j.snap.progress<.9:mkTimeLeft(j.snap)>=1.8&&j.snap.progress<.65)):null;
+ const tea=()=>candidate(tpost()),roast=()=>candidate(re[6]);
  const streak=()=>nn>=at&&nn-at<=10?chain:0;
  function win(j){
   chain=Math.min(5,streak()+1);at=nn;
@@ -4471,7 +4472,7 @@ const hands65=(()=>{
   return {combo:chain,tip}
  }
  function pour(j){
-  if(!live()||working()||brewing()||j?.station===re[0]||!open(j)||!In.includes(j)||j.station!==tpost()||!j.snap||j.snap.paired||j.snap.brew65||j.snap.tapCount||j.snap.cooked||j.snap.progress>=1)return false;
+  if(!live()||working()||brewing()||(j?.station===re[0]||j?.station===re[6])||!open(j)||!In.includes(j)||j.station!==tpost()||!j.snap||j.snap.paired||j.snap.brew65||j.snap.tapCount||j.snap.cooked||j.snap.progress>=1)return false;
   const z=j.snap,before=z.progress,s=j.station,own=post===s.idx;
   if(own){
    // This serving no longer earns the staff member XP or skill bonuses.
@@ -4531,7 +4532,7 @@ const hands65=(()=>{
   let cut=0;
   if(wr()&&resting($e[$e.length-1]))cut+=uM()/wr();
   const s=re[post];
-  if(s?.chefHired&&post===0&&brewing()&&brew.j.snap.cat===s.cat&&nn-brew.worked<=1.25&&(brew.j.snap.work67||0)<4&&!In.some(j=>j!==brew.j&&j.station===s&&j.snap&&!j.snap.cooked)){
+  if(s?.chefHired&&brewing()&&brew.j.station===s&&brew.j.snap.cat===s.cat&&nn-brew.worked<=1.25&&(brew.j.snap.work67||0)<4&&!In.some(j=>j!==brew.j&&j.station===s&&j.snap&&!j.snap.cooked)){
    brew.j.snap.work67=(brew.j.snap.work67||0)+dt;cut+=za(s)
   }else if(s?.chefHired&&relieved===s.cat&&working()){
    const busy=In.filter(j=>j.station===s&&j.snap&&!j.snap.cooked);
@@ -4550,20 +4551,20 @@ const hands65=(()=>{
  const beats=tapRule67();
   let brew=null;
  function brewing(j){
-  if(brew&&(!live()||!open(brew.j)||!In.includes(brew.j)||brew.j.snap?.cooked||performance.now()-brew.last>20000||performance.now()-brew.t>44000))brew=null;
+  if(brew&&(!live()||!open(brew.j)||!In.includes(brew.j)||brew.j.snap?.cooked||performance.now()-brew.last>(brew.roast?30000:20000)||performance.now()-brew.t>(brew.roast?75000:44000)))brew=null;
   return !!brew&&(!j||brew.j===j)
  }
  function make(j,step,value){
   const time=performance.now();
   if(step==='start'){
-   if(brewing()||!j||j!==tea()||j.station!==re[0])return false;
+   if(brewing()||!j||j!==candidate(re[0])||j.station!==re[0])return false;
    // The request stays with this ticket, including across cancels and restores.
    const z=j.snap;
    if(![0,1,2].includes(z.taste68))z.taste68=Math.abs(Math.floor((j.placed??nn)*997))%3;
    brew={j,t:time,last:time,pulls:[],milk:null,amount:null,tilt:null,worked:-1e6,targets:teaPlan68(z.taste68)};
    return brew.targets
   }
-  if(!j||!brewing(j))return false;
+  if(!j||!brewing(j)||brew.roast)return false;
   const b=brew,plan=b.targets;
   if(step==='cancel'){brew=null;return true}
   let hit=null;
@@ -4574,9 +4575,11 @@ const hands65=(()=>{
   else if(step==='stop'&&b.milk!==null&&b.amount===null){
    const ms=time-b.milk;
    if(ms<110){b.milk=null;return false}
-   b.amount=Math.min(1,ms/plan.milkMs);hit=plan.hit(1,b.amount);b.aim=time
+   b.amount=Math.min(1,ms/plan.milkMs);hit=plan.hit(1,b.amount)
   }
-  else if(step==='tilt'&&b.amount!==null&&b.tilt===null){
+  else if(step==='aim'&&b.amount!==null&&b.tilt===null&&b.aim==null)b.aim=time;
+  else if(step==='tilt'&&b.aim!=null&&b.tilt===null){
+   if(time-b.aim<165){b.aim=null;return false}
    b.tilt=time;b.x=plan.aim(time-b.aim);hit=plan.hit(2,b.x)
   }
   else if(step==='finish'&&b.tilt!==null&&time-b.tilt>=600){
@@ -4589,10 +4592,31 @@ const hands65=(()=>{
    z.brew65=true;z.hand67=stars>=2;z.grade68=stars;
    const result=win(j);
    mkDone(j,s);mkFlow.invalidate();gt('coin');
-   return {...result,stars,quality,extra:teaExtra68(z,z.menu)}
+   return {...result,stars,quality,extra:teaExtra68(z,z.menu),pair:stars>=2&&re[6].unlocked?pair69.stamp(mkWorld.here522(),0,re.filter(x=>x.unlocked).length):''}
   }else return false;
   b.last=time;b.worked=nn;
   return {hit,t:time,x:b.x,level:b.amount}
+ }
+ function bbq(j,step,v){
+  const t=performance.now();
+  if(step==='start'){
+   if(!j||j!==roast())return false;
+   const z=j.snap;
+   if(!Number.isSafeInteger(z.cut69))z.cut69=Math.abs(Math.floor((j.placed??nn)*997)+Math.round(j.station.price));
+   const r=roastModel69(j.station.name,z.cut69);brew={j,t,last:t,worked:-1e6,roast:r};
+   return {state:r.state,target:r.target}
+  }
+  if(!j||!brewing(j)||!brew.roast)return false;
+  if(step==='cancel'){brew=null;return true}
+  const b=brew,r=b.roast.play(step,v);if(!r)return false;
+  b.worked=nn;b.last=t;
+  if(b.roast.state.step!==4)return r;
+  const z=j.snap,s=j.station,award=b.roast.result(z.menu);
+  brew=null;
+  if(post===6){z.cat=null;cooked++}
+  z.rate=Math.max(0,z.rate||0)+award.quality;z.brew65=true;z.hand67=award.stars>=2;z.grade68=award.stars;
+  const earned=win(j);mkDone(j,s);mkFlow.invalidate();gt('coin');
+  return {...r,...award,...earned,pair:award.stars>=3?pair69.stamp(mkWorld.here522(),6,re.filter(x=>x.unlocked).length):''}
  }
  function chime68(hit,n){
   const c=S0();if(!c)return;
@@ -4605,7 +4629,7 @@ const hands65=(()=>{
   }catch{}
  }
  function reset(){brew=null;firstPass=false;beats.reset();ownJob=relieved=null;hold=false;goldAt=at=restUntil=priorityUntil=notice=-1e6;chain=sent=cooked=saved=0;post=-1;floor=false}
- return {working,left:()=>Math.ceil(Math.max(0,10-nn+at)),canGold:()=>nn-goldAt>=7,gold:()=>{goldAt=nn},live,local,tea,ready,pour,send,streak,icon:mkIcon,pause:v=>hold=v,held:j=>!!hold&&j===hold,reset,shift,state,label,skip,strike:beats.strike,make,chime68,brewing,resting,payroll,matches,
+ return {working,left:()=>Math.ceil(Math.max(0,10-nn+at)),canGold:()=>nn-goldAt>=7,gold:()=>{goldAt=nn},live,local,tea,ready,pour,send,streak,icon:mkIcon,pause:v=>hold=v,held:j=>!!hold&&j===hold,reset,shift,state,label,skip,strike:beats.strike,make,bbq,roast,drink:()=>candidate(re[0]),duo:()=>local()?pair69.label(mkWorld.here522()):'',chime68,brewing,resting,payroll,matches,
   choose:()=>{if(live())business60.show('owner66')},station:tpost,
   list:()=>re.filter(s=>s.unlocked).map(s=>({name:s.name,idx:s.idx,icon:mkIcon(s),hired:s.chefHired})),
   rates:()=>({cook:re[post]?.chefHired?za(re[post]):0,floor:wr()?uM()/wr():0})}
@@ -5147,7 +5171,8 @@ return mkMoveStep(w,dt,t,pose);
 }
 function Dy(n,e,t){if(hands65.held(n.task)||hands65.held(n.task?.side))return;if(!mkRunnerStep(n,e,t,n.tray.visible?"serve":"walk"))if(n.state==="cleaningToilet")Si(n.char,t,"cook"),n.timer-=e,n.timer<=0&&(Kl(100),Un("\u2728 洗手間乾淨晒",-11.4,2.6,5.2,"#14532d"),n.task=null,n.state="idle");else if(n.state==="clearing"){if(Si(n.char,t,"cook"),n.timer-=e,n.timer<=0){let i=n.task.table;i.dirty&&(K.remove(i.dirty),i.dirty.traverse(s=>{s.isMesh&&!js.has(s.geometry)&&s.geometry.dispose()}),i.dirty=null),mkClearSeat(i),n.task=null,n.state="idle",Un("\u2728 執好枱",i.x,2.2,i.z,"#14532d")}}else Si(n.char,t,"idle")}function Uy(n,e,t){if(n.state==="eat"&&n.servedCount<n.items.length)n.finishDelay=(n.finishDelay||0)+e;if(!qf(n,e,t,"walk")){if(n.state==="order"||n.state==="wait"){if(Si(n.char,t,"sit"),n.waitT+=e,n.bubble){let i=1+Math.min(.25,n.waitT*.02);n.bubble.scale.set(1.45*i,.36*i,1),n.bubble.position.y=2.15+Math.sin(t*3)*.05}}else if(n.state==="eat"&&(Si(n.char,t,"eat"),n.timer-=e,n.timer<=0&&(n.servedCount||0)>=(n.items?n.items.length:1))){const rows61=[],pair61=n.terms?.meal60&&n.waitT+(n.finishDelay||0)<=25?new Set(n.items.slice(0,2).map(x=>x.idx)):null;
 let tips65=0,i=0,s=null,r=n.billItems&&n.billItems.length?n.billItems:[n.station],combo=new Set(r.map(o=>o.idx)).size>=2,seatPct=mkTablePct(n.offerType,n.party);for(let o of r){let c=window.__parity&&__parity.paymentCalc?__parity.paymentCalc({station:o,quality:o.quality}):null,l=c?c.total:o.price;l=Math.round(l*(n.terms?.price??1)*100)/100;if(combo)l=Math.round(l*108)/100;if(seatPct)l=Math.round(l*(100+seatPct))/100;if(pair61?.delete(o.idx))l=Math.round(l*125)/100;
-if(o.tip65>0&&o.tip65<=9){const bonus=Math.round(l*o.tip65)/100;tips65+=bonus;l+=bonus}if(o.idx===0&&o.hand67===true)l+=teaExtra68(o,o.price);i+=l,rows61.push({amt:l,idx:o.idx}),(!s||c.qualityAmt+c.tipAmt>s.qualityAmt+s.tipAmt)&&(s=c)}
+const pairGain69=mkHome67()?pair69.extra(mkWorld.here522(),l):0;if(o.tip65>0&&o.tip65<=9){const bonus=Math.round(l*o.tip65)/100;tips65+=bonus;l+=bonus}if(o.hand67===true)l+=o.idx===0?teaExtra68(o,o.price):o.idx===6?roastPrice69(o.grade68,o.price):0;
+ l+=pairGain69;i+=l,rows61.push({amt:l,idx:o.idx}),(!s||c.qualityAmt+c.tipAmt>s.qualityAmt+s.tipAmt)&&(s=c)}
 if(n.terms?.f60)i=Math.round(i*fine60.bill(n)*100)/100;
 if(tips65){if(Number.isFinite(n.terms?.food))n.terms.foodTotal=Math.max(0,i-tips65)*n.terms.food;Un('連擊小費 +$'+tips65.toFixed(2),n.table.x,2.8,n.table.z,'#12634c')}
 mkReceipt61(rows61,i);
@@ -6166,9 +6191,11 @@ const topics=[['經營','總部同分店點分錢？','左上係本店現金，�
 ['新手','枱上嘅圖案同數字點睇？','奶茶 ×2 係兩杯，1/2 代表已送到一杯。剔號表示嗰款已上齊。撳枱上圖案查單，撳左上角時段睇「即時餐單」。','客人 點餐 訂單 叫餐'],
 ['新手','點樣加速沖奶茶？','撳廚房煮緊嘅餐就會加速。可以連撳或長按。秒數係下一份仲要煮幾耐，橙色數字係等煮，藍色係待取。兩份一齊煮就顯示最快嗰份。左上角餐品圖用嚟睇速度，撳嗰度唔會加速。','點擊 連撳 手動 時間 倒數 秒數'],
 ['新手','旺角幾時轉市？','左上角睇時間，撳入去睇下個市。早餐、午市、下午茶各 5 分鐘，晚市 6 分鐘。轉場 1 分鐘停派新籌，手上客單照做。名氣達 90，午市同晚市有短暫爆紅，最多等 48 組。','時間 排隊 等位 時鐘'],
-['新手','旺角點頂更？','撳下方「頂更」，揀一個檔口或自己送餐，亦可以兩樣都做。奶茶檔撳「親手沖茶」。其他檔按住做餐，綠色放手，有廚師加 35 個百分點，冇廚師加 23 個百分點。自己煮嗰份廚師唔加經驗。轉店或重新入遊戲會交返員工。','頂替 廚師 樓面 頂更 自動 省人工'],
+['新手','旺角點頂更？','撳下方「頂更」，揀一個檔口或自己送餐，亦可以兩樣都做。奶茶檔撳「親手沖茶」。燒味檔撳「斬料」。其他檔按住做餐，綠色放手，有廚師加 35 個百分點，冇廚師加 23 個百分點。自己煮嗰份廚師唔加經驗。轉店或重新入遊戲會交返員工。','頂替 廚師 樓面 頂更 自動 省人工'],
 ['新手','頂更點計人工？','接手做餐，該檔廚師冇煮緊其他餐，先會暫停計薪。頂樓面送啱餐，一位樓面最多休息 4 秒，當值有薪先慳到錢。免薪家人唔會計多份收入。','人工 慳錢'],
-['新手','旺角點沖茶同送餐？','奶茶單未加速前，撳「親手沖茶」。上掃到綠區再掃落，兩次都準得一星。再按客人口味落奶，入綠區放手。最後等壺嘴對準杯心撳斟茶。每步一星，零至三星品質 +4／7／11／14。兩星加價 22%，三星 30%（四捨五入，最多 $9）。失手照出餐。離開就交返廚房。連撳、親手做、金色出餐每份只可揀一樣。拖餐去綠圈或發光餐單。放錯交返樓面。','親自 沖茶 拖拉 送餐'],
+['新手','點樣斬叉燒同賺拍檔加價？','旺角開燒味檔後，有單撳「斬料」。撳虛線斬三刀，拖飯入碟，再將四件燒味拖去輪廓上，跟箭嘴一筆淋汁。每步一星。兩、三、四星加價 10%、20%、30%，最多 $40。','燒味 叉燒飯 手作 斬料'],
+['秘笈','招牌拍檔有咩用？','三星燒味令下 4 至 8 份餐加 10%（跟已開檔數）。開咗燒味檔後，親手沖到兩星奶茶同整到三星燒味飯，兩份相隔唔超過 90 秒，次序不限。改為之後埋單嘅 8 份餐各加 20%，開齊八檔就有 12 份（未計連擊小費同手作加價），員工做都計。用完可以再挑戰。','招牌拍檔 奶茶 燒味 加價'],
+['新手','旺角點沖茶同送餐？','奶茶單未加速前，撳「親手沖茶」。上掃到綠區再掃落，兩次都準得一星。再按客人口味落奶，入綠區放手。最後按住斟茶，壺嘴對準杯心先放手。每步一星，零至三星品質 +4／7／11／14。兩星加價 22%，三星 30%（四捨五入，最多 $9）。失手照出餐。離開就交返廚房。連撳、親手做、金色出餐每份只可揀一樣。拖餐去綠圈或發光餐單。放錯交返樓面。','親自 沖茶 拖拉 送餐'],
 ['新手','連擊有咩用？','沖啱茶或送啱餐，10 秒內再成功就連擊。小費由該份餐價 2% 升到 6%，同一份最多 9%，埋單先收。唔操作照常營業。','連擊 小費'],
 ['新手','請咗廚師，我仲可以做咩？','等廚師自己煮到倒數變金色，撳金色秒數或餐品就即刻出餐，嗰份品質加 15 點。之前已經撳過加速，嗰份就唔會變金色。錯過唔扣錢。旺角堂食每次完美出餐後，隔 7 秒先會再有金色機會。','金色 完美 出餐 加速'],
 ['新手','點解送咗餐，現金仲未加？','同一組客要上齊餐、食完先埋單。收款會扣食材費同租金。撳左上角「淨額」睇今分鐘嘅實際收支。','收錢 收入 結帳 賺錢'],
@@ -6781,7 +6808,7 @@ function mkShowcases(){
 const sample=window.mkSlot==='cases',targets=[];
 const root=document.createElement('section');root.id='mk-cases';root.hidden=true;
 root.setAttribute('aria-label','展示櫃');
-const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=068">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
+const back=sample?'<b>展示櫃試玩 <small>不存檔</small></b><a href="?v=069">主選單</a>':'<b id="mc-branch"></b><button id="mc-back">返回餐廳</button>';
 root.innerHTML='<header>'+back+'</header><div class="mc-body"><div class="mc-info"><div id="mc-icon"></div><div><b id="mc-name"></b><div id="mc-wait"></div></div><strong id="mc-time"></strong><button id="mc-open">檔口詳情</button></div><div class="mc-track"><i></i></div><span id="mc-tip"></span></div><nav aria-label="切換展示櫃"></nav>';
 document.body.append(root);
 const help=document.createElement('button');help.type='button';help.id='mc-help';help.textContent='?';
@@ -7327,7 +7354,7 @@ const active=cooking.filter(j=>!j.snap.cooked);
 const next=list.filter(j=>!j.snap&&(fine60.canStart(j)||(j.placed=nn,false)));
 const slots=mkSlots(s);
 
-let mains=active.filter(j=>!j.snap.relief).length;
+let mains=active.filter(j=>!j.snap.relief&&!(s.chefHired&&j.snap.progress>=.70&&hands65.brewing(j))).length;
 while(next.length&&mains<slots&&ready+active.length<4){
 const job=next.shift(),duration=on(s)*(.96+Math.random()*.08)*(Yl()?.8:1);
 mkStart(job,s,duration);
@@ -8283,7 +8310,7 @@ function tick(s,dt){
  if(!routes63(mkWorld.current,s).includes(mode)){s.pending60=null;return}
  if(q<fee(s)){s.pending60=null;X('轉型費不足，已恢復接單')}
  else if(mkWorld.do522(()=>{
- s.till=q-fee(s);s.pending60=null;delete s.market67;s.converted60=true;s.net519=undefined;s.door=[];s.scene=[];s.certified=false;s.results=[];s.wins=0;s.waived=true;
+ s.till=q-fee(s);s.pending60=null;delete s.market67;delete s.duo69;s.converted60=true;s.net519=undefined;s.door=[];s.scene=[];s.certified=false;s.results=[];s.wins=0;s.waived=true;
  kit60(s,mode);mkWorld.reload60()
  }))X('已轉型 · '+label(mode)[1]);return
  }
@@ -8303,7 +8330,7 @@ function mount(){
  if(k==='owner66'&&hands65.local()){
  const {post,floor}=hands65.state();
  if(x==='auto'){hands65.shift(-1,false);close();X('交返畀員工 · 照常營業');return}
- if(x==='go'){close();X(post===0?'有單撳「親手沖茶」':post>=0?'按住做餐 · 入綠色放手':floor?'拖餐去綠圈，唔拖會自動送':'自動經營');return}
+ if(x==='go'){close();X(post===0?'有單撳「親手沖茶」':post===6?'有單撳「斬料」':post>=0?'按住做餐 · 入綠色放手':floor?'拖餐去綠圈，唔拖會自動送':'自動經營');return}
  if(x==='floor')hands65.shift(post,!floor);
  else if(/^-?\d+$/.test(x))hands65.shift(+x===post?-1:+x,floor);
  return show('owner66')
@@ -8887,7 +8914,7 @@ if(locked||sleeping)return;
 world.rest=Math.min(R.limit,world.rest+dt*R.refill);
 const here=shop();
 here.salesWindow=Math.min(60,(here.salesWindow||0)+dt);if(world.current===0&&here.mode60==='house'){
- if(!mkTutor.active()&&mkDay67.step(here,dt))bf=.25
+ pair69.step(here,dt);if(!mkTutor.active()&&mkDay67.step(here,dt))bf=.25
 }else here.dayClock=((here.dayClock||0)+dt)%720;mkHostTick(here,dt);
 if(here.door?.length){
 for(const g of here.door){g.ttl-=dt;if(g.ttl<=0)mkHostEvent('left',g.n)}
@@ -9629,7 +9656,7 @@ template.innerHTML='<p class="mk-explain-ops">'+(mkPart===3?'全部檔口都開�
 var mkPage;
 function mkReturnHome(){
 try{localStorage.setItem('mk.60.main.last',window.mkSlot)}catch{}
-const u=new URL(location.href);u.search='?v=068';u.hash='';location.assign(u.href);
+const u=new URL(location.href);u.search='?v=069';u.hash='';location.assign(u.href);
 }
 function bootChain(){
 v.serviceCount=0;Er();mkLoadFloor(mkStarter());
