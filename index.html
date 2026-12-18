@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.7.6.1</title>
-<link rel="stylesheet" href="./menu-076-cda629683292.css"><script src="./staff-074-ee7e9fe4071e.js"></script><script>
+<title>喵記茶餐廳 3D · 街坊小店 0.7.7</title>
+<link rel="stylesheet" href="./menu-077-7d48e7ae7560.css"><script src="./staff-074-ee7e9fe4071e.js"></script><script>
 const mkRequested=new URLSearchParams(location.search).get('play');
 window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=window.mkSlot;
 </script></head><body><section id="mk-demo-intro" aria-label="主選單">
@@ -46,7 +46,7 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
 </svg>
 </div>
 <div class="select">
-<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.7.6.1　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
+<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.7.7　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
 <div id="toast"></div>
@@ -63,17 +63,17 @@ window.mkSlot=mkRequested?'story':'menu';document.documentElement.dataset.mode=w
 <div id="decorCodeRow"><textarea id="decorCode" rows="1" placeholder="佈置碼：匯出複製保存，貼上再匯入還原"></textarea><button id="decorExport">📋 匯出佈置碼</button><button id="decorImport">📥 匯入</button></div>
 <div id="decorTools"><span id="decorMsg"></span><button id="decorRotate">🔄 旋轉</button><button id="decorConfirm">✅ 確定放置</button><button id="decorStore">📦 收起</button><button id="decorCancel">✖ 取消</button></div></div>
 <div class="bar">
- <div class="views" id="mk-views" hidden>
-  <button data-view="street" class="on">🏙️ 街景</button><button data-view="immersive">🪑 沉浸</button><button data-view="overview">⌂ 全店</button><button data-view="kitchen">🍳 廚房</button><button data-view="tablefood">🥢 枱邊</button><button data-view="boss">👑 主角</button>
+ <button id="obstruct77" hidden>通道被封 · 按此調整佈置</button><div class="views" id="mk-views" hidden>
+  <button data-view="street" class="on">🏙️ 街景</button><button data-view="immersive">🪑 沉浸</button><button data-view="overview">⌂ 全店</button><button data-view="kitchen">🍳 廚房</button><button data-view="tablefood">🥢 枱邊</button><button data-view="toilet">洗手間</button><button data-view="stock77">倉庫</button><button data-view="boss">👑 主角</button>
  </div>
- <div class="seatBar76"><button data-view="overview">⌂ 返全店</button><button data-view="tablefood">下一枱　›</button></div>
+ <div id="rooms77" hidden><div><b></b><small></small></div><button id="facility77"></button><button data-view="overview">返全店</button></div><div class="seatBar76"><button data-view="overview">⌂ 返全店</button><button data-view="tablefood">下一枱　›</button></div>
 <div class="actions"><button id="mk-camera" aria-expanded="false" aria-controls="mk-views">📷
 視角</button>
   <button id="upgrade">⬆️ 升級<span id="upgradeBadge"></span></button><button id="patrolBtn">👑 巡店</button><button id="manageBtn">🏮 經營<span id="manageBadge"></span></button><button id="decorBtn">🛋️ 佈置</button><button id="outfit">🏪 分店</button><button id="soundBtn" title="聲效開關">🔊</button><button id="quality" title="流暢/省電">⚙️</button>
  </div>
 </div>
-<script src="./dispatch-076-147679947faf.js"></script>
-<script src="./restaurant-076-465c043e0a7f.js"></script>
+<script src="./dispatch-077-4088856a1836.js"></script>
+<script src="./restaurant-077-91323725c886.js"></script>
 <script>if (window.mkSlot!=="menu" && !window.MKLifecycle) {
 const panel=document.createElement('div');panel.setAttribute('role','alert');
 panel.style.cssText="position:fixed;z-index:99999;inset:0;padding:18vh 9vw;background:#145743;color:#fff7df;line-height:1.7";
