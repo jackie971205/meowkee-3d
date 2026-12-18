@@ -1,8 +1,9 @@
-// Reproducible 0.11.0 regression & progression checks. Run from repo root with Node 24+.
+// Reproducible 0.11.1 regression & progression checks. Run from repo root with Node 24+.
 // node tests/owner-0110.cjs guide
 // node tests/owner-0110.cjs market
 // node tests/owner-0110.cjs active 41
 // node tests/owner-0110.cjs idle 41
+// node tests/owner-0110.cjs mixed 41  (15s of help every 90s)
 // LEAN=1 node tests/owner-0110.cjs idle 71
 // Mock DOM/WebGL only. Guide/market use isolated level fixtures to test links & restrictions.
 // Growth starts fresh. Both strategies revisit purchases every 15 simulated seconds.
@@ -32,7 +33,7 @@ ok(!A.hireChef(R[0],true));ok(!A.upgradeStation(R[6],true))
 ok(!W.unlocked110(8))
 ok(!D("crew70.cup73.available()"))
 node('mk-help').onclick()
-ok(P.open)
+ok(P.open);ok(P.innerHTML.includes("practice2"));ok(!node("mk-coach").innerHTML.includes("投資"))
 const t=D('nn');sim(1);ok.equal(t,D('nn'))
 const money=D('q')
 const start=W.owner110.study
@@ -77,12 +78,12 @@ for(const i of [16,18,20,22,24,56]){
 }
 console.log('All day cards OK')
 }else {
-ok(['active','idle'].includes(mode110))
+ok(['active','idle','mixed'].includes(mode110))
 const crew=D('crew70'),money=()=>D('q'), gate=()=>C.summary().gate, team=meow.team
-let active=mode110==='active', seconds=0, clicks=0, deliveries=0, now=0, last=0
+let active=mode110!=='idle', seconds=0, clicks=0, deliveries=0, now=0, last=0
 performance.now=()=>now
 function run(t){
- if(!active){sim(t);seconds+=t;return}
+ if(!active||mode110==='mixed'&&seconds%90>=15){sim(t);seconds+=t;if(active)now+=t*1000;return}
  for(let i=0;i<t*2;i++){
   now+=500
   if(H.ready().length&&H.send(H.ready()[0])) deliveries++
