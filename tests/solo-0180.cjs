@@ -6,12 +6,12 @@ let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+
 let nodes={},store={}
 function mock(){let a;const cl=new Set(),props={nodeType:1,width:390,height:844,style:{setProperty(){},removeProperty(){}},dataset:{},classList:{contains:k=>cl.has(k),toggle:(k,v)=>v?cl.add(k):cl.delete(k),add:k=>cl.add(k),remove:k=>cl.delete(k)},children:new Proxy([],{get(o,k){return o[k]??(o[k]=mock())}}),innerHTML:'',innerText:'',textContent:'',value:'',hidden:false,open:false,querySelectorAll:s=>s=='button'?[mock(),mock()]:s=='.mk-meter'?Array.from({length:20},mock):[],querySelector:s=>node(s),measureText:s=>({width:s.length*17}),getBoundingClientRect:()=>({top:0,left:0,right:390,bottom:844,width:390,height:844}),getContext:()=>mock(),cloneNode:mock,remove(){},click(){},then:undefined};a=new Proxy(function(){return a},{get(o,k){if(k===Symbol.toPrimitive)return ()=>0;return k in props?props[k]:a},set(o,k,v){props[k]=v;return true}});return a}
 let node=k=>nodes[k]??=mock(),noop=()=>{},mode=process.env.SC||(mode110==='demo'?'story&school=solo':'story');
-Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:noop,setTimeout:noop,mock,node})
+Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:(fn,ms)=>{if(ms===5000&&String(fn).includes('rushUntil'))globalThis.rushCheck201=fn},setTimeout:noop,mock,node})
 let h=fs.readFileSync('index.html',"utf8").replace(/<script src="\.\/([\w.-]+)"><\/script>/g,(_,p)=>'<script>'+fs.readFileSync(p,'utf8')+'</script>')
 try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4)){
 s=s.replace('Mn=new il({antialias:!0,powerPreference:"high-performance"})','Mn=mock()').replace('Er();init3();bootChain();','globalThis.inspectGame=x=>eval(x);Er();init3();bootChain();')
 s=s.replace("const followTags=mkLabels();","const followTags=globalThis.testLabels=mkLabels();").replace("tags.set(g,b);layer.append(b);","tags.set(g,b);globalThis.testTags=tags;layer.append(b);")
-s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
+s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={passes,plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
 vm.runInThisContext(s,{displayErrors:false})}
 let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
@@ -19,6 +19,11 @@ const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key
 let clock=1000;performance.now=()=>clock
 const scene200=['scene200','world200'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
+function noRush201(){
+ const rand=Math.random;
+ try{Math.random=()=>0;globalThis.rushCheck201();ok.equal(D('v.rushUntil'),0,'no random double income while learning')}
+ finally{Math.random=rand}
+}
 function fit200(){
  innerWidth=Number(process.env.WIDTH)||390;innerHeight=Number(process.env.HEIGHT)||844;
  node('rack170').offsetHeight=44;
@@ -51,19 +56,25 @@ function hit200(){
  }
  if(k==='3'){
   const ptr={pointerId:42,button:0,clientX:x,clientY:y,stopPropagation(){},preventDefault(){}};
-  const drag=good=>{
-   b.onpointerdown(ptr);ok(handUI.active(),'captured pass');
+  testLabels();
+  const cupPlate=handUI.passes.get(R[0]);
+  ok(cupPlate&&!cupPlate.hidden&&cupPlate.job.cust.firstTea,'real cup is available at the pass');
+  ok(parseFloat(cupPlate.style.width)>=44&&parseFloat(cupPlate.style.height)>=44);
+  const drag=(good,button=b)=>{
+   const start={...ptr,clientX:parseFloat(button.style.left),clientY:parseFloat(button.style.top)};
+   button.onpointerdown(start);ok(handUI.active(),'captured pass');
    const ring=handUI.rings[0];ok(!ring.hidden);
    const e={...ptr,clientX:good?parseFloat(ring.style.left):0,clientY:good?parseFloat(ring.style.top):0};
-   b.onpointermove(e);b.onpointerup(e);b.onclick({detail:1});
+   button.onpointermove(e);button.onpointerup(e);if(button===b)b.onclick({detail:1});
    ok(!handUI.active())
   };
   if(world200){
    drag(false);tick(2);ok(!F.job&&key()==='3');ok.equal(cash(),500);
-   drag(true)
+   drag(true,cupPlate)
   }else{b.onpointerdown(ptr);b.onpointerup(ptr);b.onclick({detail:1})}
   return
  }
+ if(k==='4'){b.touch200='3';b.onclick({detail:0});return}
  b.onpointerdown();b.onclick()
 }
 function tick(n=1){for(let i=0;i<n;i++){clock+=100;sim(.1);B.tick(.09);if(scene200)F.render(clock/1000)}}
@@ -102,7 +113,7 @@ function playCup(){
   ok(practice?!H.brewing():j.snap.cooked);tick(13);timers.get(1250)();ok(!node('tea67').open)
  }finally{globalThis.setTimeout=old}
 }
-if(scene200){fit200();ok.equal(D('dt'),0)}
+if(scene200){fit200();ok.equal(D('dt'),0);noRush201()}
 tick(3);
 ok(D('guide180()'));ok(F.engaged);ok.deepEqual(counts(),[0,0,0,0,0,0,0]);ok.equal(W.door.length,1);ok.equal(W.door[0].n,1);
 freeze('0');wait(()=>F.job?.step==='ask180');ok.equal(D('Xs.length'),0);ok(node('go180').disabled);
@@ -127,7 +138,7 @@ if(scene200){
   wait(()=>!spot.hidden&&spot.dataset.task===String(k),500);console.log('spot',k,node('say200').textContent,spot.style.left,spot.style.top,clock);
   hit(spot)
  };
- ok(!gift.hidden);ok.deepEqual(open200(),[0,2]);ok.equal(R[2].sold,0);ok.equal(W.door.length,0);
+ noRush201();ok(!gift.hidden);ok.deepEqual(open200(),[0,2]);ok.equal(R[2].sold,0);ok.equal(W.door.length,0);
  ok.equal(D('school110.level()'),2);
  const list=D('mkStationRows()');
  ok.equal((list.match(/data-uprow/g)||[]).length,14);
@@ -227,7 +238,8 @@ if(mode110==='next'){
  const b=node('next190');
  function quick(k){
   wait(()=>{F.render(clock/1000);return b.job?.k===k});
-  b.onpointerdown();b.onclick();tick();
+  if(k==='4'){b.touch200='3';b.onclick({detail:0});return}
+ b.onpointerdown();b.onclick();tick();
  }
  quick(0);wait(()=>F.answer());node('lead180').onclick()
  quick(1);quick(2)
