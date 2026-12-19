@@ -183,7 +183,12 @@ if(scene200){
   if(k===5){wait(()=>testScene210.wipes.size,500);wipe210(false,-1);tick(2);return}
   wait(()=>!spot.hidden&&spot.dataset.task===String(k),500);
   if(k==='lead'){seat210();tick(2);return}
-  if(k===3){deliver210(spot);tick(2);return}
+  if(k===3){
+    testLabels();
+    const [,trayY]=point210(handUI.passes.get(spot.job.j.station));
+    ok(parseFloat(spot.style.top)<=trayY-12,'keep drag call above tray, clear of table orders');
+    ok(drink.hidden||drink.offer.type!=='practice');deliver210(spot);tick(2);return
+  }
   console.log('spot',k,node('say200').textContent,spot.style.left,spot.style.top,clock);
   hit(spot)
  };
