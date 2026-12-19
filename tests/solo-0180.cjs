@@ -1,4 +1,4 @@
-// node tests/solo-0180.cjs scene200 41 (or world200, shop200, service200, quiet200)
+// node tests/solo-0180.cjs scene200 41 (or world200, shop200, service200, quiet200, runner210, chef210, jobs200, hold210)
 // Real game + camera + pointer handlers; the DOM, audio and renderer are stubs.
 const mode110=process.argv[2]||'guide'
 const fs=require('fs'),vm=require('vm')
@@ -12,10 +12,11 @@ try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4))
 s=s.replace('Mn=new il({antialias:!0,powerPreference:"high-performance"})','Mn=mock()').replace('Er();init3();bootChain();','globalThis.inspectGame=x=>eval(x);Er();init3();bootChain();')
 s=s.replace("const followTags=mkLabels();","const followTags=globalThis.testLabels=mkLabels();").replace("tags.set(g,b);layer.append(b);","tags.set(g,b);globalThis.testTags=tags;layer.append(b);")
 s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={passes,plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
+s=s.replace('const wipes210=new Map(), rings210=new Map();','const wipes210=new Map(), rings210=new Map();globalThis.testScene210={wipes:wipes210,rings:rings210};');
 vm.runInThisContext(s,{displayErrors:false})}
 let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
-const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key=()=>node('go180').dataset.step,press=()=>scene200?hit200():node('go180').onclick()
+const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key=()=>node('go180').dataset.step,press=()=>first210()
 let clock=1000;performance.now=()=>clock
 const scene200=['scene200','world200'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
@@ -41,6 +42,66 @@ function target200(code){
  const old=D('oi.getBoundingClientRect');D('oi').getBoundingClientRect=node('game').getBoundingClientRect;
  try{D('By')(x,y)}finally{D('oi').getBoundingClientRect=old}
 }
+const point210=b=>[parseFloat(b.style.left),parseFloat(b.style.top)];
+const ptr210=(x,y)=>({pointerId:99,button:0,clientX:x,clientY:y,preventDefault(){},stopPropagation(){}});
+const project210=t=>{const p=new (D('D'))(t.x,.94,t.z).project(D('Xt'));return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]};
+function seat210(test=false){
+ const b=node('guest210');F.render(clock/1000);
+ const plan=D("mkDoorPlan([floor170.job.entry])"),t=world200?D('cn[0]'):plan.choice.places[0].t;
+ const p=ptr210(...point210(b)),q=ptr210(...project210(t));ok(!b.hidden);
+ if(test){
+  const bal=cash(),entry=F.job.entry;
+  F.table(t);node('go180').onclick();ok(F.answer());ok(!xs.length);
+  b.onpointerdown(p);b.onpointerup(p);ok(F.answer());
+  b.onpointerdown(p);b.onpointermove(q);b.onpointercancel(q);ok(F.answer());ok(!xs.length);
+  b.onpointerdown(p);b.onpointermove(ptr210(0,10));b.onpointerup(ptr210(0,10));ok(F.answer());ok.equal(cash(),bal);ok.equal(F.job.entry,entry)
+ }
+ b.onpointerdown(p);ok(testScene210.rings.has(t));b.onpointermove(q);
+ const pin=testScene210.rings.get(t);ok(!pin.hidden&&pin.classList.contains('over210'));
+ b.onpointerup(q);ok(F.job&&F.job.step==='greet');ok(F.job.g.table.places.some(s=>s.t===t))
+}
+function wipe210(test=false,direction=1){
+ F.render(clock/1000);
+ const [t,b]=Array.from(testScene210.wipes)[0]||[];ok(t&&b,'swipe target');
+ const [x,y]=point210(b),p=ptr210(x,y),q=ptr210(x+direction*65,y);
+ if(test){
+  F.table(t.places[0].t);node('go180').onclick();
+  b.onpointerdown(p);b.onpointerup(p);b.onclick();
+  b.onpointerdown(p);b.onpointermove(q);b.onpointercancel(q);
+  b.onpointerdown(p);b.onpointerup(ptr210(x+12,y+45));ok(!F.job);ok.equal(t.state,'dirty')
+ }
+ b.onpointerdown(p);b.onpointermove(q);ok(b.classList.contains('ready210'));b.onpointerup(q);
+ ok(F.job?.k===5);ok.equal(t.state,'dirty');ok.equal(F.job.t,t)
+}
+function deliver210(b,wrong=false){
+ testLabels();
+ const start=ptr210(...point210(b));b.onpointerdown(start);ok(handUI.active());
+ const ring=handUI.rings.find(r=>!r.hidden);ok(ring);
+ const drop=wrong?ptr210(3,1):ptr210(...point210(ring));
+ b.onpointermove(drop);ok.equal(ring.classList.contains('over210'),!wrong);b.onpointerup(drop);if(b===node('call200')||b===node('cue180'))b.onclick({detail:1})
+}
+function first210(){
+ const k=key(),b=node('cue180');
+ if(k==='lead')return seat210(scene200);
+ if(k==='5')return wipe210(scene200,world200?-1:1);
+ if(k==='3'){
+  testLabels();const plate=handUI.passes.get(R[0]);ok(!plate.hidden);
+  if(scene200){
+   ok(plate.job.cust.firstTea);
+   F.table(null,plate.job.cust);node('go180').onclick();ok(!F.job);
+   for(const c of [plate,b]){
+    const p=ptr210(...point210(c));c.onpointerdown(p);c.onpointerup(p);if(c===b)c.onclick({detail:1});tick(2);
+    ok(!F.job&&key()==='3');ok.equal(cash(),500);
+    deliver210(c,true);tick(2);ok(!F.job&&key()==='3');ok.equal(cash(),500)
+   }
+  }
+  return deliver210(world200?plate:b)
+ }
+ if(scene200)return hit200();
+ return node('go180').onclick()
+}
+
+
 function hit200(){
  const b=node('cue180'),k=key();ok(!b.hidden&&!b.disabled,'cue '+k);
  ok.equal(b.dataset.step,k);ok(node('go180').hidden);
@@ -50,34 +111,14 @@ function hit200(){
  console.log('cue',k,b.textContent,x,y);
  if(world200){
   if(k==='0')return target200('[0,0.78,mkEdge()+1.18]');
-  if(k==='lead')return target200('[cn[0].x,.7,cn[0].z]');
+  
   if(k==='2')return target200('[re[0].x,1.5,-5.64]');
-  if(['1','4','5'].includes(k))return target200('[cn[0].x,.7,cn[0].z]');
- }
- if(k==='3'){
-  const ptr={pointerId:42,button:0,clientX:x,clientY:y,stopPropagation(){},preventDefault(){}};
-  testLabels();
-  const cupPlate=handUI.passes.get(R[0]);
-  ok(cupPlate&&!cupPlate.hidden&&cupPlate.job.cust.firstTea,'real cup is available at the pass');
-  ok(parseFloat(cupPlate.style.width)>=44&&parseFloat(cupPlate.style.height)>=44);
-  const drag=(good,button=b)=>{
-   const start={...ptr,clientX:parseFloat(button.style.left),clientY:parseFloat(button.style.top)};
-   button.onpointerdown(start);ok(handUI.active(),'captured pass');
-   const ring=handUI.rings[0];ok(!ring.hidden);
-   const e={...ptr,clientX:good?parseFloat(ring.style.left):0,clientY:good?parseFloat(ring.style.top):0};
-   button.onpointermove(e);button.onpointerup(e);if(button===b)b.onclick({detail:1});
-   ok(!handUI.active())
-  };
-  if(world200){
-   drag(false);tick(2);ok(!F.job&&key()==='3');ok.equal(cash(),500);
-   drag(true,cupPlate)
-  }else{b.onpointerdown(ptr);b.onpointerup(ptr);b.onclick({detail:1})}
-  return
+  if(['1','4'].includes(k))return target200('[cn[0].x,.7,cn[0].z]');
  }
  if(k==='4'){b.touch200='3';b.onclick({detail:0});return}
  b.onpointerdown();b.onclick()
 }
-function tick(n=1){for(let i=0;i<n;i++){clock+=100;sim(.1);B.tick(.09);if(scene200)F.render(clock/1000)}}
+function tick(n=1){for(let i=0;i<n;i++){clock+=100;sim(.1);B.tick(.09);F.render(clock/1000)}}
 function wait(f,n=200){while(!f()&&n-->0)tick();if(!f()){state();throw Error('timeout '+String(f))}}
 function state(){console.log([clock,key(),node('voice180').textContent,node('go180').textContent,F.job?.step,F.engaged,D('$e.length'),W.door.length,D('Xs.map(g=>[g.state,g.wait170,g.firstTea,g.items.length,g.servedCount])'),D('In.map(j=>[j.type,j.snap?.crew70,j.snap?.cooked])'),cash(),D('school110.level()')])}
 const tea=()=>F.job?.j
@@ -113,7 +154,10 @@ function playCup(){
   ok(practice?!H.brewing():j.snap.cooked);tick(13);timers.get(1250)();ok(!node('tea67').open)
  }finally{globalThis.setTimeout=old}
 }
-if(scene200){fit200();ok.equal(D('dt'),0);noRush201()}
+let paidBursts=0;
+const attach=node('work170').append;
+node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin210')paidBursts++;attach(...nodes)};
+fit200();if(scene200){ok.equal(D('dt'),0);noRush201()}
 tick(3);
 ok(D('guide180()'));ok(F.engaged);ok.deepEqual(counts(),[0,0,0,0,0,0,0]);ok.equal(W.door.length,1);ok.equal(W.door[0].n,1);
 freeze('0');wait(()=>F.job?.step==='ask180');ok.equal(D('Xs.length'),0);ok(node('go180').disabled);
@@ -128,14 +172,19 @@ if(strict||reload){
 if(reload){restore();wait(()=>key()==='2');press();tick(3)}
 playCup();freeze('3');wait(()=>F.job?.step==='carry');
 ok.match(node('voice180').textContent,/送緊奶茶/);ok.equal(cash(),500);
-freeze('4');wait(()=>key()==='5');ok(cash()>500);const first=cash();
+ok.equal(paidBursts,0);freeze('4');wait(()=>key()==='5');ok(cash()>500);
+ok.equal(paidBursts,3,'one manual payment');const first=cash();
 freeze('5');wait(()=>!D('guide180()'));ok.equal(first,cash());ok.equal(D('cn.filter(t=>t.state==="free").length'),3);ok.equal(D('crew70.sold()'),1);
 if(scene200){
  const drink=node('tea200'),spot=node('call200'),gift=node('gift200');
  const p={pointerId:11,button:0,clientX:110,clientY:147,stopPropagation(){},preventDefault(){}};
  const hit=b=>{b.onpointerdown(p);if(b===spot)b.onpointerup(p);b.onclick({detail:1});tick(2)};
  const doJob=k=>{
-  wait(()=>!spot.hidden&&spot.dataset.task===String(k),500);console.log('spot',k,node('say200').textContent,spot.style.left,spot.style.top,clock);
+  if(k===5){wait(()=>testScene210.wipes.size,500);wipe210(false,-1);tick(2);return}
+  wait(()=>!spot.hidden&&spot.dataset.task===String(k),500);
+  if(k==='lead'){seat210();tick(2);return}
+  if(k===3){deliver210(spot);tick(2);return}
+  console.log('spot',k,node('say200').textContent,spot.style.left,spot.style.top,clock);
   hit(spot)
  };
  noRush201();ok(!gift.hidden);ok.deepEqual(open200(),[0,2]);ok.equal(R[2].sold,0);ok.equal(W.door.length,0);
@@ -176,16 +225,16 @@ if(scene200){
  spot.onpointerdown(p);wait(()=>plate.snap.cooked);spot.onpointerup(p);spot.onclick({detail:1});
  tick(6);ok(!F.line.length&&!F.job);ok.equal(cash(),second);
  doJob(3);doJob(4);doJob(5);wait(()=>!F.job);
- ok.deepEqual(F.stats.done,[3,3,3,3,3,3]);ok(cash()>second);
+ ok.equal(paidBursts,9);ok.deepEqual(F.stats.done,[3,3,3,3,3,3]);ok(cash()>second);
  ok.deepEqual(open200(),[0,2]);ok.equal(R[0].sold,2);ok.equal(R[2].sold,1);
  console.log('scene sales',first,second,cash(),'boosts',plate.snap.tapCount);
  restore();ok.deepEqual(open200(),[0,2]);ok(!W.lesson.welcome200&&W.lesson.gift200);ok(gift.hidden);
 }
 
-if(['quiet200','service200','jobs200'].includes(mode110)){
+if(['quiet200','service200','jobs200','chef210','runner210'].includes(mode110)){
  const auto=mode110==='jobs200',idle=mode110==='quiet200',log=[];
  let max=0,nonzero=0,two=0,count=0,seated=0,stuck=0,last=null,alone=true,pop=0,prev=new Set(),before=first,guests=0,sold=1;
- fit200();const head=node('next190');
+ fit200();
  for(let i=0;i<4650;i+=5){
   tick(5);
   const m=D('dayView67()'),hour=m.label,door=W.door;
@@ -201,19 +250,29 @@ if(['quiet200','service200','jobs200'].includes(mode110)){
    ok(n<=1);if(n)ok(!xs.some(g=>g.state!=='leave'))
   }
   if(idle)continue;
-  if(auto&&D('school110.level()')>=3&&!D('crew70.team().length')&&!F.job&&cash()>230){A.hireChef(R[0],true)}
-  if(auto&&D('school110.level()')>=4&&cash()>D('zo()')&&!D('$e.length')&&!F.job){A.upgradeAction('hire')}
+  if((auto||mode110==='chef210')&&D('school110.level()')>=3&&!D('crew70.team().length')&&!F.job&&cash()>230){A.hireChef(R[0],true)}
+  if((auto||mode110==='runner210')&&D('school110.level()')>=4&&cash()>D('zo()')&&!D('$e.length')&&!F.job){A.upgradeAction('hire')}
   if(auto&&!D('need180()'))continue;
   F.render(clock/1000);
-  if(F.answer()){F.add(0);continue}
+  if(F.answer()){seat210();continue}
   if(F.job){if(F.job.step==='cook')F.tap();continue}
-  if(head.job&&!head.disabled){head.onpointerdown();head.onclick()}
+  const b=node('call200');
+  if(testScene210.wipes.size&&(b.hidden||b.job?.k===0))wipe210();
+  else if(!b.hidden){
+    if(b.job?.k===3)deliver210(b);
+    else{const p=ptr210(...point210(b));b.onpointerdown(p);b.onpointerup(p);b.onclick({detail:1})}
+  }
  }
  console.log(JSON.stringify({mode:mode110,seed:process.argv[3],log,cash:+cash().toFixed(2),sales:D('crew70.sold()'),staff:D('[crew70.team().length,$e.length]')}));
  ok(log.some(m=>m.shift==='午市'));
  if(idle){ok.equal(cash(),first);ok.equal(D('crew70.sold()'),1)}
  else ok(cash()>first)
- if(auto)ok(!D('need180()'))
+ if(auto){
+  ok(!D('need180()'));const net=()=>cash()-D('(v.accrued3||0)+(v.chefDebt||0)');
+  const old=net(),qty=D('crew70.sold()'),done=F.stats.done.slice();
+  tick(1800);ok(net()>old);ok.deepEqual(F.stats.done,done);
+  console.log('staff only 180s after hire net',+(net()-old).toFixed(2),'portions',D('crew70.sold()')-qty)
+ }
 }
 
 if(mode110==='shop200'){
@@ -242,40 +301,27 @@ if(mode110==='shop200'){
 }
 
 if(mode110==='next'){
- const b=node('next190');
- function quick(k){
-  wait(()=>{F.render(clock/1000);return b.job?.k===k});
-  if(k==='4'){b.touch200='3';b.onclick({detail:0});return}
- b.onpointerdown();b.onclick();tick();
- }
- quick(0);wait(()=>F.answer());node('lead180').onclick()
- quick(1);quick(2)
- wait(()=>F.job?.step==='stove')
- const boost=node('fire170')
- boost.onpointerdown({button:0,pointerId:2,preventDefault(){}})
- wait(()=>F.job?.step==='cook')
- wait(()=>F.job?.j?.snap.tapCount>0)
- boost.onpointerup()
- const plate=F.job.j;quick(3)
- ok(F.trayBooked(plate));ok.equal(F.line[0].ticket,plate)
- const id=F.job.id
- while(F.job?.id===id){F.tap();tick(2)}
- wait(()=>F.job?.step==='carry')
- ok.equal(F.job.j,plate)
- const del=F.job.id;F.cancel(del);ok.equal(F.job.id,del)
- wait(()=>!F.job);ok.equal(cash(),first);wait(()=>plate.cust.timer<=0)
- quick(4);wait(()=>cash()>first);const second=cash()
- quick(5);wait(()=>!F.job)
+ const s=node('call200'),doit=k=>{
+  wait(()=>!s.hidden&&s.dataset.task===String(k),500);
+  const p=ptr210(...point210(s));s.onpointerdown(p);s.onpointerup(p);s.onclick({detail:1});tick(2)
+ };
+ doit(0);wait(()=>F.answer());seat210();doit(1);doit(2);
+ wait(()=>s.dataset.task==='boost'&&!s.hidden);
+ const plate=F.job.j;
+ const p=ptr210(...point210(s));s.onpointerdown(p);wait(()=>plate.snap.cooked);s.onpointerup(p);
+ ok(plate.snap.tapCount>0);ok(!F.trayBooked(plate));wait(()=>!s.hidden&&s.dataset.task==='3');
+ deliver210(s);wait(()=>F.job?.step==='carry');ok.equal(F.job.j,plate);
+ const del=F.job.id;F.cancel(del);ok.equal(F.job.id,del);wait(()=>!F.job);
+ ok.equal(cash(),first);doit(4);wait(()=>cash()>first);const second=cash();
+ wait(()=>testScene210.wipes.size);wipe210();wait(()=>!F.job);
  ok.deepEqual(F.stats.done,[2,2,2,2,2,2]);tick(90);ok.equal(cash(),second)
- console.log('two tables paid once each',first,second)
 }
-
 function checkHud(c,f){
  D('mkFlow.paint(true)');const h=node('mk-flow').innerHTML;
  ok.equal(h.includes('廚師 0 人'),!c);ok.equal(h.includes('樓面 0 人'),!f);
  ok(!D("mkFlow.panel(()=>24)").includes('undefined'))
 }
-if(mode110==='shop200')checkHud(true,false);else if(!['jobs200','service200'].includes(mode110))checkHud(false,false);
+if(mode110==='shop200')checkHud(true,false);else if(!['hold210','jobs200','service200','chef210','runner210'].includes(mode110))checkHud(false,false);
 console.log('first',JSON.stringify(steps),F.stats)
 if(mode110==='demo'){
  ok(D('soloDemo180'));ok(W.save());ok.equal(Object.keys(store).length,0);
@@ -284,11 +330,25 @@ if(strict||reload){
  tick(1050);ok.equal(cash(),first);ok.equal(counts()[0],0);
  ok.equal(C.summary().shops[0].profile.net,0);
 }
-const act=(k)=>{ok(F.add(k),'job '+k);tick(1);wait(()=>!F.job&&!F.line.length)}
+const act=(k)=>{if(k===0)seat210();else if(k===5)wipe210();else ok(F.add(k),'job '+k);tick(1);wait(()=>!F.job&&!F.line.length)}
 function away(){
  const old=Date.now;W.pause();Date.now=()=>W.time+3600000;
  try{W.resume()}finally{Date.now=old}
  tick(4)
+}
+if(mode110==='hold210'){
+ W.owner110.credit=63;ok(A.hireChef(R[0],true));A.upgradeAction('hire');tick(5);ok(!D('need180()'));
+ wait(()=>H.ready(true).length,800);testLabels();
+ const plate=H.ready(true)[0],g=plate.cust,b=handUI.passes.get(plate.station),from=ptr210(...point210(b));
+ ok(b&&!b.hidden);ok.equal(plate,b.job);
+ const n=g.servedCount;
+ b.onpointerdown(from);ok(H.held(plate));tick(18);testLabels();ok(H.held(plate));ok(jobs.includes(plate));ok.equal(n,g.servedCount);
+ b.onpointercancel(from);ok(!H.held(plate));wait(()=>g.servedCount>n,200);
+ wait(()=>H.ready(true).length,800);testLabels();
+ const next=H.ready(true)[0],ticket=next.cust,prev=ticket.servedCount;
+ deliver210(handUI.passes.get(next.station));ok(F.serving(next));ok(!H.send(next));
+ wait(()=>!F.job,200);ok(ticket.servedCount>prev);ok(!jobs.includes(next));ok(!H.held(next));
+ console.log('held ready ticket while staff on duty, handed back on cancel, then served another')
 }
 if(mode110==='floorOnly'){
  W.owner110.credit=63;D('school110.paint()');

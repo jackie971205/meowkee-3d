@@ -52,9 +52,9 @@ const wait=(predicate,n=300)=>{
  ok(predicate(),node('line170').textContent+' '+state())
 }
 const save=()=>A.exportSaveCode()
-const add=k=>node('job170-'+k).onclick()
-const press=()=>node('fire170').onpointerdown({button:0,pointerId:4,preventDefault(){}})
-const lift=()=>node('fire170').onpointerup()
+const add=k=>F.add(k)
+const press=()=>F.tap()
+const lift=()=>{}
 const q=()=>D('q')
 const n=mode110
 if(n==='preview'){
@@ -112,7 +112,7 @@ if(n==='preview'){
  }else if(n==='queue'){
   ok(add(4));ok(add(5));ok(add(3));ok(add(2));ok(!add(1))
   step();const last=F.line.at(-1)
-  node('q170-3').querySelector('button').onclick();ok.equal(F.line[0]?.id,last.id)
+  F.promote(last.id);ok.equal(F.line[0]?.id,last.id)
   F.cancel(last.id);ok.equal(F.line.length,3)
   for(const a of F.line)F.cancel(a.id);ok(!F.line.length)
   for(let i=0;i<32;i++){press();lift()}
@@ -131,7 +131,7 @@ if(n==='preview'){
    if(state()===target)break
    if(state()==='cook'){
     if(!plate){plate=F.job.j;fastAt=clock;ok(F.held(plate));ok(!H.ready().includes(plate));press()}
-    if(n==='repeat'&&i%2===0){lift();press()}
+    if(i%2===0){lift();press()}
    }else if(plate&&!boost&&plate.snap.cooked){
     lift();boost=clock-fastAt;ok(plate.snap.tapCount>=3);ok(boost/1000<plate.snap.cookDur)
    }

@@ -50,11 +50,11 @@ const wait=(predicate,n=300)=>{
  ok(predicate(),node('line170').textContent+' '+state())
 }
 const save=()=>A.exportSaveCode()
-const add=k=>node('job170-'+k).onclick()
-const press=()=>node('fire170').onpointerdown({button:0,pointerId:4,preventDefault(){}})
-const lift=()=>node('fire170').onpointerup()
+const add=k=>F.add(k)
+const press=()=>F.tap()
+const lift=()=>{}
 const q=()=>D('q')
-const render=()=>F.render(clock/1000), head=node('next190')
+const render=()=>F.render(clock/1000)
 if(['fuzz','pass'].includes(mode110)){
  node('mk-skip').onclick()
  const story=D('sampleStory125()');story.time=Date.now()
@@ -63,22 +63,10 @@ if(['fuzz','pass'].includes(mode110)){
 }
 step(3);ok(F.engaged);ok.equal(D('Ws'),'overview')
 if(mode110==='queue'){
- node('todo190').onclick();ok.equal(F.drawer,'jobs');ok(!node('keys170').hidden)
- node('todo190').onclick();ok.equal(F.drawer,'')
- wait(()=>{render();return head.job?.k===0||head.job?.k===1})
- head.onpointerdown();head.onclick();const first=F.job;ok(first)
- ok(F.add(5));ok(F.add(4));ok(F.add(3));ok(!F.add(2))
- const [wipe,bill,tray]=F.line
- step(1);render()
- const button=node('q170-3').querySelector('button')
- button.onpointerdown();clock+=430;button.onpointerup();button.onclick()
- ok.equal(F.job.id,first.id);ok.deepEqual(F.line.map(v=>v.id),[tray.id,wipe.id,bill.id])
- step();render()
- const x=node('q170-2').querySelector('button:last-child')
- x.onpointerdown();x.onclick();ok.deepEqual(F.line.map(v=>v.id),[tray.id,bill.id])
- ok.equal(F.job.id,first.id)
- press();step(4);ok(F.pace()>1);lift()
- wait(()=>F.job?.id!==first.id);ok(F.stats.done[first.k])
+ ok(!h.includes('id="todo190"')&&!h.includes('id="keys170"')&&!h.includes('id="next190"')&&!h.includes('id="jobs170"'))
+ wait(()=>!!D('mkDoorPlan(mkWorld.door).choice'));ok(F.add(0));wait(()=>F.job);const first=F.job;
+ press();step(3);ok(F.pace()>1);lift()
+ wait(()=>F.job?.id!==first.id);ok(F.stats.done[0])
  step(280);ok(!F.job&&!F.line.length)
 }else if(mode110==='pass'){
  let remote=0,assigned=0
@@ -113,7 +101,7 @@ if(mode110==='queue'){
    else if(t<.18&&F.job)F.cancel(F.job.id)
    else if(t<.29&&a)F.cancel(a.id)
    else if(t<.48&&H.ready().length)H.send(H.ready()[0])
-   else if(t<.63&&head.job){head.onpointerdown();head.onclick()}
+   else if(t<.63&&D('Xs.length'))F.table(null,D('Xs[0]'))
    else add(Math.floor(6*rnd()))
   }
   if(i%2===0)F.tap()
