@@ -67,6 +67,34 @@ playCup();freeze('3');wait(()=>F.job?.step==='carry');
 ok.match(node('voice180').textContent,/送緊奶茶/);ok.equal(cash(),500);
 freeze('4');wait(()=>key()==='5');ok(cash()>500);const first=cash();
 freeze('5');wait(()=>!D('guide180()'));ok.equal(first,cash());ok.equal(D('cn.filter(t=>t.state==="free").length'),3);ok.equal(D('crew70.sold()'),1);
+if(mode110==='next'){
+ const b=node('next190');
+ function quick(k){
+  wait(()=>{F.render(clock/1000);return b.job?.k===k});
+  b.onpointerdown();b.onclick();tick();
+ }
+ quick(0);wait(()=>F.answer());node('lead180').onclick()
+ quick(1);quick(2)
+ wait(()=>F.job?.step==='stove')
+ const boost=node('fire170')
+ boost.onpointerdown({button:0,pointerId:2,preventDefault(){}})
+ wait(()=>F.job?.step==='cook')
+ wait(()=>F.job?.j?.snap.tapCount>0)
+ boost.onpointerup()
+ const plate=F.job.j;quick(3)
+ ok(F.trayBooked(plate));ok.equal(F.line[0].ticket,plate)
+ const id=F.job.id
+ while(F.job?.id===id){F.tap();tick(2)}
+ wait(()=>F.job?.step==='carry')
+ ok.equal(F.job.j,plate)
+ const del=F.job.id;F.cancel(del);ok.equal(F.job.id,del)
+ wait(()=>!F.job);ok.equal(cash(),first);wait(()=>plate.cust.timer<=0)
+ quick(4);wait(()=>cash()>first);const second=cash()
+ quick(5);wait(()=>!F.job)
+ ok.deepEqual(F.stats.done,[2,2,2,2,2,2]);tick(90);ok.equal(cash(),second)
+ console.log('two tables paid once each',first,second)
+}
+
 function checkHud(c,f){
  D('mkFlow.paint(true)');const h=node('mk-flow').innerHTML;
  ok.equal(h.includes('廚師 0 人'),!c);ok.equal(h.includes('樓面 0 人'),!f);
@@ -133,7 +161,7 @@ if(['debug','stall','run'].includes(mode110)){
  }
  if(mode110==='debug')state();
  ok.equal(D('$e.length'),1);ok.equal(D("crew70.team().length"),1);
- node('auto170').onclick();ok(!F.engaged);checkHud(true,true);
+ ok(F.engaged);checkHud(true,true);
  const before=cash(),sold=D('crew70.sold()');tick(1800);
  const status=C.summary().shops[0];ok(cash()>before,'auto net');ok(D('crew70.sold()')>sold);ok(Number.isFinite(cash()));
  console.log('fully staffed over 180s',Math.round((cash()-before)*100)/100,'portions',D('crew70.sold()')-sold,'forecast',status.profile.net, 'staff',status.staff,status.servers,'paid',shop().raw.P.serviceCount)
