@@ -1,4 +1,4 @@
-// Reproducible 0.13.0 regression & progression checks. Run from repo root with Node 24+.
+// Reproducible 0.13.1 regression & progression checks. Run from repo root with Node 24+.
 // node tests/owner-0130.cjs map 41
 // node tests/owner-0130.cjs skills
 // node tests/owner-0130.cjs sample
@@ -18,6 +18,8 @@
 // node tests/owner-0130.cjs active 41
 // node tests/owner-0130.cjs idle 41
 // node tests/owner-0130.cjs mixed 41  (15s of help every 90s)
+// FIVE=1 node tests/owner-0130.cjs mixed 41 2  (continue organically to all five one-star locations)
+// FIVE=1 node tests/owner-0130.cjs active 73 1
 // SKIP=1 to skip optional trials. By default each group starts on the staff route.
 // AFK=1 node tests/owner-0130.cjs idle 41   (30 minutes without any actions from Lv.25)
 // LEAN=1 node tests/owner-0130.cjs idle 71
@@ -54,6 +56,28 @@ if(mode110==='map'){
  use('pin:2');use('offer:2');use('review:1:0');ok(screen().includes('✓ 高級冰室'));use('open')
  ok.equal(W.region(1),2);ok.equal(shop().mode60,'fine');ok.equal(C.summary().shops[0].till,500);ok.equal(C.summary().hq,0);ok.equal(D('q'),5000)
  let one=get();one.shops[1].district130=0;ok(!A.importSaveCode(code(one)).ok);ok.equal(W.region(1),2)
+ // Verify explicit confirmation, conservation and an enabled branch-first route with two contributors.
+ {
+  const fixture=get();fixture.hq=0;fixture.shops[0].till=24000;fixture.cash=fixture.shops[1].till=21000;fixture.shops[1].stars130=1;read(fixture)
+  const g=W.plan(1),funding=g.pool.shares
+  ok(funding.length===2&&funding.every(s=>s>0));ok.equal(funding[0]+funding[1],35000)
+  const total=()=>C.summary().shops.reduce((s,t)=>s+t.till,C.summary().hq)
+  const before=total()
+  ok(!W.openNext(2,0,'ship',1));ok(!W.openNext(2,1,'ship',1,funding))
+  for(let invalid of [[],[35000,0],[-5,35005],[NaN,NaN],[500,1],['15000',20000],new Array(2)])ok(!W.openNext(2,0,'ship',1,invalid))
+  D("mkPage.show('road')");use('pin:1');use('pool:1')
+  ok(screen().includes('確認合資開'));ok(screen().includes('尖沙咀分店'));ok.equal(total(),before)
+  use('offer:1');ok.equal(total(),before);use('pool:1');use('open')
+  ok.equal(W.region(2),1);ok.equal(total(),before-30000)
+  ok(C.summary().shops.every(s=>s.till>=3000));ok(!W.openNext(2,0,'ship',1,funding))
+  ok.equal(meow.team.openingLeft(),3)
+  for(let r of R.filter(a=>a.unlocked))ok(A.hireChef(r,true))
+  ok.equal(meow.team.openingLeft(),0);ok(D('q')>=1400);read(get());ok.equal(meow.team.openingLeft(),0)
+  // Loan and cash safeguards, and prior quotes which no longer apply.
+  fixture.cash=fixture.shops[1].till=4500;read(fixture)
+  ok(!W.plan(1).pool.shares);ok(!W.openNext(2,0,'ship',1,funding))
+  fixture.cash=fixture.shops[1].till=21000;fixture.shops[1].loan=400;read(fixture);ok(!W.plan(1).pool.shares)
+ }
  for(let path of [[1,2,10,7],[1,10,2,7],[2,1,10,7],[2,10,1,7]]){
   let u=MKRules.clone(start);u.hq=2000000;read(u)
   for(let [j,d] of path.entries()){
@@ -683,6 +707,38 @@ for(let i=0;i<1250;i++){
    const code=A.exportSaveCode();
    if(process.env.SNAPSHOT)fs.writeFileSync(process.env.SNAPSHOT,code);
    console.log('OPEN',mode110,process.argv[3],globalThis.starTime,seconds,lv(),Math.round(money()),Math.round(shop().activeSales),d);
+   if(process.env.FIVE){
+    const firstDistrict=d;
+const path=firstDistrict===2?[2,10,1,7]:[1,2,10,7]
+let mins=seconds/60
+for(let [idx,d] of path.entries()){
+ let mode=d===2?'fine':d===1||d===7?'ship':'house'
+ ok(W.plan(d).permitted)
+ let wait=0
+ if(idx>0){
+   if(!W.plan(d).pool?.shares)ok(W.visit(0))
+   while(!(W.plan(d).pool?.shares||W.plan(d).ready)&&wait<160){sim(60);wait++;mins++}
+ }
+ const g=W.plan(d),budget=g.pool?.shares;
+ const money=()=>C.summary().shops.reduce((n,s)=>n+s.till,C.summary().hq)
+ const before=money()
+ console.log('OPEN AT',d,mins,'wait',wait,'payers',budget)
+ ok(W.openNext(idx+1,0,mode,d,budget))
+ ok(Math.abs(money()-before+g.fee)<.01)
+ let t=0
+ for(let r of R.filter(r=>r.unlocked)){ok(A.hireChef(r,true))}
+ ok(D('q')>=1400)
+ while(!shop().stars130&&t<110&&W.current===idx+1){
+  for(let s of R.filter(a=>a.unlocked)) if(s.step<4&&D('q')>A.upgradeCost(s)+1000)A.upgradeStation(s,true)
+  sim(60);t++;mins++
+ }
+ console.log('Star',d,mins,t,Math.round(shop().activeSales),C.summary().shops.map(s=>[s.name,s.stars,Math.floor(s.till)]),shop().best130)
+ ok(shop().stars130>=1);ok(W.current===idx+1)
+ ok(A.importSaveCode(A.exportSaveCode()).ok)
+}
+console.log('FIVE COMPLETE',mins)
+    break
+   }
    ok(!W.openNext(1,0,route,7));ok(!W.openNext(1,0,route,10));
    ok(W.openNext(1,0,route,d));ok(!W.openNext(1,0,route,d));ok.equal(W.current,1);ok.equal(W.region(1),d);
    let after=C.summary();
@@ -700,6 +756,6 @@ for(let i=0;i<1250;i++){
  }
  run(15)
 }
-if(!process.env.AFK)ok.equal(W.current,1,'Did not reach branch')
+if(!process.env.AFK)ok.equal(W.current,process.env.FIVE?4:1,'Did not reach branch')
 }
 }catch(e){console.error(e.stack.split('\n').filter(s=>s.length<500).slice(0,12).join('\n'));process.exitCode=1}
