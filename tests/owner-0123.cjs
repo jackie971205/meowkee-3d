@@ -1,0 +1,401 @@
+// Reproducible 0.12.3 regression & progression checks. Run from repo root with Node 24+.
+// node tests/owner-0123.cjs skills
+// node tests/owner-0123.cjs sample
+// node tests/owner-0123.cjs gesture 41  (also: drag, offset, abort, miss, timeout)
+// node tests/owner-0123.cjs touch 41
+// node tests/owner-0123.cjs statement
+// node tests/owner-0123.cjs autoplay
+// node tests/owner-0123.cjs release
+// node tests/owner-0123.cjs cancel
+// node tests/owner-0123.cjs check
+// node tests/owner-0123.cjs guide
+// node tests/owner-0123.cjs market
+// node tests/owner-0123.cjs active 41
+// node tests/owner-0123.cjs idle 41
+// node tests/owner-0123.cjs mixed 41  (15s of help every 90s)
+// SKIP=1 to skip optional trials. By default each group starts on the staff route.
+// AFK=1 node tests/owner-0123.cjs idle 41   (30 minutes without any actions from Lv.35)
+// LEAN=1 node tests/owner-0123.cjs idle 71
+// Mock DOM/WebGL only. Guide/market use isolated level fixtures to test links & restrictions.
+// Growth starts fresh. All strategies revisit purchases every 15 simulated seconds.
+// Columns: seconds, boss level, sold, cash, revenue, stalls, chefs, servers, tables, recipes, taps, served by hand, trials passed, losses, hits, extra tips.
+const mode110=process.argv[2]||'guide'
+const fs=require('fs'),vm=require('vm')
+let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+let nodes={},store={}
+function mock(){let a;const cl=new Set(),props={nodeType:1,width:390,height:844,style:{setProperty(){},removeProperty(){}},dataset:{},classList:{contains:k=>cl.has(k),toggle:(k,v)=>v?cl.add(k):cl.delete(k),add:k=>cl.add(k),remove:k=>cl.delete(k)},children:new Proxy([],{get(o,k){return o[k]??(o[k]=mock())}}),innerHTML:'',innerText:'',textContent:'',value:'',hidden:false,open:false,querySelectorAll:s=>s=='button'?[mock(),mock()]:s=='.mk-meter'?Array.from({length:20},mock):[],querySelector:s=>node(s),measureText:s=>({width:s.length*17}),getBoundingClientRect:()=>({top:0,left:0,right:390,bottom:844,width:390,height:844}),getContext:()=>mock(),cloneNode:mock,remove(){},click(){},then:undefined};a=new Proxy(function(){return a},{get(o,k){if(k===Symbol.toPrimitive)return ()=>0;return k in props?props[k]:a},set(o,k,v){props[k]=v;return true}});return a}
+let node=k=>nodes[k]??=mock(),noop=()=>{},mode='story';
+Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode+(['sample','gesture','drag','offset','abort','miss','timeout','touch','statement','autoplay','release','cancel'].includes(mode110)?'&school=skills':'')),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:noop,setTimeout:noop,mock,node})
+let h=fs.readFileSync('index.html',"utf8").replace(/<script src="\.\/([\w.-]+)"><\/script>/g,(_,p)=>'<script>'+fs.readFileSync(p,'utf8')+'</script>')
+try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4)){
+s=s.replace('Mn=new il({antialias:!0,powerPreference:"high-performance"})','Mn=mock()').replace('Er();init3();bootChain();','globalThis.inspectGame=x=>eval(x);Er();init3();bootChain();')
+s=s.replace("const p=pos.set(x,y,z).project(Xt);","const p={x:x/12,y:-z/10,z:0};").replace("const followTags=mkLabels();","const followTags=globalThis.testLabels=mkLabels();").replace("tags.set(g,b);layer.append(b);","tags.set(g,b);globalThis.testTags=tags;layer.append(b);")
+s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
+vm.runInThisContext(s,{displayErrors:false})}
+let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
+let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
+if(['gesture','drag','offset','abort','miss','timeout','touch','statement','autoplay','release','cancel'].includes(mode110)){
+ const P=D('crew70'),b=node('biz60'),g=P.g,click=k=>b.onclick({target:{closest:()=>({dataset:{route:k}})}}),go=k=>click('path121:'+k);
+ const current=()=>owner79.impact122(shop()),bank=()=>P.tree100().bank;
+ const data=()=>JSON.stringify([D('q'),P.tree100(),W.owner110,shop().lab82?.day?.work92,current(),W.base122]);
+ const snapshot=data(),sold=P.sold();
+ if(mode110==='statement'){
+  const fixed=(n)=>Number(n.toFixed(2));
+  const before=g.wages122(),stall=R.filter(s=>s.unlocked&&W.onSale(s)).sort((a,b)=>P.count(b)-P.count(a))[0];
+  const oldTime=P.estimate(stall),newTime=P.estimate(stall,null,3);
+  go('pick:2');ok(b.innerHTML.includes(oldTime.toFixed(2)+' → '+newTime.toFixed(2)));ok(b.innerHTML.includes(g.money(before)+' → '+g.money(before*.935)));
+  go('start');go('pick:1');ok.equal(data(),snapshot);ok.equal(Paths121.offline122(P,3).minutes,240);
+  ok(b.innerHTML.includes('可代管 4 小時'));ok(b.innerHTML.includes('約 27 分鐘'));go('start');go('pick:2');go('okpick:2');
+  ok.equal(fixed(g.wages122()),fixed(.935*before));ok.equal(P.estimate(stall).toFixed(2),newTime.toFixed(2));
+  go('tree');ok(b.innerHTML.includes('慳 '+g.money(before*.065)));ok(P.spec100('finance'));
+  const old=bank();MK100.tick(P.tree100(),60);ok.equal(bank()-old,16*60);
+  const rest=Paths121.offline122(P,3);ok.equal(rest.bank,16);ok.equal(rest.minutes,240);
+  const prior=data();Paths121.offline122(P,5);ok.equal(prior,data());
+  MK100.tick(P.tree100(),26*60);ok.equal(Paths121.offline122(P,3).minutes,420);ok.equal(Paths121.offline122(P,3).rate,'3.5%');
+  const fixture={},detail={},lines=owner79.empty(),per={serve70:40,chef70:65};
+  ok.equal(owner79.line(lines,per,40,0,detail),42);ok.equal(detail.skill122,1400);
+  owner79.pay92(fixture,{earned79:lines,detail92:detail});ok.equal(owner79.impact122(fixture),1400);
+  ok(owner79.day92(fixture,g.money).includes('+$42'));ok(owner79.day92(fixture,g.money).includes('+$14'));
+  const empty={},test=owner79.empty();owner79.line(test,{serve70:25,chef70:45},40,0,empty);
+  ok.equal(empty.skill122,0);ok.equal(owner79.impact122({}),0);
+  go('income');ok(node('mk-chain').open);
+  console.log('OK · no preview mutations, chef time and pay match, tiered time bank, receipt subset, ledger shortcut')
+ }else{
+  go('pick:0');ok.equal(snapshot,data());go('okpick:0');
+  if(mode110==='autoplay')click('exit');else go('try:0');
+  ok(!b.open);
+  if(['gesture','drag','abort','offset','miss','timeout'].includes(mode110)){
+   // Use the live view's own pointer handlers and two real orders.
+   const ui=globalThis.handUI;
+   for(let i=0;i<240&&H.claim92()<0;i++)sim(.25);
+   ok(H.claim92()>0);testLabels();
+   const src=ui.plates[0],j=src.job,c=j.cust,other=H.ready().find(k=>k!==j&&k.cust===c);
+   const count=H.state().sent,items=c.billItems?.length||0;
+   ok(other&&H.held(other)&&!src.hidden);
+   for(const [cust,tag] of ui.tags){
+    tag.getBoundingClientRect=()=>({left:120,right:178,top:122,bottom:154});
+    tag.hidden=cust!==c
+   }
+   const evt=(x,y,target=src)=>({pointerId:1,button:0,clientX:x,clientY:y,preventDefault:noop,stopPropagation:noop,target});
+   const start=evt(235,744),tap=()=>src.onpointerup(start);
+   let delayed;const later=globalThis.setTimeout;
+   globalThis.setTimeout=(cb,ms)=>{if(ms===5000)delayed=cb};
+   src.onpointerdown(start);ok(ui.active());ok(H.held(j)&&H.held(other));
+   const ring=ui.rings.find(e=>ui.dropSites.get(e)===c);ok(ring&&ring.textContent==='×2');
+   const tag=ui.tags.get(c);ok(tag&&!tag.hidden);ok.equal(ui.dropSites.get(tag),c);
+   tag.closest=()=>tag;ring.closest=()=>ring;src.closest=()=>null;
+   const sendTap=()=>ui.chooseSite(evt(144,140,ring));
+   if(['gesture','abort','timeout'].includes(mode110)){
+    tap();src.onlostpointercapture(start);
+    ok(ui.active().pick);ok.equal(H.state().sent,count);ok(!ui.note.hidden);ok(ui.note.textContent.includes('綠圈'));
+    sim(1);testLabels();ok(H.held(other)&&H.held(j));
+    if(mode110==='gesture'){ui.outside(evt(144,140,ring));sendTap();sendTap()}
+    if(mode110==='abort')ui.outside(start);
+    if(mode110==='timeout')delayed()
+   }else{
+    const dest=mode110==='miss'?evt(2,10):evt(144,mode110==='offset'?172:140);
+    src.onpointermove(dest);sim(.75);testLabels();ok(H.held(j)&&H.held(other));src.onpointerup(dest)
+   }
+   globalThis.setTimeout=later;
+   ok(!ui.active());ok(!H.held(j)&&!H.held(other));ok.equal(ui.dropSites.size,0);
+   const n=['miss','timeout','abort'].includes(mode110)?0:2;ok.equal(H.state().sent,count+n);ok.equal(c.billItems?.length||0,items+n);
+   if(n){testLabels();ok(ui.note.textContent.includes('雙送 +$'));sim(35);ok(current()>0)}else{sim(35);ok.equal(current(),0)}
+   console.log(mode110,'delivered',n,'skill cents',current())
+  }
+
+  else if(mode110==='touch'){
+   // Only act on the mobile tray. Simulate 750ms recognition, 1s of dragging,
+   // then a 1.5s break. No queue injection or stopping the simulation.
+   let first=0,attempts=0,wins=0,missed=0,unseen=0,candidate=null,drag=null,wait=0,next=0;
+   const paired=(j,list)=>j&&list.some(k=>k!==j&&j.cust===k.cust);
+   for(let n=0;n<1200;n++){
+    sim(.25);const list=H.ready(),j=H.dock122(list)[0];
+    if(drag){
+     if(n<next)continue;
+     H.pause(false);const target=drag.cust,prior=target.billItems?.length||0;
+     const result=H.send(drag,target);
+     if(result?.double){
+      const receipts=target.billItems.slice(prior);
+      ok.equal(receipts.length,2);ok.equal(result.serveCents122,receipts.reduce((x,k)=>x+Math.round(k.price*k.serve70),0));
+      wins++;first||=n/4;
+     }else missed++;
+     next=n+6;candidate=drag=null;continue
+    }
+    if(n<next)continue;
+    if(candidate&&(!list.includes(candidate)||!paired(candidate,list)||candidate!==j)){unseen++;candidate=null}
+    if(!candidate&&paired(j,list)){candidate=j;wait=n+3}
+    if(candidate&&n>=wait){
+     attempts++;drag=candidate;H.pause(drag);ok(H.paired122(drag,drag.cust));next=n+4;
+    }
+   }
+   if(drag)H.pause(false);
+   console.log({seed:process.argv[3],attempts,wins,missed,unseen,first,skillCents:current()});
+   ok.equal(missed,0);ok(wins>0);ok(current()>0);ok(first<65);
+   const gross=current(),cash=D('q');ok(A.importSaveCode(A.exportSaveCode()).ok);
+   ok.equal(gross,current());ok.equal(cash,D('q'));ok(!H.waitingPair122());
+   D("school110.route(10)");ok(b.innerHTML.includes('今日廚神加收'));ok(b.innerHTML.includes('+'+g.money(gross/100)));ok(b.innerHTML.includes('試一拖兩份'));go('try:0');ok(H.waitingPair122());H.reserve92(false)
+  }else if(mode110==='autoplay'){
+   ok(!H.waitingPair122());ok.equal(H.claim92(),0);for(let i=0;i<1200;i++)sim(.25);
+   console.log('Auto',P.sold()-sold,Math.round(D('q')*100),current());ok(P.sold()>sold);ok(!current())
+  }else{
+   for(let i=0;i<230&&H.claim92()<0;i++)sim(.25);
+   ok(H.claim92()>0&&H.claim92()<=3);
+   const j=H.ready()[0],k=H.ready().find(x=>x!==j&&x.cust===j.cust);
+   ok(k&&H.held(k));ok(H.skip(j));ok(H.skip(k));ok(H.paired122(j,j.cust));
+   if(mode110==='cancel'){H.pause(j);sim(.75);ok(H.held(k));H.pause(false)}else sim(3.5);
+   ok(!H.held(j)&&!H.held(k)&&!H.skip(j)&&!H.skip(k)&&!H.waitingPair122());
+   ok.equal(H.claim92(),0);sim(25);ok(!H.ready().includes(j)&&!H.ready().includes(k));ok(W.save());
+   console.log('OK · release and fallback',mode110)
+  }
+ }
+}
+
+else if(mode110==='sample'){
+ const b=node('biz60'),L=D('school110'),p=D('crew70'),go=k=>b.onclick({target:{closest:()=>({dataset:{route:'path121:'+k}})}});
+ ok.equal(L.level(),10);ok.equal(p.info100().points,12);ok.equal(p.free100(),12);
+ ok(b.open&&b.innerHTML.includes('技能試玩')&&b.innerHTML.includes('今日想點樣打理間舖'));
+ go('pick:0');go('okpick:0');go('try:0');ok(!b.open);ok(p.skill(1)>=2);
+ const at=D('nn'),sold=p.sold();let doubles=0;
+ for(let n=0;n<1200;n++){
+  sim(.25);const orders=H.ready(),j=orders.find(a=>orders.some(b=>a!==b&&b.cust===a.cust));
+  if(j){const result=H.send(j,j.cust);if(result?.double)doubles++}
+ }
+ ok(D('nn')>at);ok(p.sold()>sold);ok(doubles>0);ok(W.save());
+ const keys=Object.keys(store);ok(keys.some(k=>k.startsWith('mk.121.skills.')));
+ ok(!keys.some(k=>/mk\.60\.main\.story\.|mk\.110\.practice\./.test(k)));
+ console.log('Independent skill trial from Lv.10, 300s',p.sold()-sold,'served,',doubles,'double deliveries');
+}
+
+else if(mode110==='skills'){
+ const L=D('school110'),P=D('crew70'),B=node('biz60'),d=node('owner110');
+ const use=(k,bypass=false)=>{
+  if(!bypass)ok(B.innerHTML.includes('data-route="'+k+'"'),k+' missing');
+  B.onclick({target:{closest:()=>({dataset:{route:k}})}})
+ };
+ const go=(s,override=false)=>use('path121:'+s,override),so=(k,override=false)=>{
+  if(!override)ok(d.innerHTML.includes('data-school="'+k+'"'),k+' missing');
+  d.onclick({target:{closest:()=>({dataset:{school:k}})}})
+ };
+ const val=()=>P.tree100(),eq=a=>ok.deepEqual(val().v,a),snap=()=>JSON.stringify(val());
+ node('mk-skip').onclick();sim(3);
+ const cash=D('q'),z=D('Rn.group.userData');
+ ok(!L.allow(10));ok(!P.spec100('hand'));L.home();so('r121');ok(d.innerHTML.includes('茶記新丁'));
+ so('r121peek10');ok(d.innerHTML.includes('香江茶王'));ok(!d.innerHTML.includes('data-school="r121wear10"'));
+ so('r121wear10',true);ok.equal(W.owner110.style121,undefined);so('close');
+ W.owner110.credit=Owner110.marks[9];R[0].sold=190;L.paint();ok.equal(z.title121,'街坊老闆');
+ const fresh=A.exportSaveCode();
+ L.home();so('practice10');ok(B.innerHTML.includes('今日想點樣打理間舖'));
+ ok.equal((B.innerHTML.match(/class="choice121"/g)||[]).length,3);
+ const init=snap();
+ go('pick:2');ok(B.innerHTML.includes('暫時未有員工當值'));ok(B.innerHTML.includes('+10.5%'));ok(B.innerHTML.includes('用 9 點，餘 3 點'));ok.equal(snap(),init);
+ go('start');go('pick:0');ok(B.innerHTML.includes(R[0].name+' · 親送一份'));ok(B.innerHTML.includes(P.g.money(R[0].price*.25)+' → '+P.g.money(R[0].price*.4)));ok.equal(snap(),init);
+ go('okpick:0');eq([3,0,0]);ok.equal(P.free100(),3);ok(W.owner110.chosen121);go('try:0');ok(!B.open);
+ L.route(10);ok(!B.innerHTML.includes('今日想點樣打理間舖'));go('slots');go('write:0');go('tree');
+ go('up:2');eq([3,0,0]);go('okup:2');eq([3,0,1]);
+ go('up:0');ok(B.innerHTML.includes('仲差 7 點'));go('okup:0',true);eq([3,0,1]);
+ go('slots');go('write:0');ok.deepEqual(val().slots[0],[3,0,0]);go('writeOK:0');ok.deepEqual(val().slots[0],[3,0,1]);go('tree');
+ go('suggest');go('pick:1');ok(B.innerHTML.includes('down121'));go('okpick:1');go('try:1');ok(node('mk-chain').open);node('mk-chain').close();
+ L.route(10);go('slots');go('write:1');go('slot:0');eq([0,3,0]);go('okslot:0');eq([3,0,1]);
+ go('suggest');go('pick:2');go('okpick:2');go('try:2');ok(node('mk-chain').open);node('mk-chain').close();
+ L.route(10);R[0].sold=1500;go('suggest');go('pick:3');go('okpick:3');go('tree');
+ eq([3,3,3]);ok.equal(P.free100(),6);ok.equal(H.unspent(),0);ok(B.innerHTML.includes('再送 700 份就夠點'));
+ R[0].sold=2200;ok.equal(H.unspent(),9);go('slots');go('write:2');go('tree');
+ MK100.tick(val(),17);const balance=val().bank,credit=val().credit,slots=JSON.stringify(val().slots);
+ ok(balance>0&&credit>0);use('sheet70:reset70');eq([3,3,3]);use('reset70');eq([0,0,0]);ok.equal(val().bank,balance);ok.equal(val().credit,credit);
+ go('suggest');go('pick:0');go('okpick:0');go('tree');use('fire100');ok.equal(val().fire,30);
+ L.route(10);go('suggest');go('pick:2');ok(B.innerHTML.includes('爆發會結束'));go('okpick:2');go('tree');use('plan100');
+ ok.equal(val().fire,0);ok(val().auto);go('slots');go('slot:1');ok(B.innerHTML.includes('分市備料會關閉'));go('okslot:1');ok(!val().auto);
+ ok.equal(JSON.stringify(val().slots),slots);use('exit');
+ const titles=new Set(),points=snap();
+ for(let lv=10;lv<=50;lv+=5){
+   W.owner110.credit=Owner110.marks[lv-1];L.paint();titles.add(z.title121);
+   ok.equal(z.crown121,lv>=30);ok.equal(snap(),points)
+ }
+ ok.equal(titles.size,9);
+ L.home();so('r121');ok(d.innerHTML.includes('11 / 11'));ok(d.innerHTML.includes('香江茶王'));
+ const all=new Set();
+ for(let k=0;k<=10;k++){
+   so('r121peek'+k);
+   if(k!==W.owner110.style121)so('r121wear'+k);
+   ok.equal(W.owner110.style121,k);all.add(z.title121)
+ }
+ ok.equal(all.size,11);
+ D('mkWear(1)');L.paint();ok(!z.crown121);D('mkWear(0)');L.paint();ok(z.crown121);
+ so('r121peek3');so('r121wear3');ok.equal(z.title121,'人氣店主');so('close');
+ const code=A.exportSaveCode();ok(A.importSaveCode(code).ok);L.paint();
+ ok.equal(W.owner110.style121,3);ok(W.owner110.chosen121);ok.equal(snap(),points);ok.equal(D('q'),cash);
+ L.home();so('r121');so('r121auto');ok.equal(z.title121,'香江茶王');so('r121see');ok.equal(D('Ws'),'boss');
+ ok(A.importSaveCode(fresh).ok);L.paint();ok.equal(z.title121,'街坊老闆');
+ L.route(10);go('later');ok(!B.open);eq([0,0,0]);ok(W.owner110.chosen121);
+ L.route(10);ok(!B.innerHTML.includes('今日想點樣打理間舖'));use('exit');
+ console.log('OK · locked/skip, 3 first choices, upgrades, free reset, 3 slots, alert, premium credit, cooldown, auto, 11 boss looks, costume, persistence')
+}
+
+else if(mode110==='check'){
+ const L=D('school110'),P=node('owner110'),use=k=>P.onclick({target:{closest:()=>({dataset:{school:k}})}})
+ node('mk-skip').onclick();sim(2)
+ ok(!W.eligible120());ok(!W.choose120(0));
+ W.owner110.credit=Owner110.marks[34];L.paint();L.home();ok(P.innerHTML.includes('中環試業'));use('c120')
+ ok(P.innerHTML.includes('上班族快餐'));use('c120go0');ok.equal(W.pilot120.run,0)
+ L.home();use('c120');use('c120switch');use('c120reset');ok.equal(W.pilot120.run,-1);use('c120go1')
+ ok.equal(W.pilot120.run,1)
+ sim(12)
+ const snap=JSON.stringify(W.pilot120)
+ ok(A.importSaveCode(A.exportSaveCode()).ok);ok.equal(JSON.stringify(W.pilot120),snap)
+ L.home();use('c120');use('c120bank');ok(node('mk-chain').open);node('mk-chain').close()
+ L.route(52);ok(node('mk-chain').open);node('mk-chain').close()
+ const test=()=>({shops:[{mode60:'house'}],owner110:{...Owner110.fresh(),credit:12100},current:0,hq:0})
+ const w=test(),p=Pilot120.state(w),bill={waitT:8,billItems:[{idx:0,serve70:15,hand67:true,grade68:3},{idx:6}]}
+ for(let i=0;i<100;i++)ok.equal(Pilot120.tip(w,[{price:50}]),0)
+ ok.equal(p.pot,36000)
+ ok.equal(Pilot120.tip(w,[{price:50,tapped78:true,serve70:15}]),5750)
+ ok.equal(Pilot120.tip(w,[{price:50,hand67:true}]),8000)
+ ok.equal(p.paid,13750);ok(Pilot120.valid(p))
+ ok(Pilot120.choose(w,0));ok(!Pilot120.choose(w,0))
+ Pilot120.settle(w,{...bill,ship:true},100);Pilot120.settle(w,{billItems:bill.billItems},99);ok.equal(p.total,0)
+ for(let n=0;n<60;n++)Pilot120.settle(w,{...bill,waitT:60},100)
+ ok.equal(p.run,-1);ok.equal(p.failed,1);ok.equal(w.hq,0)
+ for(const path of [0,1]){
+  const v=test(),s=Pilot120.state(v)
+  for(let n=0;n<9;n++){
+    if(n%3===0)ok(Pilot120.choose(v,path))
+    const m=Pilot120.mission(s)
+    for(let j=0;j<m.paths[path][0];j++)Pilot120.settle(v,bill,150)
+    ok.equal(s.round,n+1);ok(Pilot120.valid(JSON.parse(JSON.stringify(s))))
+  }
+  ok(!Pilot120.choose(v,1));Pilot120.settle(v,bill,150);ok.equal(v.hq,21600)
+  ok(Pilot120.start(v));ok(!Pilot120.start(v))
+  for(let i=0;i<20;i++)Pilot120.settle(v,i<5?bill:{waitT:12,billItems:[{idx:0}]},150)
+  ok.equal(s.pot,36000);ok.equal(s.best,5);ok.equal(s.sprint,0);ok.equal(v.hq,21600)
+  s.pot=0;ok(Pilot120.start(v));for(let i=0;i<20;i++)Pilot120.settle(v,{waitT:1,billItems:[{idx:6}]},55)
+  ok.equal(s.pot,0);ok.equal(s.best,5);ok.equal(v.hq,21600)
+  ok(!Pilot120.valid({...s,grants:0}));ok(!Pilot120.valid({...s,run:0}))
+ }
+ const late=test();late.shops.push({mode60:'ship'})
+ ok(Pilot120.choose(late,0));late.current=1;Pilot120.settle(late,bill,150);ok.equal(late.pilot120.hits,0)
+ late.current=0;Pilot120.settle(late,bill,150);ok.equal(late.pilot120.hits,1)
+ const legacy={owner110:{...Owner110.fresh(),v120:undefined,service:465}}
+ for(let i=0;i<3;i++)ok.equal(Owner110.info(Owner110.resume(legacy)).xp,960)
+ console.log('Trial actions, ledger, cap, save/reload, migration, failure, both routes, nine grants and completion OK')
+}else
+ if(mode110==='guide'){
+const L=D('school110'),P=node('owner110'),B=node('biz60'),use=k=>P.onclick({target:{closest:()=>({dataset:{school:k}})}})
+const fresh=()=>{D('mkCoach.refresh()');for(let i=0;i<40;i++){if(!node('mk-next').hidden)node('mk-next').onclick();sim(1);D('mkCoach.refresh()');if(shop().lesson.done)return i+1}throw Error('stuck')}
+ok.equal(L.level(),1)
+ok(!A.hireChef(R[0],true));ok(!A.upgradeStation(R[1],true))
+console.log("First sale",fresh(),L.level(),W.owner110)
+ok(shop().lesson.boosted&&shop().lesson.paid)
+ok(!A.hireChef(R[0],true));ok(!A.upgradeStation(R[6],true))
+ok(!W.unlocked110(8))
+ok(!D("crew70.cup73.available()"))
+node('mk-help').onclick()
+ok(P.open);ok(P.innerHTML.includes("practice2"));ok(!node("mk-coach").innerHTML.includes("投資"))
+const t=D('nn');sim(1);ok.equal(t,D('nn'))
+const money=D('q')
+const start=W.owner110.study
+use('topic2');use('no');ok.equal(W.owner110.study,start)
+use('yes');ok.equal(W.owner110.study,start+5)
+use('home');use('topic2');use('yes');ok.equal(W.owner110.study,start+5)
+use('home');use('mute');ok(W.owner110.muted);use('close')
+ok.equal(D('q'),money)
+const code=A.exportSaveCode();ok(A.importSaveCode(code).ok);ok(W.owner110.muted&&W.owner110.read.includes(2))
+console.log('No repeat credit, no charge, persisted')
+sim(2)
+W.owner110.muted=false
+for(const key of Object.keys(L.topics)){
+ const id=+key;const [n]=L.topics[id];W.owner110.credit=Owner110.marks[n-1];L.paint()
+ L.home();use('topic'+key);ok(!P.innerHTML.includes('點樣升級？'))
+ if(id!==1)use('show');else use('yes')
+ ok(P.innerHTML.includes(L.topics[id][5]),'Missing '+key)
+ try{use('go');console.log(key,L.topics[id][1],'ok')}catch(e){console.log(key,'ERROR',e.stack.split('\n').slice(0,4));process.exitCode=1}
+ if(D('business60.hold'))D('business60.close()')
+ if(node('mk-chain').open)node('mk-chain').close()
+ D('Zi=false');node('upgradePanel').classList.remove('show')
+}
+} else if(mode110==='market'){
+node('mk-skip').onclick();
+const L=D("school110"),b=node('biz60'),clickBiz=k=>b.onclick({target:{closest:()=>({dataset:{route:k}})}}),close=()=>D("business60.close()")
+sim(3)
+const setlv=lv=>{W.owner110.credit=Owner110.marks[lv-1];L.paint()}
+setlv(8)
+ok(A.upgradeStation(R[3],true))
+ok(shop().board81);console.log('opened',shop().board81.num)
+L.route(8);ok(b.innerHTML.includes('早晨快線'))
+clickBiz('start73:0');ok(shop().cup73.run);sim(8)
+console.log('cup',shop().cup73.run?.score)
+for(const i of [16,18,20,22,24,56]){
+ setlv(L.topics[i][0]);L.route(i);console.log(i,b.innerHTML.length,b.innerHTML.includes('今日餐牌'),b.innerHTML.includes('lab82:save'))
+ if(i===16)ok(!b.innerHTML.includes('save81'))
+ if(i===18)ok(b.innerHTML.includes('save81'))
+ if(i===20){ok(b.innerHTML.includes('lab82:save'));ok(!D("town80.g.lab.set(0,1,12)"))}
+ if(i===22)ok(D("town80.g.lab.set(0,1,12)"))
+ if(i===24)ok(D("town80.g.lab.plan(1)"))
+ close()
+}
+console.log('All day cards OK')
+}else {
+ok(['active','idle','mixed'].includes(mode110))
+const crew=D('crew70'),money=()=>D('q'), gate=()=>C.summary().gate, team=meow.team
+let active=mode110!=='idle', seconds=0, clicks=0, deliveries=0, now=0, last=0
+performance.now=()=>now
+function run(t){
+ if(!active||mode110==='mixed'&&seconds%90>=15){sim(t);seconds+=t;if(active)now+=t*1000;return}
+ for(let i=0;i<t*2;i++){
+  now+=500
+  if(H.ready().length&&H.send(H.ready()[0])) deliveries++
+  else if(i%2===0)for(let r of R)if(r.unlocked&&A.tapStation(r)){clicks++;break}
+  sim(.5);seconds+=.5
+ }
+}
+const lv=()=>D('school110.level()')
+function shopActions(){
+ const pilot=W.pilot120
+ if(W.eligible120()&&!process.env.SKIP&&pilot.run===-1&&pilot.round<9&&pilot.failed<12){
+   const path=process.env.HAND?1:0
+   ok(W.choose120(path))
+ }
+ const sales=crew.sold(),l=lv(),n=crew.team().length
+ if(l>=3&&crew.room()&&n<4&&money()>team.price()+70){let dest=R.find(r=>r.unlocked&&!team.at(r.id));if(dest)A.hireChef(dest,true)}
+ if(l>=4&&D('v.serviceCount')<(sales>300?3:sales>70?2:1)&&money()>D('zo()')+250&&D('v.serviceCount')<crew.floorCap())A.upgradeAction("hire")
+ if(l>=10&&crew.free100()>0){let v=D('MK100.preset("'+(active?'mixed':'ops')+'",crew70.info100().points)');if(v.join()!=crew.tree100().v.join())crew.spec100(active?'mixed':'ops')}
+ if(l>=7)for(let r of R.filter(x=>x.chefHired)){let p=team.at(r.id);if(p&&team.next(p)?.ready&&money()>team.next(p).cost+350)W.rise(r,p,p.rank)}
+ if(l>=6&&D('pn.length')===3&&money()>450){
+  const items=D("pn.map(({type,x,z,rot,id})=>({type,x,z,rot,id}))");items.push({type:'wood',x:2.5,z:2.5,rot:3})
+  D('Zi=true');try{W.layout({items,inventory:{},floor:0,wall:0},120)}finally{D('Zi=false')}
+ }
+ if(l>=7&&money()>800&&!R[3].unlocked)A.upgradeStation(R[3],true)
+ if(l>=12&&money()>3700&&!R[6].unlocked)A.upgradeStation(R[6],true)
+ if(l>=15&&D('He')<2&&W.fund().ready&&money()>W.fund().due+400)W.budget('expand','pay',D('He'))
+ if(l>=2&&!(process.env.LEAN&&crew.sold()>900))for(let r of R.filter(s=>s.unlocked&&s.step<6&&s.cycle<=1))if(money()>A.upgradeCost(r)+220)A.upgradeStation(r,true)
+ if(l>=11)for(let r of R.filter(s=>s.unlocked&&s.equip<2))if(money()>crew.cost(r)+800)crew.gear(r.idx,r.equip)
+ if(l>=7&&D("Ft<6&&q>ko()+900"))A.upgradeAction('waiterTrain')
+ if(l>=7&&D("tn<4&&q>Lf()+900"))W.trainKitchen(D('tn'))
+}
+function log(){const s=C.summary();console.log(seconds,lv(),crew.sold(),Math.round(s.cash),Math.round(s.gate.earned),s.gate.count,s.gate.staff,s.shops[0].servers,s.shops[0].seats,R.filter(x=>x.unlocked).map(x=>x.step).join(''),clicks,deliveries,W.pilot120.round,W.pilot120.failed,W.pilot120.hits,Math.round(W.pilot120.paid/100))}
+{
+ for(let i=0;i<60;i++){
+  D('mkCoach.refresh()')
+  if(!node('mk-next').hidden){console.log('TIP',i,node('mk-next').textContent);node('mk-next').onclick()}
+  sim(1);seconds++;now+=1000
+  if(shop().lesson.done)break
+ }
+ ok(shop().lesson.done&&shop().lesson.boosted)
+}
+run(2)
+for(let i=0;i<1250;i++){
+ if(process.env.AFK&&lv()>=35){
+  const cash=money(),sales=crew.sold();run(1800)
+  console.log('AFK30',Math.round(money()-cash),crew.sold()-sales)
+  ok(money()>cash);ok(crew.sold()>sales);ok.equal(W.pilot120.paid,0);break
+ }
+ if(money()+W.treasury110<100500||shop().activeSales<150000)shopActions();if(i%20===0||lv()!==last){log();last=lv()}
+ if(money()+W.treasury110>=100500&&shop().activeSales>=150000&&crew.team().length>=2 ){
+  console.log('QUALIFIED',seconds,lv(),money(),JSON.stringify(W.pilot120));
+  ok(W.change521('deposit',0,0));ok(lv()>=40);log();ok(gate().ready);ok(W.openNext(1,0,'house'));ok(W.current===1);ok(lv()>=42);console.log("CENTRAL",seconds,lv(),status());ok(A.importSaveCode(A.exportSaveCode()).ok);break
+ }
+ run(15)
+}
+
+if(!process.env.AFK)ok.equal(W.current,1,'Did not reach Central')
+}
+}catch(e){console.error(e.stack.split('\n').filter(s=>s.length<500).slice(0,12).join('\n'));process.exitCode=1}
