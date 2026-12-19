@@ -402,7 +402,15 @@ else if(['gesture','drag','offset','abort','miss','timeout','touch','statement',
     if(mode110==='timeout')delayed()
    }else{
     const dest=mode110==='miss'?evt(2,10):evt(144,mode110==='offset'?172:140);
-    src.onpointermove(dest);sim(.75);testLabels();ok(H.held(j)&&H.held(other));src.onpointerup(dest)
+    src.onpointermove(dest);sim(.75);testLabels();ok(H.held(j)&&H.held(other));
+    // A new matching order may appear during the drag. The mock DOM defaults to a
+    // full-screen rectangle. Give every other ticket its own non-overlapping cell.
+    let row=0;
+    for(const [guest,bubble] of ui.tags)if(guest!==c){
+     const top=258+row++*42;
+     bubble.getBoundingClientRect=()=>({left:235,right:305,top,bottom:top+32,width:70,height:32})
+    }
+    src.onpointerup(dest)
    }
    globalThis.setTimeout=later;
    ok(!ui.active());ok(!H.held(j)&&!H.held(other));ok.equal(ui.dropSites.size,0);
