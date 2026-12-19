@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; media-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.19.0</title>
-<link rel="stylesheet" href="./menu-0190-a3f27f1f57c3.css"><script src="./staff-0130-448d026fb244.js"></script><script src="./start-0130-3acdd34566aa.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
+<title>喵記茶餐廳 3D · 街坊小店 0.20.0</title>
+<link rel="stylesheet" href="./menu-0200-ab80391c7cac.css"><script src="./staff-0130-448d026fb244.js"></script><script src="./start-0130-3acdd34566aa.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
 <div class="board">
 <div class="hero">
 
@@ -43,7 +43,7 @@
 </svg>
 </div>
 <div class="select">
-<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.19.0　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
+<h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><nav id="mk-games"></nav><p id="menu-note">0.20.0　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
 <div id="toast"></div>
@@ -70,6 +70,10 @@
  </div>
 </div>
 <section id="work170" aria-label="阿喵工作安排" hidden>
+ <button type="button" id="cue180" class="spot200" hidden></button>
+ <button type="button" id="tea200" class="spot200" hidden><span id="teaIcon200" aria-hidden="true"></span><b id="teaText200"></b></button>
+ <button type="button" id="call200" class="spot200" hidden><span id="food200" aria-hidden="true"></span><b id="say200"></b></button>
+ <aside id="gift200" role="status" hidden><i id="bun200" aria-hidden="true"></i><div><b>開張禮 · 送你菠蘿油！</b><span>茶檔撳「親手沖茶」玩拉茶。想快就撳食物，再連撳加速。</span></div><button type="button" id="got200" aria-label="知道了">好</button></aside>
  <div id="pins170"><button id="pin170-0" hidden></button><button id="pin170-1" hidden></button><button id="pin170-2" hidden></button></div>
  <div id="rack170">
   <div id="jobs170" role="group" aria-label="工作排程，撳工作名調前，撳叉取消" hidden>
@@ -78,7 +82,7 @@
    <div hidden id="q170-2"><button></button><button>×</button></div>
    <div hidden id="q170-3"><button></button><button>×</button></div>
   </div>
-  <button type="button" id="cue180" hidden></button>
+
   <div id="lesson180" hidden>
    <div class="track180"><b id="tag180">旺角 · 一人開張</b><span id="step180"></span></div>
    <div class="rail180"><i id="fill180"></i></div>
@@ -90,7 +94,7 @@
 
   <div id="head170"><b id="chain170">阿喵</b><span id="line170" role="status"></span><button id="auto170">員工當值</button></div>
   <div id="quick190">
-   <button id="todo190" aria-expanded="false" aria-controls="keys170"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M2 5l1.6 1.6L6 3.7M2 12l1.6 1.6L6 10.7M2 19l1.6 1.6L6 17.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>排程</button>
+   <button id="todo190" aria-label="排程" aria-expanded="false" aria-controls="keys170"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M2 5l1.6 1.6L6 3.7M2 12l1.6 1.6L6 10.7M2 19l1.6 1.6L6 17.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>排程</button>
    <button id="next190"><i id="glyph190"></i><span><small id="place190">今日開工</small><b id="verb190">等客</b></span></button>
    <button id="more190" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM18 8h1a3 3 0 1 1-1 6M2 21h18M8 2v2m5-2v2" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>手作</button>
    <button id="fire170" aria-label="連撳或按住加速"><i id="plate170">⚡</i><span>加速</span><small id="counter170">等單</small></button>
@@ -135,8 +139,8 @@
   <div class="short140"><button id="pose140">睇造型</button><button id="counter140">去出餐口</button><button id="gate140">去門口</button></div>
  </div>
 </section>
-<script src="./dispatch-0190-818525584edb.js"></script>
-<script src="./restaurant-0190-109505218668.js"></script>
+<script src="./dispatch-0200-4ef56826db50.js"></script>
+<script src="./restaurant-0200-a18fa80d11e0.js"></script>
 <script src="./fallback-0130-9808f858693b.js"></script></body><!--
 The MIT License
 
