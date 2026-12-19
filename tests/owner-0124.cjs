@@ -44,6 +44,9 @@ if(mode110==='special'){
  go('pick:2');go('okpick:2');go('master:2');go('shift:1');
  ok(!b.open);ok(m().a);ok(!M.start(P,2,0));ok.equal(M.focus(shop(),0),1.18);
  sim(3);H.open124();go('swap:2');ok.equal(M.focus(shop(),0),.89);H.open124();go('swap:1');ok(!M.swap(P));
+ H.open124();ok(b.innerHTML.includes('已調兩次，今更會繼續幫廚房'));ok(!b.innerHTML.includes('可以調 0 次'));go('resume');
+ ok.equal(M.score({hits:8,k:2,grade:2,by:[7,1]}),'欠樓面');
+ ok.equal(M.score({hits:9,k:2,grade:2,by:[6,3]}),'已達標');
  ok(W.save());const code=A.exportSaveCode();ok(A.importSaveCode(code).ok);ok.equal(m().a.swaps,2);
  for(let i=0;i<300&&m().a;i++)sim(1);
  ok(!m().a);ok.equal(m().results[1].done,12);ok.equal(M.focus(shop(),0),1);ok(W.save());
