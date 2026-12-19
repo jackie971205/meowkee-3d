@@ -154,7 +154,14 @@ if(scene200){
  doJob(0);doJob('lead');doJob(1);
  wait(()=>!drink.hidden&&drink.offer.type==='order');
  ok(!spot.hidden&&spot.job?.k===2);ok.equal(spot.job.j.station.idx,0);
- ok(Math.abs(parseFloat(drink.style.left)-parseFloat(spot.style.left))>99);
+ const center201=b=>parseFloat(b.style.left),dish201=s=>D('Math.round((new D().set(re['+s.idx+'].x,2.3,-5.8).project(Xt).x+1)*innerWidth/2)');
+ function aligned201(s){
+  ok.equal(center201(spot),dish201(s),'quick cook should point to '+s.name);
+  ok(Math.abs(center201(drink)-center201(spot))>99);
+  ok(center201(drink)>=56&&center201(drink)<=innerWidth-56);
+  ok.equal(drink.dataset.side,'yes')
+ }
+ aligned201(R[0]);
  console.log(node('line170').textContent);ok.match(node('line170').textContent,/連撳/);
  hit(drink);wait(()=>H.brewing());
  node('.back67').onclick();tick(5);ok(!H.brewing());ok.equal(cash(),first);
@@ -163,8 +170,8 @@ if(scene200){
  wait(()=>!F.job);ok(W.door.length===0);ok(cash()>first);const second=cash();
  doJob(0);doJob('lead');doJob(1);
  wait(()=>!spot.hidden&&spot.job.k===2);
- const plate=spot.job.j;ok.equal(plate.station.idx,2);
- doJob(2);wait(()=>F.job?.step==='cook');ok.equal(spot.dataset.task,'boost');
+ const plate=spot.job.j;ok.equal(plate.station.idx,2);aligned201(R[2]);const beforeBoost=center201(spot);
+ doJob(2);wait(()=>F.job?.step==='cook');ok.equal(spot.dataset.task,'boost');ok.equal(center201(spot),beforeBoost,'acceleration stays at the same position');
  hit(spot);hit(spot);tick();ok(plate.snap.tapCount>0);
  spot.onpointerdown(p);wait(()=>plate.snap.cooked);spot.onpointerup(p);spot.onclick({detail:1});
  tick(6);ok(!F.line.length&&!F.job);ok.equal(cash(),second);
