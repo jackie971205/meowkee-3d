@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm')
 let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 let nodes={},store={}
 function mock(){let a;const cl=new Set(),props={nodeType:1,width:390,height:844,style:{setProperty(){},removeProperty(){}},dataset:{},classList:{contains:k=>cl.has(k),toggle:(k,v)=>v?cl.add(k):cl.delete(k),add:k=>cl.add(k),remove:k=>cl.delete(k)},children:new Proxy([],{get(o,k){return o[k]??(o[k]=mock())}}),innerHTML:'',innerText:'',textContent:'',value:'',hidden:false,open:false,querySelectorAll:s=>s=='button'?[mock(),mock()]:s=='.mk-meter'?Array.from({length:20},mock):[],querySelector:s=>node(s),measureText:s=>({width:s.length*17}),getBoundingClientRect:()=>({top:0,left:0,right:390,bottom:844,width:390,height:844}),getContext:()=>mock(),cloneNode:mock,remove(){},click(){},then:undefined};a=new Proxy(function(){return a},{get(o,k){if(k===Symbol.toPrimitive)return ()=>0;return k in props?props[k]:a},set(o,k,v){props[k]=v;return true}});return a}
-let node=k=>nodes[k]??=mock(),noop=()=>{},mode=process.env.SC||'story';
+let node=k=>nodes[k]??=mock(),noop=()=>{},mode=process.env.SC||(mode110==='demo'?'story&school=solo':'story');
 Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:noop,setTimeout:noop,mock,node})
 let h=fs.readFileSync('index.html',"utf8").replace(/<script src="\.\/([\w.-]+)"><\/script>/g,(_,p)=>'<script>'+fs.readFileSync(p,'utf8')+'</script>')
 try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4)){
@@ -63,8 +63,16 @@ if(strict||reload){
  press();tick(3);wait(()=>H.brewing());ok.equal(tea(),j)
 }
 if(reload){restore();wait(()=>key()==='2');press();tick(3)}
-playCup();freeze('3');freeze('4');wait(()=>key()==='5');ok(cash()>500);const first=cash();
+playCup();freeze('3');wait(()=>F.job?.step==='carry');
+ok.match(node('voice180').textContent,/送緊奶茶/);ok.equal(cash(),500);
+freeze('4');wait(()=>key()==='5');ok(cash()>500);const first=cash();
 freeze('5');wait(()=>!D('guide180()'));ok.equal(first,cash());ok.equal(D('cn.filter(t=>t.state==="free").length'),3);ok.equal(D('crew70.sold()'),1);
+function checkHud(c,f){
+ D('mkFlow.paint(true)');const h=node('mk-flow').innerHTML;
+ ok.equal(h.includes('廚師 0 人'),!c);ok.equal(h.includes('樓面 0 人'),!f);
+ ok(!D("mkFlow.panel(()=>24)").includes('undefined'))
+}
+checkHud(false,false);
 console.log('first',JSON.stringify(steps),F.stats)
 if(mode110==='demo'){
  ok(D('soloDemo180'));ok(W.save());ok.equal(Object.keys(store).length,0);
@@ -81,7 +89,7 @@ function away(){
 }
 if(mode110==='floorOnly'){
  W.owner110.credit=63;D('school110.paint()');
- A.upgradeAction("hire");tick(1);ok.equal(D('$e.length'),1);
+ A.upgradeAction("hire");tick(1);ok.equal(D('$e.length'),1);checkHud(false,true);
  wait(()=>jobs.some(j=>j.type==='serve'));tick(400);
  ok(!jobs.some(j=>j.type==='serve'&&j.snap?.cooked));ok.equal(counts()[3],1);
  ok(F.add(2));wait(()=>F.job?.step==='cook');wait(()=>F.job.j.snap.progress>.55);
@@ -118,14 +126,14 @@ if(['debug','stall','run'].includes(mode110)){
   if(a===2&&strict){tick(1030);ok.equal(cash(),first)}
   act(4);act(5);
   const lvl=D('school110.level()');
-  if(lvl>=3&&!D('crew70.team().length')){A.hireChef(R[0],true);ok.equal(D('crew70.team().length'),1);ok.equal(D('$e.length'),0);tick(160);ok(!counts()[0])}
+  if(lvl>=3&&!D('crew70.team().length')){A.hireChef(R[0],true);ok.equal(D('crew70.team().length'),1);ok.equal(D('$e.length'),0);checkHud(true,false);tick(160);ok(!counts()[0])}
   if(lvl>=4&&cash()>D('zo()')){
    A.upgradeAction("hire");tick(1);ok.equal(D('$e.length'),1);break
   }
  }
  if(mode110==='debug')state();
  ok.equal(D('$e.length'),1);ok.equal(D("crew70.team().length"),1);
- node('auto170').onclick();ok(!F.engaged);
+ node('auto170').onclick();ok(!F.engaged);checkHud(true,true);
  const before=cash(),sold=D('crew70.sold()');tick(1800);
  const status=C.summary().shops[0];ok(cash()>before,'auto net');ok(D('crew70.sold()')>sold);ok(Number.isFinite(cash()));
  console.log('fully staffed over 180s',Math.round((cash()-before)*100)/100,'portions',D('crew70.sold()')-sold,'forecast',status.profile.net, 'staff',status.staff,status.servers,'paid',shop().raw.P.serviceCount)
