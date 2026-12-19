@@ -56,6 +56,22 @@ if(['arc','long'].includes(mode110)){
   ok(!b.open&&run().k===2);ok(!MK124.start(P,2,0));ok(!M.begin(P,2));
   M.opening(shop(),{terms:{visit90:{id:15}},items:[{}]});
   ok.equal(run().tickets.length,0);
+  // A perfect staff run is not a substitute for a player's first rush.
+  const round=n=>{
+   const a={k:2,id:1,hits:0,rescued:0,calls:0,tickets:[],t:0,limit:8};
+   const record={wins:[0,0,n],run:a,sign:-1,results:[null,null,null]};
+   const s={mode60:'house',talent100:{v:[3,2,5]},masters124:{arc126:record}};
+   for(let i=0;i<8;i++){
+    const t={terms:{},items:[0],servedCount:0};
+    M.opening(s,t);M.tick(s,3.1);if(i===0)ok(M.call(s,t));
+    t.servedCount=1;M.served(s,t,{})
+   }
+   return [s,record.results[2]]
+  };
+  const [s0,r0]=round(0),[s1,r1]=round(1);
+  ok(r0.ok);ok.equal(r0.rescued,1);ok(!r1.ok);ok.equal(r1.hits,8);
+  ok.equal(M.missed(s1,r1),'差 1 枱加急兼準時');ok.equal(M.goal(s1),6);
+  ok.equal(M.needCalls(shop()),1);
   let early=0,used=0,called=false;
   for(let j=0;j<750&&run();j++){
    sim(.25);if(!run())break;
