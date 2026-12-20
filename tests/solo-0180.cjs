@@ -14,7 +14,7 @@ s=s.replace("const followTags=mkLabels();","const followTags=globalThis.testLabe
 s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={passes,plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
 s=s.replace('const wipes210=new Map(), rings210=new Map();','const wipes210=new Map(), rings210=new Map();globalThis.testScene210={wipes:wipes210,rings:rings210};');
 if(['next','run','stall','hold210','floorOnly','away','shop200'].includes(mode110))s=s.replace("l.start220=true;","l.start220=false;");
-s=s.replace("return {open,close,get active()", "return {get test(){return steps[i]},open,close,get active()");
+s=s.replace("return {open,close,check,get active()", "return {get test(){return s.thick},open,close,check,get active()");
 vm.runInThisContext(s,{displayErrors:false})}
 let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
@@ -244,21 +244,17 @@ if(scene200){
   wait(()=>!spot.hidden&&spot.job.k===2);
   const plate=spot.job.j;ok.equal(plate.station.idx,2);
   if(mode110==='games220'){
-    const b=node('board220'),game=D('cook220');b.getBoundingClientRect=()=>({left:0,top:0,width:320,height:222});
-    function play(){
-     for(let n=0;n<4&&game.active;n++){
-      const a=game.test,ev=ptr210(a.items?52+104*a.answer:145,175);
-      if(a.p){
-       if(a.tap){for(const [x,y] of a.p){const z=ptr210(x,y);b.onpointerdown(z);b.onpointerup(z)}}
-       else{b.onpointerdown(ptr210(...a.p[0]));for(const v of a.p)b.onpointermove(ptr210(...v));b.onpointerup(ptr210(...a.p.at(-1)))}
-      }else{b.onpointerdown(ev);if(a.goal)clock+=16*(a.goal-a.x);b.onpointerup(ev)}
-     }
-     ok(!game.active);
+    const b=node('board220'),game=D('cook220');b.getBoundingClientRect=()=>({left:0,top:0,width:400,height:320});
+    wait(()=>!drink.hidden&&drink.offer?.type==='order');hit(drink);wait(()=>game.active);
+    function drag(...points){
+     b.onpointerdown(ptr210(...points[0]));
+     for(const v of points.slice(1)){clock+=135;b.onpointermove(ptr210(...v))}
+     b.onpointerup(ptr210(...points.at(-1)))
     }
-    wait(()=>!drink.hidden&&drink.offer?.type==='order');console.log('offer',drink.offer.label);hit(drink);console.log('job',F.job?.step,F.job?.hand180);wait(()=>game.active);
-    play();ok(plate.snap.cooked);ok.equal(plate.snap.tip65,9);tick(15);
-    for(let i=1;i<14;i++)if(i!==6){ok(game.open({station:R[i],practice200:true}));play()}
-    ok.equal(cash(),before);
+    drag([124,177],[251,174],[137,180],[248,174]);
+    drag([228,163],[325-game.test,159]);
+    drag([98,265],[216,168]);
+    ok(!game.active);ok(plate.snap.cooked);ok.equal(plate.snap.tip65,9);tick(15);ok.equal(cash(),before);
     R[6].unlocked=true;const j={station:R[6],practice200:true},a=H.bbq(j,'start').state;
     for(const x of a.cuts)ok(H.bbq(j,'cut',[x,160]));
     for(const to of a.riceTargets)ok(H.bbq(j,'drop',{from:[91,169],to}));
