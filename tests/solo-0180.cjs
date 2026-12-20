@@ -172,6 +172,14 @@ if(mode110==='hire250'){
   globalThis.teamClick250({target:{closest:()=>({dataset:data})}})
  };
  const cook=process.argv[3]==='41';
+ ok(a().paused);
+ const clockBefore=D('nn'),repBefore=D('dt'),amountBefore=cash();
+ sim(90);
+ ok.equal(D('nn'),clockBefore);ok.equal(D('dt'),repBefore);ok.equal(cash(),amountBefore);
+ node('upgradePanel').classList.remove('show');
+ sim(1);ok(D('nn')>clockBefore);ok.equal(a().paused,false);
+ D("desk3.show(null,'market')");ok(a().paused);
+ console.log('90s hiring pause and resume OK');
  console.log(cash(),a(),body().slice(0,100));
  ok.equal(a().lv,10);ok.equal(a().paid,0);ok.equal(D('crew70.team().length'),0);
  const first=cash();
