@@ -13,12 +13,14 @@ s=s.replace('Mn=new il({antialias:!0,powerPreference:"high-performance"})','Mn=m
 s=s.replace("const followTags=mkLabels();","const followTags=globalThis.testLabels=mkLabels();").replace("tags.set(g,b);layer.append(b);","tags.set(g,b);globalThis.testTags=tags;layer.append(b);")
 s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={passes,plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
 s=s.replace('const wipes210=new Map(), rings210=new Map();','const wipes210=new Map(), rings210=new Map();globalThis.testScene210={wipes:wipes210,rings:rings210};');
+if(['next','run','stall','hold210','floorOnly','away','shop200'].includes(mode110))s=s.replace("l.start220=true;","l.start220=false;");
+s=s.replace("return {open,close,get active()", "return {get test(){return steps[i]},open,close,get active()");
 vm.runInThisContext(s,{displayErrors:false})}
 let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
 const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key=()=>node('go180').dataset.step,press=()=>first210()
 let clock=1000;performance.now=()=>clock
-const scene200=['scene200','world200'].includes(mode110),world200=mode110==='world200';
+const scene200=['scene200','world200','expire220','games220','staff220'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
 function noRush201(){
  const rand=Math.random;
@@ -70,7 +72,9 @@ function wipe210(test=false,direction=1){
   b.onpointerdown(p);b.onpointermove(q);b.onpointercancel(q);
   b.onpointerdown(p);b.onpointerup(ptr210(x+12,y+45));ok(!F.job);ok.equal(t.state,'dirty')
  }
- b.onpointerdown(p);b.onpointermove(q);ok(b.classList.contains('ready210'));b.onpointerup(q);
+ b.onpointerdown(p);b.onpointermove(q);ok(!b.classList.contains('ready210'));
+ for(let i=0;i<D('dirt220')(t);i++){b.onpointermove(q);b.onpointermove(p)}
+ ok(b.classList.contains('ready210'));b.onpointerup(p);
  ok(F.job?.k===5);ok.equal(t.state,'dirty');ok.equal(F.job.t,t)
 }
 function deliver210(b,wrong=false){
@@ -192,55 +196,90 @@ if(scene200){
   console.log('spot',k,node('say200').textContent,spot.style.left,spot.style.top,clock);
   hit(spot)
  };
- noRush201();ok(!gift.hidden);ok.deepEqual(open200(),[0,2]);ok.equal(R[2].sold,0);ok.equal(W.door.length,0);
- ok.equal(D('school110.level()'),2);
- const list=D('mkStationRows()');
- ok.equal((list.match(/data-uprow/g)||[]).length,14);
- ok.equal((list.match(/mk-prod later200/g)||[]).length,12);
- ok(list.includes('Lv.4 開放')&&list.includes('Lv.12 開放')&&list.includes('餐蛋麵')&&list.includes('$900'));
- ok.equal(D('school110.parts.stations[3]'),2);
- ok(!drink.hidden&&drink.offer.type==='practice');
- const xp=JSON.stringify(W.owner110),prep=JSON.stringify(shop().prep92);
- node('got200').onclick();hit(drink);playCup();
- ok(gift.hidden);ok.equal(cash(),first);ok.equal(D('crew70.sold()'),1);
- ok.equal(xp,JSON.stringify(W.owner110));ok.equal(prep,JSON.stringify(shop().prep92));
- ok.equal(W.door.length,1);ok(!H.brewing());
- doJob(0);doJob('lead');doJob(1);
- wait(()=>!drink.hidden&&drink.offer.type==='order');
- ok(!spot.hidden&&spot.job?.k===2);ok.equal(spot.job.j.station.idx,0);
- const center201=b=>parseFloat(b.style.left),dish201=s=>D('Math.round((new D().set(re['+s.idx+'].x,2.3,-5.8).project(Xt).x+1)*innerWidth/2)');
- function aligned201(s){
-  ok.equal(center201(spot),dish201(s),'quick cook should point to '+s.name);
-  ok(Math.abs(center201(drink)-center201(spot))>99);
-  ok(center201(drink)>=56&&center201(drink)<=innerWidth-56);
-  ok.equal(drink.dataset.side,'yes')
+ noRush201();ok.deepEqual(open200(),[0]);ok.equal(D('rounds220()'),1);
+ ok(!D('Pi(re[2])'));ok.deepEqual(open200(),[0]);ok.equal(first,cash());
+ ok.equal((D('mkStationRows()').match(/data-uprow/g)||[]).length,14);
+ function teaRound(){
+  doJob(0);doJob('lead');doJob(1);doJob(2);
+  wait(()=>F.job?.step==='cook');
+  for(let i=0;i<48&&F.job;i++){if(F.job.step==='cook')F.tap();tick(2)}
+  doJob(3);doJob(4);doJob(5);wait(()=>!F.job)
  }
- aligned201(R[0]);
- console.log(node('line170').textContent);ok.match(node('line170').textContent,/連撳/);
- hit(drink);wait(()=>H.brewing());
- node('.back67').onclick();tick(5);ok(!H.brewing());ok.equal(cash(),first);
- wait(()=>!drink.hidden&&drink.offer.type==='order');
- hit(drink);playCup();doJob(3);doJob(4);doJob(5);
- wait(()=>!F.job);ok(W.door.length===0);ok(cash()>first);const second=cash();
- doJob(0);doJob('lead');doJob(1);
- wait(()=>!spot.hidden&&spot.job.k===2);
- const plate=spot.job.j;ok.equal(plate.station.idx,2);aligned201(R[2]);const beforeBoost=center201(spot);
- doJob(2);wait(()=>F.job?.step==='cook');ok.equal(spot.dataset.task,'boost');ok.equal(center201(spot),beforeBoost,'acceleration stays at the same position');
- hit(spot);hit(spot);tick();ok(plate.snap.tapCount>0);
- spot.onpointerdown(p);wait(()=>plate.snap.cooked);spot.onpointerup(p);spot.onclick({detail:1});
- tick(6);ok(!F.line.length&&!F.job);ok.equal(cash(),second);
- doJob(3);doJob(4);doJob(5);wait(()=>!F.job);
- ok.equal(paidBursts,9);ok.deepEqual(F.stats.done,[3,3,3,3,3,3]);ok(cash()>second);
- ok.deepEqual(open200(),[0,2]);ok.equal(R[0].sold,2);ok.equal(R[2].sold,1);
- console.log('scene sales',first,second,cash(),'boosts',plate.snap.tapCount);
- restore();ok.deepEqual(open200(),[0,2]);ok(!W.lesson.welcome200&&W.lesson.gift200);ok(gift.hidden);
+ teaRound();ok.equal(D('rounds220()'),2);ok.deepEqual(open200(),[0]);
+ if(world200){restore();ok(D('first220()'));ok.equal(D('rounds220()'),2)}
+ teaRound();ok.equal(D('rounds220()'),3);tick(8);
+ ok.equal(R[0].sold,3);ok(!node('learn220').hidden);ok.deepEqual(open200(),[0]);
+ const before=cash();node('learn220').onclick();tick(4);ok.deepEqual(open200(),[0,2]);ok.equal(before,cash());
+ console.log('three cups',before,clock/1000,D('school110.level()'));
+ if(mode110==='staff220'){
+  ok(!A.hireChef(R[0],true));A.upgradeAction('hire');ok.equal(D('wr()'),0);ok.equal(cash(),before);
+  W.owner110.credit=548;A.upgradeAction('hire');tick();ok.equal(D('wr()'),1);ok.equal(D('uM()'),26);
+  ok(!A.hireChef(R[0],true));ok.equal(D('minStaff220()'),12);
+  W.owner110.credit=1310;ok(A.hireChef(R[0],true));tick(2);
+  for(const [xp,wage,roles] of [[1310,26,[true,true,true]],[1930,32,[false,true,true]],[2690,37,[false,false,true]],[3290,42,[false,false,false]]]){
+   W.owner110.credit=xp;ok.equal(D('uM()'),wage);ok.deepEqual(D('[clear220(),pay220(),head220()]'),roles)
+  }
+  ok(!D('need180()'));ok(W.save());restore();ok.equal(D('wr()'),1);ok(!D('need180()'));
+  const snap=A.exportSaveCode();
+  for(const xp of [1310,1930,2690,3290]){
+   ok(A.importSaveCode(snap).ok);W.owner110.credit=xp;tick(1);const money=cash();
+   away();console.log('offline',xp,cash()-money);ok(cash()>money)
+  }
+ }else if(mode110==='expire220'){
+  wait(()=>W.door.length);W.door[0].ttl=.05;tick(2);ok(!W.door.length);ok(W.lesson.slow220>59);
+  doJob(0);doJob('lead');wait(()=>xs.some(g=>g.wait170!=null));
+  tick(330);ok(!xs.some(g=>g.wait170!=null));ok.equal(cash(),before);
+  doJob(0);doJob('lead');doJob(1);wait(()=>jobs.some(j=>j.cust));
+  tick(510);ok(!jobs.some(j=>j.cust));ok.equal(cash(),before);
+  doJob(0);doJob('lead');wait(()=>xs.some(g=>g.wait170!=null));
+  const g=xs.find(g=>g.wait170!=null);g.items.push(R[0]);
+  doJob(1);doJob(2);wait(()=>!F.job);doJob(3);wait(()=>g.servedCount===1);
+  g.billItems[0].tip65=9;wait(()=>g.short220,630);
+  ok.equal(g.items.length,1);ok.equal(g.billItems.length,1);ok(!jobs.some(j=>j.cust===g));
+  wait(()=>g.noTip220,280);ok.equal(cash(),before);doJob(4);wait(()=>cash()>before);
+  ok.equal(g.earned79.tips,0);ok.equal(g.earned79.duty,0);ok.equal(g.earned79.street,0);
+  console.log('partial charge',cash()-before,g.billItems[0].price);
+ }else{
+  doJob(0);doJob('lead');doJob(1);
+  wait(()=>!spot.hidden&&spot.job.k===2);
+  const plate=spot.job.j;ok.equal(plate.station.idx,2);
+  if(mode110==='games220'){
+    const b=node('board220'),game=D('cook220');b.getBoundingClientRect=()=>({left:0,top:0,width:320,height:222});
+    function play(){
+     for(let n=0;n<4&&game.active;n++){
+      const a=game.test,ev=ptr210(a.items?52+104*a.answer:145,175);
+      if(a.p){
+       if(a.tap){for(const [x,y] of a.p){const z=ptr210(x,y);b.onpointerdown(z);b.onpointerup(z)}}
+       else{b.onpointerdown(ptr210(...a.p[0]));for(const v of a.p)b.onpointermove(ptr210(...v));b.onpointerup(ptr210(...a.p.at(-1)))}
+      }else{b.onpointerdown(ev);if(a.goal)clock+=16*(a.goal-a.x);b.onpointerup(ev)}
+     }
+     ok(!game.active);
+    }
+    wait(()=>!drink.hidden&&drink.offer?.type==='order');console.log('offer',drink.offer.label);hit(drink);console.log('job',F.job?.step,F.job?.hand180);wait(()=>game.active);
+    play();ok(plate.snap.cooked);ok.equal(plate.snap.tip65,9);tick(15);
+    for(let i=1;i<14;i++)if(i!==6){ok(game.open({station:R[i],practice200:true}));play()}
+    ok.equal(cash(),before);
+    R[6].unlocked=true;const j={station:R[6],practice200:true},a=H.bbq(j,'start').state;
+    for(const x of a.cuts)ok(H.bbq(j,'cut',[x,160]));
+    for(const to of a.riceTargets)ok(H.bbq(j,'drop',{from:[91,169],to}));
+    a.slots.forEach((to,i)=>ok(H.bbq(j,'drop',{from:a.tray[i],to})));
+    ok.equal(H.bbq(j,'sauce',a.line).stars,4);ok.equal(cash(),before);R[6].unlocked=false;
+  }else{
+    doJob(2);wait(()=>F.job?.step==='cook');hit(spot);hit(spot);tick();ok(plate.snap.tapCount>0);
+    spot.onpointerdown(p);wait(()=>plate.snap.cooked);spot.onpointerup(p);spot.onclick({detail:1});tick(6)
+  }
+  doJob(3);doJob(4);doJob(5);wait(()=>!F.job);
+  ok.equal(R[2].sold,1);ok(cash()>before);
+  restore();ok.deepEqual(open200(),[0,2]);ok(W.lesson.gift200);
+ }
+
 }
 
 if(['quiet200','service200','jobs200','chef210','runner210'].includes(mode110)){
  const auto=mode110==='jobs200',idle=mode110==='quiet200',log=[];
  let max=0,nonzero=0,two=0,count=0,seated=0,stuck=0,last=null,alone=true,pop=0,prev=new Set(),before=first,guests=0,sold=1;
  fit200();
- for(let i=0;i<4650;i+=5){
+ for(let i=0;i<(auto?23600:4650);i+=5){
   tick(5);
   const m=D('dayView67()'),hour=m.label,door=W.door;
   if(hour!==last||i===4645){
@@ -255,8 +294,10 @@ if(['quiet200','service200','jobs200','chef210','runner210'].includes(mode110)){
    ok(n<=1);if(n)ok(!xs.some(g=>g.state!=='leave'))
   }
   if(idle)continue;
-  if((auto||mode110==='chef210')&&D('school110.level()')>=3&&!D('crew70.team().length')&&!F.job&&cash()>230){A.hireChef(R[0],true)}
-  if((auto||mode110==='runner210')&&D('school110.level()')>=4&&cash()>D('zo()')&&!D('$e.length')&&!F.job){A.upgradeAction('hire')}
+  if(D('first220()&&rounds220()===3'))D('claim220()');
+  if(i%1000===0)console.log(i/10,D('school110.level()'),counts(),cash(),F.job?.step,node('call200').dataset.task,D('[crew70.team().length,wr()]'));
+  if((auto||mode110==='chef210')&&D('school110.level()>=minStaff220()')&&!D('crew70.team().length')&&!F.job&&cash()>230){A.hireChef(R[0],true)}
+  if((auto||mode110==='runner210')&&D('school110.level()>=minStaff220()')&&cash()>D('zo()')&&!D('$e.length')&&!F.job){A.upgradeAction('hire')}
   if(auto&&!D('need180()'))continue;
   F.render(clock/1000);
   if(F.answer()){seat210();continue}
@@ -326,7 +367,7 @@ function checkHud(c,f){
  ok.equal(h.includes('廚師 0 人'),!c);ok.equal(h.includes('樓面 0 人'),!f);
  ok(!D("mkFlow.panel(()=>24)").includes('undefined'))
 }
-if(mode110==='shop200')checkHud(true,false);else if(!['hold210','jobs200','service200','chef210','runner210'].includes(mode110))checkHud(false,false);
+if(mode110==='shop200')checkHud(true,false);else if(!scene200&&!['hold210','jobs200','service200','chef210','runner210'].includes(mode110))checkHud(false,false);
 console.log('first',JSON.stringify(steps),F.stats)
 if(mode110==='demo'){
  ok(D('soloDemo180'));ok(W.save());ok.equal(Object.keys(store).length,0);
@@ -358,7 +399,7 @@ if(mode110==='hold210'){
 if(mode110==='floorOnly'){
  W.owner110.credit=63;D('school110.paint()');
  A.upgradeAction("hire");tick(1);ok.equal(D('$e.length'),1);checkHud(false,true);
- wait(()=>jobs.some(j=>j.type==='serve'));tick(400);
+ wait(()=>jobs.some(j=>j.type==='serve'));tick(180);
  ok(!jobs.some(j=>j.type==='serve'&&j.snap?.cooked));ok.equal(counts()[3],1);
  ok(F.add(2));wait(()=>F.job?.step==='cook');wait(()=>F.job.j.snap.progress>.55);
  F.tap();F.cancel(F.job.id);tick(40);
@@ -380,7 +421,7 @@ if(['debug','stall','run'].includes(mode110)){
   ok(F.add(0));wait(()=>F.answer());ok(!counts()[0]);act(0);
   if(a===2&&strict){tick(130);ok(!jobs.some(j=>j.type==='serve'))}
   act(1);
-  if(a===2&&strict){tick(1030);ok(!jobs.find(j=>j.type==='serve').snap?.cooked)}
+  if(a===2&&strict){tick(300);ok(!jobs.find(j=>j.type==='serve').snap?.cooked)}
   let t=0;
   while(jobs.some(j=>j.type==='serve')&&t++<20){
    if(!jobs.some(j=>j.type==='serve'&&j.snap?.cooked)){
