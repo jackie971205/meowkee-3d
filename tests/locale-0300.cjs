@@ -21,13 +21,15 @@ const variants=[
 ];
 for(const [langs,mode] of variants)ok.equal(setup(langs).api.mode,mode,langs.join(','));
 const trad=setup(['zh-CN'],'','tw'),simp=setup(['zh-TW'],'?lang=cn','hk'),fallback=setup(['zh-CN'],'?lang=bogus',null,true);
-ok.equal(setup(['en-US'],'','cn').pick.options[0].textContent,'跟随系统 · 香港廣東話');
-ok.equal(trad.pick.options[0].textContent,'跟隨系統 · 简体中文');
+const markup=fs.readFileSync('index.html','utf8').match(/<select id="lang300"[^>]*>([\s\S]*?)<\/select>/)[1];
+ok.deepEqual([...markup.matchAll(/<option[^>]*>([^<]+)/g)].map(m=>m[1]),['简体中文','繁體中文','香港廣東話']);
+ok.equal(setup(['zh-TW']).pick.value,'tw');ok.equal(setup(['zh-CN'],'','auto').pick.value,'cn');
+ok.equal(trad.pick.value,'tw');ok.equal(simp.pick.value,'cn');
 ok.equal(trad.lang,'zh-Hant');ok.equal(simp.lang,'zh-Hans');ok.equal(fallback.api.mode,'cn');
 const a={href:'https://example.org/game/?play=story&school=solo&v=0300'};
 simp.api.links({querySelectorAll:()=>[a]});ok.equal(new URL(a.href).searchParams.get('lang'),'cn');
 ok.equal(simp.api.home('?v=0300'),'?v=0300&lang=cn');ok.equal(simp.entries['mk.language.v1'],'hk');
-for(const [ctx,pref] of [[trad,'auto'],[simp,'tw'],[fallback,'hk']]){
+for(const [ctx,pref] of [[trad,'hk'],[simp,'tw'],[fallback,'hk']]){
  ctx.pick.value=pref;ctx.pick.onchange();ok.equal(ctx.entries['save.game'],'唔該');
  if(ctx===fallback)ok.equal(new URL(ctx.go()).searchParams.get('lang'),pref);
  else{ok.equal(ctx.entries['mk.language.v1'],pref);ok(!new URL(ctx.go()).searchParams.has('lang'))}
@@ -52,3 +54,23 @@ let value='點請第一位廚師';
 const target={getAttribute:()=>value,closest:()=>null,setAttribute:(k,v)=>value=v};
 simp.observe([{type:'attributes',target,attributeName:'aria-label'}]);ok.equal(value,'如何聘请第一位厨师');
 console.log('PASS locale-0300',variants.length,'preferences, fallback, saved override, welcome strings, dynamic text, names, labels');
+// Check actual shipped dialogue, not just a few isolated terms.
+const readScript=name=>fs.readFileSync(fs.readFileSync('index.html','utf8').match(new RegExp('src="(\\./'+name+'[\\w.-]*\\.js)"'))[1],'utf8');
+const g=readScript('(?:restaurant|game)'),r=readScript('(?:dispatch|rules)');
+const blocks=[...g.slice(g.indexOf('const mkTrip='),g.indexOf('let windowMap,site')).matchAll(/'([^'\n]+[。！？])'/g),
+ ...r.matchAll(/line:'([^'\n]+[。！？])'/g),
+ ...r.slice(r.indexOf('const hosts91='),r.indexOf('const modes91=')).matchAll(/'([^'\n]+[。！？」])'/g),
+ ...r.matchAll(/\['新手','[^']+','([^'\n]+)'/g)];
+ok(blocks.length>=95);
+for(const [,s] of blocks){
+ ok.equal(simp.api.translate(s,'hk'),s);
+ for(const x of [trad,simp]){
+  const t=x.api.translate(s);
+  ok.doesNotMatch(t,/[唔嗰佢冇啲晒嘅嘢喺咗畀俾啖揀靚撳攞鍾嚟喇]/);
+  if(x===simp)ok.doesNotMatch(t,/[廚檔賣單點進這幾動裡從門還間廳選過飲樣爐團務員]/)
+ }
+}
+ok.equal(trad.api.translate('行完花園街，最掛住你杯奶茶。'),'逛完花園街，最想喝的就是你泡的奶茶。');
+ok.equal(simp.api.translate('鳳姐，照舊留杯熱嘅畀你！'),'凤姐，还是老样子，给您留了一杯热奶茶！');
+ok.equal(simp.api.translate('按住出餐口杯茶，拖到2號枱綠圈放手。'),'按住出餐口的奶茶，拖到2 号桌的绿圈内放开。');
+console.log('PASS opening and story',blocks.length);
