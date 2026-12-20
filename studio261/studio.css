@@ -25,6 +25,7 @@ body.onFloor170 .bar .actions #skill261{background:#def5e6;color:#146051}
 .change261{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;line-height:1.5;color:#6b5239}
 .change261 b{justify-self:end;color:#245243;text-align:right}
 #mk-team .shift261{background:#175f50;color:white;display:flex;gap:5px;align-items:center;justify-content:space-between;padding:13px;border-radius:14px;font-size:14px}
+#mk-team .shift261>b{color:#fff!important}
 #mk-team .shift261 strong{color:#ffdfa1;font-size:15px}
 #mk-team .crew261{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:6px 0 11px;color:#7c573a;padding:0 4px}
 #mk-team .chef261{padding:12px 12px 8px;margin:8px 0}

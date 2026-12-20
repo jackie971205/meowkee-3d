@@ -10384,7 +10384,7 @@ if(s.unlocked&&!hidden){
  const info261=p?.sync?'<div class="price261">客價 '+unit(p.from.sticker)+' → '+unit(p.to.sticker)+'</div>':'';
  return '<article class="mk-prod stall261'+(s===_r?' mc-target':'')+'" data-uprow="'+s.idx+'" data-open="1"><div class="dish261">'+mkIcon(s)+name+
  '<div class="act261">'+action+'</div>'+
- '<div class="diff261'+(delta<=0?' low261':'')+'">'+(p?((p.from?'每份毛利 ':'每份估收 ')+gain):'已達上限')+info261+'</div>'+(reason?'<small class="reason261">'+reason+'</small>':'')+'</div>'+
+ '<div class="diff261'+(delta<=0?' low261':'')+'">'+(p?((p.from?'升級後每份毛利 ':'升級後每份估收 ')+gain):'已達上限')+info261+'</div>'+(reason?'<small class="reason261">'+reason+'</small>':'')+'</div>'+
  '<div class="tools261"><button data-exp261="'+s.idx+'" aria-expanded="'+more+'">'+(more?'收起 ▴':special?'詳情 · 隱藏款 ▾':'詳情 ▾')+'</button>'+
  (real180()?'<button class="try261" data-train220="'+s.idx+'">手作練習</button>':'')+'</div>'+
  (more?'<div class="more261">'+expl+'<button data-paction="chefGo:'+s.idx+'">'+tag+' ›</button></div>':'')+'</article>';
