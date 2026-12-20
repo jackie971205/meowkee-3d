@@ -5,7 +5,7 @@ const fs=require('fs'),vm=require('vm')
 let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 let nodes={},store={}
 function mock(){let a;const cl=new Set(),props={nodeType:1,width:390,height:844,style:{setProperty(){},removeProperty(){}},dataset:{},classList:{contains:k=>cl.has(k),toggle:(k,v)=>v?cl.add(k):cl.delete(k),add:k=>cl.add(k),remove:k=>cl.delete(k)},children:new Proxy([],{get(o,k){return o[k]??(o[k]=mock())}}),innerHTML:'',innerText:'',textContent:'',value:'',hidden:false,open:false,querySelectorAll:s=>s=='button'?[mock(),mock()]:s=='.mk-meter'?Array.from({length:20},mock):[],querySelector:s=>node(s),measureText:s=>({width:s.length*17}),getBoundingClientRect:()=>({top:0,left:0,right:390,bottom:844,width:390,height:844}),getContext:()=>mock(),cloneNode:mock,remove(){},click(){},then:undefined};a=new Proxy(function(){return a},{get(o,k){if(k===Symbol.toPrimitive)return ()=>0;return k in props?props[k]:a},set(o,k,v){props[k]=v;return true}});return a}
-let node=k=>nodes[k]??=mock(),noop=()=>{},mode=mode110==='career260'?'story&school=career&stage=100':mode110==='bun260'?'story&school=bun':mode110==='pace260'?'story&school=walk':mode110==='hire250'?'story&school=hire':process.env.SC||(mode110==='demo'?'story&school=solo':'story');
+let node=k=>nodes[k]??=mock(),noop=()=>{},mode=mode110==='career260'?'story&school=career&stage=120':mode110==='bun260'?'story&school=bun':mode110==='pace260'?'story&school=walk':mode110==='hire250'?'story&school=hire':process.env.SC||(mode110==='demo'?'story&school=solo':'story');
 Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:(fn,ms)=>{if(ms===5000&&String(fn).includes('rushUntil'))globalThis.rushCheck201=fn},setTimeout:noop,mock,node})
 let h=fs.readFileSync('index.html',"utf8").replace(/<script src="\.\/([\w.-]+)"><\/script>/g,(_,p)=>'<script>'+fs.readFileSync(p,'utf8')+'</script>')
 try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4)){
@@ -173,7 +173,7 @@ if(mode110==='save260'){
  ok(P.spec100('load',0));ok.equal(P.tree100().v[1],5);
  ok(P.spec100('ops'));ok.equal(P.tree100().v[2],4);ok(!P.spec100('add',2));
  ok(W.save());restore();ok.equal(W.owner110.keptPaths260,3);ok.equal(P.tree100().v[2],4);
- W.owner110.service=Owner110.marks[100];ok(P.spec100('add',2));restore();ok.equal(P.tree100().v[2],5);
+ W.owner110.service=Owner110.marks[104];ok(!P.spec100('add',2));restore();ok.equal(P.tree100().v[2],4);
  ok(P.spec100('hand'));ok(P.spec100('pair',1));restore();
  ok.equal(P.tree100().v[1],5);
  const before=Owner110.info(W.owner110).xp,now=Date.now();
@@ -207,49 +207,39 @@ if(mode110==='bun260'){
  ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main.')));console.log('pass bun260');process.exit(0)
 }
 if(mode110==='career260'){
- const P=D('crew70'),z=W.owner110;
- ok.equal(Owner110.info(z).lv,100);
- ok(node('biz60').open);ok(node('biz60').innerHTML.includes('stage=101'));
- ok(node('biz60').innerHTML.includes('可用 29 / 29 點'));
- D('business60.close()');
- ok.deepEqual(Career260.ranks,[0,10,18,32,55,101]);
- ok.deepEqual([9,10,18,32,55,100,101,120].map(Career260.count),[0,1,4,9,18,29,30,45]);
- console.log('XP', [10,18,32,50,55,100,101,120].map(n=>Owner110.marks[n-1]));
- ok.equal(P.info100().points,29);R[0].sold=8000;ok.equal(P.info100().points,29);
- const sheet=()=>Paths121.panel(P,(...a)=>a.join(' '),'skills70',{act:'tree'});
- ok(sheet().includes('Lv.101'));ok(sheet().includes('29 點'));
- const keys=['hand','finance','ops'];
- for(let lv=1;lv<=120;lv++){
-  const owner={...Owner110.fresh(),service:Owner110.marks[lv-1]};
-  ok.equal(Owner110.info(owner).lv,lv);
-  for(const k of [...keys,'mixed']){
-   const v=Career260.preset(owner,k,Career260.points(owner));ok(Career260.accepts(owner,v));
-   ok.equal(v.includes(5),lv>=101&&k!=='mixed')
+ const P=D('crew70'),z=W.owner110,biz=node('biz60'),html=()=>biz.innerHTML;
+ ok.equal(Owner110.info(z).lv,120);ok(biz.open);ok(html().includes('stage=105'));
+ const click=key=>{
+   const b=[...html().matchAll(/<button [^>]*>/g)].map(m=>m[0]).find(t=>t.includes('data-route="'+key+'"'));
+   ok(b&&!b.includes('disabled'),key+' '+b+' '+html().slice(-180));
+   biz.onclick({target:{closest:()=>({dataset:{route:key}})}})
+ }
+ const hit=k=>click('path121:'+k);
+ ok.equal(P.info100().points,125);
+ for(let i=0;i<3;i++){
+  hit('branch270:'+i);
+  for(const n of [0,1,2,0,1,2,0,1,2,3]){
+   const k=n+i*4,from=P.free100();
+   hit('node270:'+k);ok(html().includes('確認學習'));hit('applynode270:'+k);ok(P.free100()<from)
+  }
+  ok.equal(P.free100(),25);ok.equal(P.lv100(i),5);hit('tree');hit('slots');hit('write:'+i);
+  hit('tree');click('sheet70:reset70');click('reset70');ok.equal(P.free100(),125);
+ }
+ for(let i=0;i<3;i++){hit('slots');hit('load270:'+i);hit('applyload270:'+i);ok.equal(P.lv100(i),5)}
+ for(let i=0;i<4;i++){
+  hit('suggest');hit('preset270:'+i);hit('applypreset270:'+i);ok.equal(P.free100(),i===3?0:25)
+ }
+ for(let lv=1;lv<=120;lv++)for(let areas=0;areas<=7;areas++){
+  const who={...Owner110.fresh(),service:Owner110.marks[lv-1],district270:areas};
+  const amount=Paths270.points(who);
+  for(const k of Paths270.keys){
+   const grid=Paths270.preset(who,k);
+   ok(Paths270.accepts(who,grid));ok(Paths270.cost(grid)<=amount);
+   ok.equal(Paths270.tiers(grid).includes(5),lv>=105&&areas>=5&&k!=='mixed')
   }
  }
- for(let i=0;i<3;i++){
-  ok(P.spec100(keys[i]));ok.equal(P.tree100().v[i],4);ok(!P.spec100('add',i));
- }
- z.credit=Owner110.marks[100];ok.equal(P.info100().points,30);
- for(let i=0;i<3;i++){
-  ok(P.spec100(keys[i]));ok.equal(P.tree100().v[i],5);ok.equal(P.free100(),0);
-  ok(P.spec100('save',i));
- }
- ok.deepEqual(W.branch260(),{tap:0,wages:5,rest:0});
- ok(P.spec100('load',0));ok.equal(W.branch260().tap,20);
- ok(P.spec100('load',1));ok.equal(W.branch260().rest,5);
- z.credit=Owner110.maxXP;ok(P.spec100('pair',1));ok(P.free100()>=0);
- ok(!Career260.accepts(z,[0,5,5]));
- const legacy=Owner110.fresh();delete legacy.keepPoints260;
- const book={owner110:legacy,shops:[{raw:{stations:[{sold:1050}]},talent100:{v:[0,0,5],slots:[null,null,null]}}]};
- Career260.migrate(book);ok.equal(Career260.points(legacy),30);
- ok(Career260.accepts(legacy,[0,0,5]));ok(!Career260.accepts(legacy,[0,5,0]));
- book.shops[0].raw.stations[0].sold=8800;Career260.migrate(book);ok.equal(Career260.points(legacy),30);
- const trial=Owner110.fresh();
- Career260.awardOffline(trial,2);Career260.awardOffline(trial,3);
- ok.equal(trial.service,1);ok.equal(trial.part260,1);
  ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main.')));
- console.log('pass career260');process.exit(0)
+ console.log('pass career270 · 30 nodes · 3840 builds · 3 slots · 4 presets · no writes');process.exit(0)
 }
 
 if(mode110==='hire250'){
@@ -286,22 +276,22 @@ if(mode110==='hire250'){
  const P=D('crew70');
  ok(P.spec100('ops'));ok.equal(P.limits().cooks,2);ok.equal(P.limits().floor,1);
  D('tt(80000)');R[0].sold=1050;
- W.owner110.credit=Owner110.marks[100];
+ W.owner110.credit=Owner110.marks[104];W.owner110.keptPaths260=7;W.owner110.honour270=100;
  ok(P.spec100('ops'));ok.equal(P.limits().cooks,6);ok.equal(P.limits().floor,5);
  for(const j of [1,3,4,5])R[j].unlocked=true;
  for(const i of [1,2,3,4,5])ok(A.hireChef(R[i],true));
  for(let i=0;i<4;i++)A.upgradeAction('hire');
  ok.equal(P.team().length,6);ok.equal(a().on,5);
  console.log('full ops',a().on,P.team().length,D('uM()'));
- const mainShop=W.here522();delete mainShop.keep250;P.tree100().v=[0,0,0];P.arrive();
+ const mainShop=W.here522();delete mainShop.keep250;P.tree100().v=[0,0,0];P.tree100().grid270=Paths270.blank();P.arrive();
  console.log('old duty',mainShop.keep250,P.team().length,a().on);ok.equal(P.team().length,6);ok.equal(a().on,5);
  const code=A.exportSaveCode();
  const oldcash=cash();const res=A.importSaveCode(code);console.log('reload',res.ok,res.why,P.team().length,a().on);ok(res.ok);ok.equal(cash(),oldcash);ok.equal(P.team().length,6);ok.equal(a().on,5);
- ok(P.spec100('ops'));ok(P.spec100('hand'));ok.equal(P.team().length,3);ok.equal(a().on,3);
+ ok(P.spec100('ops'));ok(P.spec100('hand'));ok.equal(P.team().length,4);ok.equal(a().on,4);
  ok.equal(D('team3.data().people.length'),6);ok.equal(a().paid,5);
  console.log('hand',a().on,P.team().length,D('uM()'));
- ok(P.spec100('ops'));ok.equal(a().on,5);ok.equal(P.team().length,3);
- for(const i of [0,1,2,3,4,5])ok.equal(D('MK100.handLimit('+i+')'),[1,2,3,3,4,5][i]);
+ ok(P.spec100('ops'));ok.equal(a().on,5);ok.equal(P.team().length,4);
+ for(const i of [0,1,2,3,4,5])ok.equal(D('MK100.handLimit('+i+')'),[1,2,2,3,4,5][i]);
  ok(W.save());ok(!Object.keys(store).some(k=>k.includes('main.story.')));
  console.log('pass hire250');process.exit(0)
 }
@@ -404,7 +394,7 @@ if(scene200){
     }
     if(mode110==='batch250'){
      // Duplicate only the tickets in this ticket fixture. Complete one real bun minigame.
-     W.owner110.credit=Owner110.marks[100];R[0].sold=1050;
+     W.owner110.credit=Owner110.marks[104];W.owner110.keptPaths260=7;W.owner110.honour270=100;R[0].sold=1050;
      const same=()=>({...plate,snap:undefined});
      const price=plate.station.price;
      const mismatch={...same(),snap:{menu:price+5,crew70:'waiting',progress:0}};
@@ -413,7 +403,7 @@ if(scene200){
      plate.cust.items.push(...extras.map(()=>plate.station));
      jobs.push(...extras);
      const P=D('crew70');
-     for(const [i,total] of [1,2,3,3,4,5].entries()){
+     for(const [i,total] of [1,2,2,2,3,3,3,4,4,4,5].entries()){
       if(i)ok(P.spec100("add",0));ok.equal(H.portions250(plate),total);
      }
      tick(5);
