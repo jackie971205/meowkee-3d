@@ -1,3 +1,4 @@
+// SC='story&lang=tw' node tests/solo-0180.cjs first300 41
 // node tests/solo-0180.cjs cover290    or    SLOW=1 BREW=1 node tests/solo-0180.cjs welcome290 41
 // node tests/solo-0180.cjs scene200 41 (or world200, shop200, service200, quiet200, runner210, chef210, jobs200, hold210)
 // Real game + camera + pointer handlers; the DOM, audio and renderer are stubs.
@@ -23,7 +24,7 @@ let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.he
 const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key=()=>node('go180').dataset.step,press=()=>first210()
 let clock=1000;performance.now=()=>clock
 const opening290=mode110==='welcome290',slow290=opening290&&!!process.env.SLOW;
-const scene200=['welcome290','scene200','world200','expire220','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
+const scene200=['first300','welcome290','scene200','world200','expire220','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
 function noRush201(){
  const rand=Math.random;
@@ -506,6 +507,23 @@ if(scene200){
   }
   doJob(3);doJob(4);doJob(5);wait(()=>!F.job);
   ok.equal(R[2].sold,1);ok(cash()>before);
+  if(mode110==='first300'){
+    tick(3);
+    const card=node('learn220'),balance=cash(),s=R[4],price=s.openCost;
+    ok.equal(D('school110.level()'),4);ok(D('noodle300()'));ok(!card.hidden);ok.equal(card.dataset.path,'open');
+    ok(card.textContent.includes('$'+Math.ceil(price-balance)));
+    console.log('fourth',D('MKLanguage300.mode'),balance,D("mkText300(de('learn220').textContent)"));
+    card.onclick();ok(node('upgradePanel').classList.contains('show'));ok.equal(D('vt'),'stations');
+    ok.equal(D('mkPart'),1);ok.equal(D('mkStationRows().match(/data-uprow="(\\d+)"/)[1]'),'4');
+    ok(!D("Js('evo:4')"));ok.equal(cash(),balance);ok(!s.unlocked);
+    W.owner110.muted=true;ok(!D('noodle300()'));W.owner110.muted=false;
+    D('q=1000');D("openingHint300(de('learn220'))");ok(!card.textContent.includes('仲差'));
+    ok(D("Js('evo:4')"));ok(s.unlocked);ok.equal(cash(),1000-price);ok(!D('noodle300()'));
+    W.owner110.credit=740;D("openingHint300(de('learn220'))");ok(card.textContent.includes('Lv.10'));
+    W.owner110.credit=960;ok.equal(D('notice220()[0]'),65);
+    console.log('PASS first300');process.exit(0)
+  }
+
   restore();ok.deepEqual(open200(),[0,2]);ok(W.lesson.gift200);
  }
 
