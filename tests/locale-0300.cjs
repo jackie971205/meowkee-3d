@@ -21,6 +21,8 @@ const variants=[
 ];
 for(const [langs,mode] of variants)ok.equal(setup(langs).api.mode,mode,langs.join(','));
 const trad=setup(['zh-CN'],'','tw'),simp=setup(['zh-TW'],'?lang=cn','hk'),fallback=setup(['zh-CN'],'?lang=bogus',null,true);
+ok.equal(setup(['en-US'],'','cn').pick.options[0].textContent,'跟随系统 · 香港廣東話');
+ok.equal(trad.pick.options[0].textContent,'跟隨系統 · 简体中文');
 ok.equal(trad.lang,'zh-Hant');ok.equal(simp.lang,'zh-Hans');ok.equal(fallback.api.mode,'cn');
 const a={href:'https://example.org/game/?play=story&school=solo&v=0300'};
 simp.api.links({querySelectorAll:()=>[a]});ok.equal(new URL(a.href).searchParams.get('lang'),'cn');
