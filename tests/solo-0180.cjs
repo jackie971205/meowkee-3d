@@ -1,3 +1,4 @@
+// node tests/solo-0180.cjs cover290    or    SLOW=1 BREW=1 node tests/solo-0180.cjs welcome290 41
 // node tests/solo-0180.cjs scene200 41 (or world200, shop200, service200, quiet200, runner210, chef210, jobs200, hold210)
 // Real game + camera + pointer handlers; the DOM, audio and renderer are stubs.
 const mode110=process.argv[2]||'guide'
@@ -21,7 +22,8 @@ let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let 
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
 const F=D('floor170'),B=D('boss140'),jobs=D('In'),xs=D('Xs'),cash=()=>D('q'),key=()=>node('go180').dataset.step,press=()=>first210()
 let clock=1000;performance.now=()=>clock
-const scene200=['scene200','world200','expire220','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
+const opening290=mode110==='welcome290',slow290=opening290&&!!process.env.SLOW;
+const scene200=['welcome290','scene200','world200','expire220','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
 function noRush201(){
  const rand=Math.random;
@@ -138,6 +140,13 @@ function restore(){
 }
 function freeze(k){
  wait(()=>key()===k);const snap=counts(),bal=cash();
+ if(opening290){
+  ok(!node('card290').hidden);ok.equal(node('card290').dataset.count,'0');
+  if(['lead','3','5'].includes(k)){
+   tick(2);ok(!node('demo290').hidden,k+' gesture');
+   ok.equal(node('demo290').dataset.act,k==='5'?'wipe':k)
+  }
+ }
  if(strict){
   for(let i=0;i<6;i++)if(!(k==='lead'&&i===0)&&k!==String(i))ok(!F.add(i),'skipped '+k+' to '+i);
   tick(1030);
@@ -162,6 +171,42 @@ function playCup(){
 let paidBursts=0;
 const attach=node('work170').append;
 node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin210')paidBursts++;attach(...nodes)};
+if(mode110==='cover290'){
+ const m=D('MK100'),paths=D('Paths270');
+ const check=(x,y)=>ok(Math.abs(x-y)<.00001,x+' vs '+y);
+ const fresh=rank=>({v:[0,rank,0],bank:0,credit:0,auto:false,cool:0,fire:0,slots:[null,null,null]});
+ for(let i=0;i<=5;i++){
+  const z=fresh(i);m.tick(z,630);const b=630*12;
+  const held=JSON.stringify(z),q=m.rest(z,b,28800);
+  ok.equal(held,JSON.stringify(z));check(q.seconds,630*m.refills[i]*(.02+m.extra[i]));
+  ok(m.check(z));check(m.rest(z,b,59,true).seconds,0);ok.equal(JSON.stringify(z),held);
+  const a=m.rest(z,b,3600,true),c=m.rest(z,a.balance,25200,true);
+  check(a.seconds+c.seconds,q.seconds);check(m.rest(z,c.balance,28800,true).seconds,0);
+  const max=fresh(i);m.tick(max,86400);
+  const full=m.rest(max,14400,28800);check(full.seconds,m.capHours[i]*3600*(.02+m.extra[i]));
+  ok(full.seconds<=2.026*14400*.02)
+ }
+ // All 65 legal allocations, including split skill nodes.
+ let count=0;
+ for(let i=0;i<=3;i++)for(let j=0;j<=3;j++)for(let k=0;k<=3;k++)for(let star=0;star<=1;star++){
+  const grid=[[0,0,0,0],[i,j,k,star],[0,0,0,0]];
+  if(star&&i+j+k!==9)continue;
+  const z={...fresh(0),grid270:grid,v:paths.tiers(grid)};m.tick(z,630);
+  const normal=m.rest(z,7560,28800);
+  ok(normal.seconds>=151.2-1e-7&&normal.seconds<=238.14+1e-7);
+  z.v=[0,5,0];z.grid270=[[0,0,0,0],[3,3,3,1],[0,0,0,0]];
+  check(m.rest(z,7560,28800).seconds,normal.seconds);count++
+ }
+ ok.equal(count,65);
+ const legacy={...fresh(5),bank:36000,credit:36000*.044};
+ ok(m.check(legacy));m.tick(legacy,1);check(legacy.bank,36000);
+ check(m.rest(legacy,14400,28800,true).seconds,21600*.027);
+ check(legacy.bank,14400);ok(m.check(legacy));
+ check(m.rest(legacy,0,28800,true).seconds,14400*.027);
+ check(legacy.bank,0);check(legacy.credit,0);
+ console.log('passed allowance, 65 grids, preview, split returns, old 10h, no duplicate');process.exit(0)
+}
+
 fit200();if(scene200){ok.equal(D('dt'),0);noRush201()}
 if(mode110==='save260'){
  const save=D("sampleStory125()");
@@ -333,7 +378,25 @@ if(scene200){
  ok(!D('Pi(re[2])'));ok.deepEqual(open200(),[0]);ok.equal(first,cash());
  ok.equal((D('mkStationRows()').match(/data-uprow/g)||[]).length,14);
  function teaRound(){
-  doJob(0);doJob('lead');doJob(1);doJob(2);
+  const n=D('rounds220()');
+  doJob(0);
+  if(slow290){
+   wait(()=>F.job?.step==='answer180');tick(230);ok.equal(F.job?.step,'answer180');ok.equal(W.door.length,1)
+  }
+  doJob('lead');doJob(1);
+  if(opening290){
+   wait(()=>!spot.hidden&&spot.dataset.task==='2');
+   ok(!drink.hidden&&drink.offer.type==='order');
+   ok.equal(node('card290').dataset.count,String(n));
+   ok(!node('learn220').hidden);
+   ok.match(node('learn220').textContent,n===1?/連撳/:/你揀/);
+   if(n===2&&process.env.BREW){
+    hit(drink);wait(()=>H.brewing());
+    if(slow290){tick(480);ok(H.brewing(),'opening brew expired')}
+    playCup();doJob(3);doJob(4);doJob(5);wait(()=>!F.job);return
+   }
+  }
+  doJob(2);
   wait(()=>F.job?.step==='cook');
   for(let i=0;i<48&&F.job;i++){if(F.job.step==='cook')F.tap();tick(2)}
   doJob(3);doJob(4);doJob(5);wait(()=>!F.job)
@@ -341,6 +404,11 @@ if(scene200){
  teaRound();ok.equal(D('rounds220()'),2);ok.deepEqual(open200(),[0]);
  if(world200){restore();ok(D('first220()'));ok.equal(D('rounds220()'),2)}
  teaRound();ok.equal(D('rounds220()'),3);tick(8);
+ if(opening290){
+  ok.equal(W.door.length,0);ok.equal(node('card290').dataset.count,'3');
+  ok(node('tea200').hidden);ok(!node('learn220').disabled);ok.match(node('learn220').textContent,/檔口/);
+  ok.equal(D('wr()'),0);ok(!D('crew70.team().length'))
+ }
  ok.equal(R[0].sold,3);ok(!node('learn220').hidden);ok.deepEqual(open200(),[0]);
  const before=cash();
  ok(!D("Js('bun260')"));ok(node('upgrade').classList.contains('bunGuide260'));
@@ -384,6 +452,10 @@ if(scene200){
   doJob(0);doJob('lead');doJob(1);
   wait(()=>!spot.hidden&&spot.job.k===2);
   const plate=spot.job.j;ok.equal(plate.station.idx,2);
+  if(opening290){
+   ok(node('card290').hidden);ok(node('demo290').hidden);ok.match(node('learn220').textContent,/夾牛油/);
+   if(process.env.SC?.includes('school=solo'))ok(!Object.keys(store).some(k=>k.includes('main.story.')));
+  }
   if(mode110==='games220'||mode110==='batch250'){
     const b=node('board220'),game=D('cook220');b.getBoundingClientRect=()=>({left:0,top:0,width:400,height:320});
     wait(()=>!drink.hidden&&drink.offer?.type==='order');if(mode110!=='batch250'){hit(drink);wait(()=>game.active)}
