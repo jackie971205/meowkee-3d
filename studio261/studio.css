@@ -1,0 +1,85 @@
+/* Compact Mong Kok design preview. */
+body .bar .actions :is(#patrolBtn,#manageBtn,#decorBtn,#outfit,#soundBtn,#quality){display:none!important}
+body[data-owner110] .bar .actions,body.onFloor170 .bar .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+body.onFloor170 .bar .actions #size261{background:#ffe1a2;color:#563912}
+body.onFloor170 .bar .actions #skill261{background:#def5e6;color:#146051}
+.bar .actions #team261,.bar .actions #size261,.bar .actions #skill261{line-height:1.26;min-height:43px;white-space:normal}
+#upgradePanel :is(.stall261,.chef261){box-sizing:border-box;padding:12px 13px 8px;border:1px solid #dfd5bd;border-radius:17px;background:#fffefa;box-shadow:0 2px 0 #6747220b;color:#312920;text-align:left}
+#upgradePanel .stall261 .dish261{display:grid;grid-template-columns:50px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 10px;align-items:center}
+#upgradePanel .dish261 .mk-dish{width:50px;height:50px;grid-area:1/1/3/2;margin:0}
+#upgradePanel .title261{grid-area:1/2;display:grid;gap:3px;min-width:0;line-height:1.35}
+.title261 b{font-size:16px;color:#412e22;overflow-wrap:anywhere}
+.title261 span,.reason261,.more261 small{font-size:13px;color:#76583e}
+.act261{grid-area:1/3/3/4;text-align:center}
+#upList .act261 .upBtn{min-width:88px;min-height:54px;padding:6px 8px;font-weight:800;font-size:14px;line-height:1.3;box-shadow:inset 0 -2px #67401d14;max-width:116px}
+#upList .act261 .upBtn small{display:block;font-size:14px;color:inherit}
+.diff261{grid-area:2/2;font-size:14px;font-weight:780;line-height:1.32;color:#09654d}
+.diff261.low261{color:#a64533}
+.diff261 .price261{font-size:12px;color:#695039;font-weight:600}
+.reason261{grid-area:3/2/auto/4;color:#935124}
+.tools261{border-top:1px solid #eae2d2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:4px}
+#upList .tools261 button,#upList .more261>button{background:transparent;color:#77533a;border:0;box-shadow:none;padding:5px 7px;min-height:36px;font-size:13px;font-weight:700}
+#upList .tools261 button.try261,#upList .more261>button{border-radius:10px;background:#eaf4ef;color:#135b46;padding:6px 11px}
+.more261{border-top:1px dashed #e5d8c3;padding-top:7px;margin:6px 0;font-size:13px}
+.more261 small{display:block;font-size:12px;margin:7px 0}
+.change261{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;line-height:1.5;color:#6b5239}
+.change261 b{justify-self:end;color:#245243;text-align:right}
+#mk-team .shift261{background:#175f50;color:white;display:flex;gap:5px;align-items:center;justify-content:space-between;padding:13px;border-radius:14px;font-size:14px}
+#mk-team .shift261 strong{color:#ffdfa1;font-size:15px}
+#mk-team .crew261{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:6px 0 11px;color:#7c573a;padding:0 4px}
+#mk-team .chef261{padding:12px 12px 8px;margin:8px 0}
+#mk-team .who261{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:9px}
+#mk-team .who261 svg{width:46px;height:46px}
+#mk-team .name261{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:16px;color:#422c20}
+#mk-team .who261 small{display:inline-block;font-size:13px;color:#71563f;margin-top:2px}
+#mk-team .who261 strong{font-size:15px;color:#2d5e4e}
+#mk-team .job261{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;color:#6c4c32;background:#ecf5ee;border-radius:10px;padding:7px 10px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.4}
+#mk-team .job261 b{color:#18664c}
+#mk-team .chef261 .mk-act{margin-top:5px}
+#mk-team .chef261 .mk-act small{color:#725539;font-size:13px;line-height:1.45}
+#mk-team .chef261 .mk-act button{min-height:38px;font-size:13px;border-radius:11px}
+#mk-team .chef261 .mk-act button.alt{background:#f1e9d9;color:#644d35}
+#mk-team .chef261 .mk-act button.ready71{background:#e6f2e9;color:#1a6452}
+#planner261{padding:0;border:1px solid #d2c2a5;border-radius:22px;overflow:auto;width:min(95vw,474px);margin:auto;color:#433321;background:#fff9ec;box-shadow:0 18px 100px #1b352955;max-height:94vh;max-height:94dvh;font:600 14px/1.38 system-ui,sans-serif;overscroll-behavior:contain}
+#planner261::backdrop{background:#11261ec4;backdrop-filter:blur(4px)}
+#planner261 .planHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#105d50;color:#fff4db;border-bottom:3px solid #edaf4e;position:sticky;top:0;z-index:1}
+#planner261 .planHead b{display:block;font-size:21px}
+#planner261 button{border:none;box-shadow:none;min-width:0;white-space:normal;border-radius:12px;background:#ede4d1;padding:8px 6px;min-height:40px;color:#583f2e;font:700 14px/1.35 system-ui;cursor:pointer;transition:none;touch-action:manipulation;filter:none}
+#planner261 .planHead button{background:#ffffff24;color:#fff9ed;padding:8px 15px}
+#planner261 .planBody{padding:13px 14px 18px}
+#planner261 .levels,#planner261 .tracks,#planner261 .skillGrid,#planner261 .planFoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center;margin-bottom:11px}
+#planner261 .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#planner261 .levels button{font-size:13px;padding:3px;min-height:36px;border-radius:10px}
+#planner261 .tracks button{font-size:15px}
+#planner261 button.picked,#planner261 button.apply{background:#126753;color:#fff9e9}
+#planner261 small{display:block;font-size:12px;font-weight:600;line-height:1.5}
+#planner261 .skillGrid{gap:9px 7px;margin:12px 0}
+#planner261 .skillGrid strong{font-size:13px;color:#826034}
+#planner261 .skillGrid button{background:white;border:1px solid #dcc9a6;position:relative;box-shadow:0 2px 0 #d9c49d47;font-size:clamp(13px,3.58vw,15px);min-height:54px;padding:5px 1px}
+#planner261 .skillGrid button.wait{background:#f6f1e7;color:#756854;border:1px dashed #d2c1a4}
+#planner261 .skillGrid button.got{background:#dcefe2;color:#175540;border-color:#87bca6}
+#planner261 .skillGrid button.master{grid-column:1/-1;background:#ffedc3;color:#6e411c;border-color:#d9a152;display:flex;gap:14px;align-items:center;justify-content:center;min-height:43px}
+#planner261 .skillGrid button:nth-child(n+7):not(.master):before{content:"";position:absolute;top:-10px;left:50%;height:9px;width:2px;background:#c8b99b}
+#planner261 .skillGrid button.chosen{outline:2px solid #c77717;outline-offset:1px}
+#planner261 .planInfo{border-radius:14px;padding:11px 13px;background:white;border:1px solid #e4d4b6}
+#planner261 .planInfo b{color:#0c674f;font-size:16px}
+#planner261 .planInfo p{margin:4px 0 8px;line-height:1.5;font-size:14px;font-weight:500}
+#planner261 .planInfo button{width:100%}
+#planner261 .planFoot{margin:10px 0 8px;grid-template-columns:1fr 1.8fr}
+#planner261 .planBody>small{font-size:12px;color:#705435}
+#planner261 button:disabled{background:#eae6dc;color:#796f5c;cursor:default}
+@media(max-width:371px){
+ #upgradePanel .stall261 .dish261{grid-template-columns:39px minmax(0,1fr) auto;column-gap:7px}
+ #upgradePanel .dish261 .mk-dish{width:39px;height:39px}
+ #upList .act261 .upBtn{min-width:70px;font-size:13px}
+ #mk-team .who261{grid-template-columns:36px 1fr auto;gap:6px}
+ #mk-team .who261 svg{width:36px;height:36px}
+ #mk-team .who261 strong small{display:block;text-align:right}
+ #planner261 .planBody{padding:10px}
+ #planner261 .planFoot button,#planner261 .tracks button{font-size:13px}
+ #planner261 .skillGrid button{font-size:12px}
+}
+#planner261 .regions{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;background:#f2ecdd;border-radius:13px;align-items:center;padding:7px 9px;margin:0 0 10px;font-size:14px}
+#planner261 .regions button{background:white;color:#11614c;border:1px solid #ded5bb;width:40px;min-height:38px}
+#planner261 .regions button:disabled{opacity:.45}
+#planner261 .regions small{font-size:12px;color:#755237}
