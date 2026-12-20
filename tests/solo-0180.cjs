@@ -5,7 +5,7 @@ const fs=require('fs'),vm=require('vm')
 let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 let nodes={},store={}
 function mock(){let a;const cl=new Set(),props={nodeType:1,width:390,height:844,style:{setProperty(){},removeProperty(){}},dataset:{},classList:{contains:k=>cl.has(k),toggle:(k,v)=>v?cl.add(k):cl.delete(k),add:k=>cl.add(k),remove:k=>cl.delete(k)},children:new Proxy([],{get(o,k){return o[k]??(o[k]=mock())}}),innerHTML:'',innerText:'',textContent:'',value:'',hidden:false,open:false,querySelectorAll:s=>s=='button'?[mock(),mock()]:s=='.mk-meter'?Array.from({length:20},mock):[],querySelector:s=>node(s),measureText:s=>({width:s.length*17}),getBoundingClientRect:()=>({top:0,left:0,right:390,bottom:844,width:390,height:844}),getContext:()=>mock(),cloneNode:mock,remove(){},click(){},then:undefined};a=new Proxy(function(){return a},{get(o,k){if(k===Symbol.toPrimitive)return ()=>0;return k in props?props[k]:a},set(o,k,v){props[k]=v;return true}});return a}
-let node=k=>nodes[k]??=mock(),noop=()=>{},mode=mode110==='hire250'?'story&school=hire':process.env.SC||(mode110==='demo'?'story&school=solo':'story');
+let node=k=>nodes[k]??=mock(),noop=()=>{},mode=mode110==='career260'?'story&school=career&stage=100':mode110==='bun260'?'story&school=bun':mode110==='pace260'?'story&school=walk':mode110==='hire250'?'story&school=hire':process.env.SC||(mode110==='demo'?'story&school=solo':'story');
 Object.assign(globalThis,{window:globalThis,self:globalThis,document:{hidden:false,addEventListener:noop,removeEventListener:noop,body:mock(),head:mock(),documentElement:mock(),getElementById:node,createElement:()=>{let n=mock();n.showModal=()=>n.open=true;n.close=()=>n.open=false;Object.defineProperty;const o=new Proxy(n,{set(a,k,v){if(k==="id")nodes[v]=o;a[k]=v;return true}});return o},createElementNS:mock,querySelectorAll:()=>[],querySelector:s=>s.includes('.show')?null:node(s.replace(/^#/,''))},innerWidth:390,innerHeight:844,devicePixelRatio:1,requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),getComputedStyle:mock,location:new URL('https://localhost/?play='+mode),addEventListener:noop,removeEventListener:noop,Image:class{},ResizeObserver:class{observe(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},setInterval:(fn,ms)=>{if(ms===5000&&String(fn).includes('rushUntil'))globalThis.rushCheck201=fn},setTimeout:noop,mock,node})
 let h=fs.readFileSync('index.html',"utf8").replace(/<script src="\.\/([\w.-]+)"><\/script>/g,(_,p)=>'<script>'+fs.readFileSync(p,'utf8')+'</script>')
 try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4)){
@@ -163,6 +163,95 @@ let paidBursts=0;
 const attach=node('work170').append;
 node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin210')paidBursts++;attach(...nodes)};
 fit200();if(scene200){ok.equal(D('dt'),0);noRush201()}
+if(mode110==='save260'){
+ const save=D("sampleStory125()");
+ save.shops[0].talent100.v=[5,0,0];save.shops[0].talent100.slots[0]=[0,5,0];
+ const code=s=>'MKCHAIN6.'+Buffer.from(MKRules.pack(s)).toString('base64');
+ ok(A.importSaveCode(code(save)).ok);
+ const P=D('crew70'),z=W.owner110;
+ ok.equal(z.keepPoints260,45);ok.equal(z.keptPaths260,3);ok.equal(P.tree100().v[0],5);
+ ok(P.spec100('load',0));ok.equal(P.tree100().v[1],5);
+ ok(P.spec100('ops'));ok.equal(P.tree100().v[2],4);ok(!P.spec100('add',2));
+ ok(W.save());restore();ok.equal(W.owner110.keptPaths260,3);ok.equal(P.tree100().v[2],4);
+ W.owner110.service=Owner110.marks[100];ok(P.spec100('add',2));restore();ok.equal(P.tree100().v[2],5);
+ ok(P.spec100('hand'));ok(P.spec100('pair',1));restore();
+ ok.equal(P.tree100().v[1],5);
+ const before=Owner110.info(W.owner110).xp,now=Date.now();
+ MK100.tick(P.tree100(),1800);W.pause();Date.now=()=>now+480*60000;W.resume();
+ ok(W.finance125>0);ok(Owner110.info(W.owner110).xp>before);
+ ok(W.save());restore();
+ console.log('pass save260');process.exit(0)
+}
+if(mode110==='pace260'){
+ const z=W.owner110,P=D("crew70"),level=()=>Owner110.info(z);
+ z.keepPoints260=0;z.keptPaths260=0;
+ const build=process.env.BUILD||'none';
+ ok(P.spec100(build));
+ console.log('start',level(),P.info100(),P.sold(),status());
+ sim(30);
+ const before=level(),sold=P.sold(),money=cash();
+ const minutes=Number(process.env.MINUTES||10);
+ let taps=0;
+ for(let m=0;m<minutes;m++){
+  if(process.env.TAP)for(let j=0;j<60;j++){sim(1);for(const r of R)if(r.unlocked&&A.tapStation(r)){taps++;break}}
+  else sim(60)
+ }
+ console.log('build',build,'taps',taps);
+ const delta=level().xp-before.xp;
+ console.log('minutes',minutes,'servings',P.sold()-sold,'cash',Math.round(cash()-money),'XP',delta,'50-100 hours',(Owner110.marks[99]-Owner110.marks[49])*minutes/60/delta,'50-101 hours',(Owner110.marks[100]-Owner110.marks[49])*minutes/60/delta);
+ ok(delta>0);process.exit(0)
+}
+if(mode110==='bun260'){
+ ok(D("bunReady260()"));ok.deepEqual(open200(),[0]);ok(node('upgrade').classList.contains('bunGuide260'));
+ node('upgrade').onclick();ok(D("Js('bun260')"));ok.deepEqual(open200(),[0,2]);ok(!D("Js('bun260')"));
+ ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main.')));console.log('pass bun260');process.exit(0)
+}
+if(mode110==='career260'){
+ const P=D('crew70'),z=W.owner110;
+ ok.equal(Owner110.info(z).lv,100);
+ ok(node('biz60').open);ok(node('biz60').innerHTML.includes('stage=101'));
+ ok(node('biz60').innerHTML.includes('可用 29 / 29 點'));
+ D('business60.close()');
+ ok.deepEqual(Career260.ranks,[0,10,18,32,55,101]);
+ ok.deepEqual([9,10,18,32,55,100,101,120].map(Career260.count),[0,1,4,9,18,29,30,45]);
+ console.log('XP', [10,18,32,50,55,100,101,120].map(n=>Owner110.marks[n-1]));
+ ok.equal(P.info100().points,29);R[0].sold=8000;ok.equal(P.info100().points,29);
+ const sheet=()=>Paths121.panel(P,(...a)=>a.join(' '),'skills70',{act:'tree'});
+ ok(sheet().includes('Lv.101'));ok(sheet().includes('29 點'));
+ const keys=['hand','finance','ops'];
+ for(let lv=1;lv<=120;lv++){
+  const owner={...Owner110.fresh(),service:Owner110.marks[lv-1]};
+  ok.equal(Owner110.info(owner).lv,lv);
+  for(const k of [...keys,'mixed']){
+   const v=Career260.preset(owner,k,Career260.points(owner));ok(Career260.accepts(owner,v));
+   ok.equal(v.includes(5),lv>=101&&k!=='mixed')
+  }
+ }
+ for(let i=0;i<3;i++){
+  ok(P.spec100(keys[i]));ok.equal(P.tree100().v[i],4);ok(!P.spec100('add',i));
+ }
+ z.credit=Owner110.marks[100];ok.equal(P.info100().points,30);
+ for(let i=0;i<3;i++){
+  ok(P.spec100(keys[i]));ok.equal(P.tree100().v[i],5);ok.equal(P.free100(),0);
+  ok(P.spec100('save',i));
+ }
+ ok.deepEqual(W.branch260(),{tap:0,wages:5,rest:0});
+ ok(P.spec100('load',0));ok.equal(W.branch260().tap,20);
+ ok(P.spec100('load',1));ok.equal(W.branch260().rest,5);
+ z.credit=Owner110.maxXP;ok(P.spec100('pair',1));ok(P.free100()>=0);
+ ok(!Career260.accepts(z,[0,5,5]));
+ const legacy=Owner110.fresh();delete legacy.keepPoints260;
+ const book={owner110:legacy,shops:[{raw:{stations:[{sold:1050}]},talent100:{v:[0,0,5],slots:[null,null,null]}}]};
+ Career260.migrate(book);ok.equal(Career260.points(legacy),30);
+ ok(Career260.accepts(legacy,[0,0,5]));ok(!Career260.accepts(legacy,[0,5,0]));
+ book.shops[0].raw.stations[0].sold=8800;Career260.migrate(book);ok.equal(Career260.points(legacy),30);
+ const trial=Owner110.fresh();
+ Career260.awardOffline(trial,2);Career260.awardOffline(trial,3);
+ ok.equal(trial.service,1);ok.equal(trial.part260,1);
+ ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main.')));
+ console.log('pass career260');process.exit(0)
+}
+
 if(mode110==='hire250'){
  const a=window.meow.host.staff250,body=()=>node('.mk-list').innerHTML;
  const press=(op)=>{
@@ -197,7 +286,7 @@ if(mode110==='hire250'){
  const P=D('crew70');
  ok(P.spec100('ops'));ok.equal(P.limits().cooks,2);ok.equal(P.limits().floor,1);
  D('tt(80000)');R[0].sold=1050;
- W.owner110.credit=57000;
+ W.owner110.credit=Owner110.marks[100];
  ok(P.spec100('ops'));ok.equal(P.limits().cooks,6);ok.equal(P.limits().floor,5);
  for(const j of [1,3,4,5])R[j].unlocked=true;
  for(const i of [1,2,3,4,5])ok(A.hireChef(R[i],true));
@@ -263,7 +352,14 @@ if(scene200){
  if(world200){restore();ok(D('first220()'));ok.equal(D('rounds220()'),2)}
  teaRound();ok.equal(D('rounds220()'),3);tick(8);
  ok.equal(R[0].sold,3);ok(!node('learn220').hidden);ok.deepEqual(open200(),[0]);
- const before=cash();node('learn220').onclick();tick(4);ok.deepEqual(open200(),[0,2]);ok.equal(before,cash());
+ const before=cash();
+ ok(!D("Js('bun260')"));ok(node('upgrade').classList.contains('bunGuide260'));
+ node('learn220').onclick();tick(2);ok.deepEqual(open200(),[0]);
+ if(world200){restore();ok(D('bunReady260()'))}
+ node('upgrade').onclick();ok(node('upgradePanel').classList.contains('show'));
+ ok(D("mkStationRows().startsWith('<article class=\"mk-prod bunCard260')"));
+ ok(D("Js('bun260')"));ok(!D("Js('bun260')"));tick(4);ok.deepEqual(open200(),[0,2]);ok.equal(before,cash());
+ ok(!node('upgradePanel').classList.contains('show'));
  console.log('three cups',before,clock/1000,D('school110.level()'));
  if(mode110==='staff220'){
   ok(!A.hireChef(R[0],true));A.upgradeAction('hire');ok.equal(D('wr()'),0);ok.equal(cash(),before);
@@ -308,7 +404,7 @@ if(scene200){
     }
     if(mode110==='batch250'){
      // Duplicate only the tickets in this ticket fixture. Complete one real bun minigame.
-     W.owner110.credit=57000;R[0].sold=1050;
+     W.owner110.credit=Owner110.marks[100];R[0].sold=1050;
      const same=()=>({...plate,snap:undefined});
      const price=plate.station.price;
      const mismatch={...same(),snap:{menu:price+5,crew70:'waiting',progress:0}};
@@ -372,7 +468,7 @@ if(['quiet200','service200','jobs200','chef210','runner210'].includes(mode110)){
    ok(n<=1);if(n)ok(!xs.some(g=>g.state!=='leave'))
   }
   if(idle)continue;
-  if(D('first220()&&rounds220()===3'))D('claim220()');
+  if(D('bunReady260()')){node('upgrade').onclick();ok(D("Js('bun260')"))}
   if(i%1000===0)console.log(i/10,D('school110.level()'),counts(),cash(),F.job?.step,node('call200').dataset.task,D('[crew70.team().length,wr()]'));
   if((auto||mode110==='chef210')&&D('school110.level()>=minStaff220()')&&!D('crew70.team().length')&&!F.job&&cash()>230){A.hireChef(R[0],true)}
   if((auto||mode110==='runner210')&&D('school110.level()>=minStaff220()')&&cash()>D('zo()')&&!D('$e.length')&&!F.job){A.upgradeAction('hire')}
@@ -393,9 +489,9 @@ if(['quiet200','service200','jobs200','chef210','runner210'].includes(mode110)){
  else ok(cash()>first)
  if(auto){
   ok(!D('need180()'));const net=()=>cash()-D('(v.accrued3||0)+(v.chefDebt||0)');
-  const old=net(),qty=D('crew70.sold()'),done=F.stats.done.slice();
+  const beforeXP=Owner110.info(W.owner110).xp,old=net(),qty=D('crew70.sold()'),done=F.stats.done.slice();
   tick(1800);ok(net()>old);ok.deepEqual(F.stats.done,done);
-  console.log('staff only 180s after hire net',+(net()-old).toFixed(2),'portions',D('crew70.sold()')-qty)
+  console.log('XP gained',Owner110.info(W.owner110).xp-beforeXP,'staff only 180s after hire net',+(net()-old).toFixed(2),'portions',D('crew70.sold()')-qty)
  }
 }
 

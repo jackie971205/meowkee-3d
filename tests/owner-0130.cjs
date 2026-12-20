@@ -105,7 +105,7 @@ if(['arc','long'].includes(mode110)){
  };
  const open=()=>L.route(10),select=k=>{go('pair:'+k);go('okpair:'+k);go('tree');go('arc:'+k)};
  const save=()=>{ok(W.save());return A.exportSaveCode()},load=c=>ok(A.importSaveCode(c).ok);
- ok.equal(L.level(),50);ok(!M.begin(P,0));ok(!M.begin(P,2));ok(!M.begin(P,1));
+ ok.equal(L.level(),120);ok(!M.begin(P,0));ok(!M.begin(P,2));ok(!M.begin(P,1));
  if(mode110==='arc'){
   select(2);ok(b.innerHTML.includes('八枱快線'));
   D("business60.show('owner66')");
@@ -191,7 +191,7 @@ else if(mode110==='mastery'){
    ok(b.open&&b.innerHTML.includes('data-route="path121:'+k+'"'),k+' missing from '+b.innerHTML.replace(/<[^>]+>/g,' ').slice(0,220));
    b.onclick({target:{closest:()=>({dataset:{route:'path121:'+k}})}})
  };
- ok.equal(L.level(),50);ok.equal(P.info100().points,45);ok.equal(P.free100(),45);
+ ok.equal(L.level(),120);ok.equal(P.info100().points,45);ok.equal(P.free100(),45);
  ok(b.open&&b.innerHTML.includes('滿級試玩'));
  const snap=()=>JSON.stringify(P.tree100()),before=snap();
  for(const [,budget] of MK100.milestones)for(const id of [0,1,2]){
@@ -248,10 +248,10 @@ else if(mode110==='mastery'){
  const clock=Date.now();Date.now=()=>clock;
  MK100.tick(P.tree100(),1800);ok(MK124.book(P,2));W.pause();Date.now=()=>clock+480*60000;W.resume();ok(W.save());
  ok(W.finance125>0&&W.finance125<=Math.round(100*W.summary().lastAway));ok(shop().masters124.receipt.bonus>0);
- L.route(10);ok(b.innerHTML.includes('上次離線 · 財團多收'));
+ L.route(10);ok(b.innerHTML.includes('上次離線 · 額外收入'));
  ok(Object.keys(store).some(k=>k.startsWith('mk.125.mastery.')));
  ok(!Object.keys(store).some(k=>/^mk\.(60\.main|121\.skills|110\.practice)\./.test(k)));
- console.log('Independent Lv50, preview parity, settled cents, switch under load, save, finance',saved,supply,hand,W.finance125);
+ console.log('Independent Lv120, preview parity, settled cents, switch under load, save, finance',saved,supply,hand,W.finance125);
 }
 
 else if(mode110==='special'){
@@ -468,18 +468,21 @@ else if(['gesture','drag','offset','abort','miss','timeout','touch','statement',
 
 else if(mode110==='sample'){
  const b=node('biz60'),L=D('school110'),p=D('crew70'),go=k=>b.onclick({target:{closest:()=>({dataset:{route:'path121:'+k}})}});
- ok.equal(L.level(),10);ok.equal(p.info100().points,12);ok.equal(p.free100(),12);
+ ok.equal(L.level(),41);ok.equal(p.info100().points,12);ok.equal(p.free100(),12);
  ok(b.open&&b.innerHTML.includes('技能試玩')&&b.innerHTML.includes('今日想點樣打理間舖'));
  go('pick:0');go('okpick:0');go('try:0');ok(!b.open);ok(p.skill(1)>=2);
  const at=D('nn'),sold=p.sold();let doubles=0;
+ const floor=D('floor170'),pairs=new Set();
+
  for(let n=0;n<1200;n++){
   sim(.25);const orders=H.ready(),j=orders.find(a=>orders.some(b=>a!==b&&b.cust===a.cust));
-  if(j){const result=H.send(j,j.cust);if(result?.double)doubles++}
+  if(floor.job?.jobs?.length===2&&floor.job.k===3)pairs.add(floor.job);
+  if(j&&!floor.job){const result=H.send(j,j.cust);if(result?.double)doubles++}
  }
- ok(D('nn')>at);ok(p.sold()>sold);ok(doubles>0);ok(W.save());
+ ok(D('nn')>at);ok(p.sold()>sold);doubles+=[...pairs].filter(a=>a.jobs.every(x=>x.pickedAt!=null)).length;ok(doubles>0);ok(W.save());
  const keys=Object.keys(store);ok(keys.some(k=>k.startsWith('mk.121.skills.')));
  ok(!keys.some(k=>/mk\.60\.main\.story\.|mk\.110\.practice\./.test(k)));
- console.log('Independent skill trial from Lv.10, 300s',p.sold()-sold,'served,',doubles,'double deliveries');
+ console.log('Independent skill trial from Lv.41, 300s',p.sold()-sold,'served,',doubles,'double deliveries');
 }
 
 else if(mode110==='skills'){
@@ -493,13 +496,14 @@ else if(mode110==='skills'){
   d.onclick({target:{closest:()=>({dataset:{school:k}})}})
  };
  const val=()=>P.tree100(),eq=a=>ok.deepEqual(val().v,a),snap=()=>JSON.stringify(val());
- node('mk-skip').onclick();sim(3);
+ node('mk-skip').onclick();Object.assign(W.lesson,{solo180:3,done:true,paid:true,rounds220:3,gift200:true});sim(3);
  const cash=D('q'),z=D('Rn.group.userData');
  ok(!L.allow(10));ok(!P.spec100('hand'));L.home();so('r121');ok(d.innerHTML.includes('茶記新丁'));
  so('r121peek10');ok(d.innerHTML.includes('香江茶王'));ok(!d.innerHTML.includes('data-school="r121wear10"'));
  so('r121wear10',true);ok.equal(W.owner110.style121,undefined);so('close');
  W.owner110.credit=Owner110.marks[9];R[0].sold=190;L.paint();ok.equal(z.title121,'街坊老闆');
- const fresh=A.exportSaveCode();
+ const fresh=A.exportSaveCode();ok.equal(P.info100().points,1);
+ W.owner110.credit=Owner110.marks[40];
  L.home();so('practice10');ok(B.innerHTML.includes('今日想點樣打理間舖'));
  ok.equal((B.innerHTML.match(/class="choice121"/g)||[]).length,3);
  const init=snap();
@@ -513,9 +517,9 @@ else if(mode110==='skills'){
  go('suggest');go('pick:1');ok(B.innerHTML.includes('down121'));go('okpick:1');go('try:1');ok(node('mk-chain').open);node('mk-chain').close();
  L.route(10);go('slots');go('write:1');go('slot:0');eq([0,3,0]);go('okslot:0');eq([3,0,1]);
  go('suggest');go('pick:2');go('okpick:2');go('try:2');ok(node('mk-chain').open);node('mk-chain').close();
- L.route(10);R[0].sold=1500;go('suggest');go('pick:3');go('okpick:3');go('tree');
- eq([3,3,3]);ok.equal(P.free100(),6);ok.equal(H.unspent(),0);ok(B.innerHTML.includes('再送 700 份就夠點'));
- R[0].sold=2200;ok.equal(H.unspent(),9);go('slots');go('write:2');go('tree');
+ L.route(10);W.owner110.credit=Owner110.marks[106];R[0].sold=1500;go('suggest');go('pick:3');go('okpick:3');go('tree');
+ eq([3,3,3]);ok.equal(P.free100(),6);ok.equal(H.unspent(),0);ok(B.innerHTML.includes('Lv.109'));
+ W.owner110.credit=Owner110.marks[110];R[0].sold=2200;ok.equal(H.unspent(),9);go('slots');go('write:2');go('tree');
  MK100.tick(val(),17);const balance=val().bank,credit=val().credit,slots=JSON.stringify(val().slots);
  ok(balance>0&&credit>0);use('sheet70:reset70');eq([3,3,3]);use('reset70');eq([0,0,0]);ok.equal(val().bank,balance);ok.equal(val().credit,credit);
  go('suggest');go('pick:0');go('okpick:0');go('tree');use('fire100');ok.equal(val().fire,30);
