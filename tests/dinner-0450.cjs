@@ -1,0 +1,31 @@
+// SC='story&school=profit' node tests/solo-0180.cjs dinner450 41
+module.exports=({D,R,A,ok,node,store,cash,W})=>{
+ const dialog=node('studio440'),view=node('equipment440'),C=D('crew70'),s=W.here522();
+ console.log('trial',D('school110.level()'),C.team().length,D('$e.length'),s.kitchen440?.size,D('available440()'),D('summary450?.()'),cash());
+ ok(D('demo450&&mapDemo130&&trial110&&available440()'));ok.equal(W.current,0);
+ ok.equal(cash(),7500);ok.equal(C.team().length,1);ok.equal(D('$e.length'),3);
+ ok.equal(s.kitchen440.size,14);ok.equal(R.filter(W.onSale).length,8);
+ const open=()=>{node('shop440').onclick();ok(dialog.open);return view.innerHTML};
+ dialog.showModal=()=>dialog.open=true;dialog.close=()=>dialog.open=false;
+ const act=k440=>dialog.onclick({target:{closest:()=>({dataset:{k440}})}});
+ ok(open().includes('融合 8 部'));ok(view.innerHTML.includes('廚師估時'));
+ console.log('initial',view.innerHTML.replace(/<[^>]*>/g,' ').slice(0,300));
+ ok(R.every(t=>!t.fused441));act('bulk');
+ ok(view.innerHTML.includes('已融合'));ok.equal(cash(),7500);
+ ok(R.every(t=>!t.fused441));act('undo');ok(view.innerHTML.includes('融合 8 部'));
+ if(!process.env.NO_AUX)act('bulk');
+ act('apply');ok(!dialog.open);ok.equal(cash(),7500);
+ ok.equal(R.filter(t=>t.fused441).length,process.env.NO_AUX?0:8);
+ const before=s.activeSales; A.advance(120);
+ const desc=D('summary450()');console.log('after 120s',desc,cash(),s.activeSales-before);
+ ok(s.activeSales>before);ok(desc.includes('已收款')&&!desc.includes('NaN'));ok(open().includes(desc));
+ act('up');ok(view.innerHTML.includes('每份保養'));ok(view.innerHTML.includes('每份預計餘額'));
+ ok(desc.includes('$'+Math.round(cash()-7500).toLocaleString('en-US')));
+ ok(!view.innerHTML.includes('煮到 40%'));
+ act('undo');
+ const which=R.find(t=>W.onSale(t)&&!['茶水','烘焙'].includes(D('mkFoodType(re['+t.idx+'])')));
+ act('p'+s.kitchen440.slots[which.idx]);
+ ok(view.innerHTML.includes('煮到 40%'));act('up');ok(view.innerHTML.includes('煮到 40%'));
+ act('undo');act('apply');ok(W.save());ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main')));
+ console.log('PASS dinner450');
+};
