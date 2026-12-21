@@ -7,6 +7,8 @@ const fs=require('node:fs'),vm=require('node:vm'),ok=require('node:assert/strict
 const page=fs.readFileSync('index.html','utf8');
 const file=page.match(/src="\.\/(restaurant-[^"]+\.js|game\.js)"/)[1];
 const js=fs.readFileSync(file,'utf8');
+const rules=fs.readFileSync(page.match(/src="\.\/(dispatch-[^"]+\.js|rules\.js)"/)[1],'utf8');
+const Marks311=vm.runInNewContext(rules.slice(rules.indexOf('const Marks311='),rules.indexOf('function createTea67'))+'\nMarks311');
 const code=js.slice(js.indexOf('function mkCraft230(api){'),js.indexOf('// New career rules')).replace('return {open,close,check,get active()', 'return {get data(){return {s,b,phase,t,review}},open,close,check,get active()');
 ok(code.includes('get data()'));
 let count=0,stars=0,partial=0,voided=0,tries=0;
@@ -18,7 +20,7 @@ for(const [index,width] of [284,356,438].entries()){
  const doc={addEventListener(name,fn){this[name]=fn},hidden:false},nodes={};
  const get=k=>nodes[k]??={dataset:{},innerHTML:'',setPointerCapture(){},showModal(){ok(!this.open);this.open=true},close(){this.open=false},getBoundingClientRect(){return{left:13,top:84,width,height:width*.8}}};
  const math=Object.create(Math);math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
- const game=vm.runInNewContext('('+code.trim()+')',{Math:math,document:doc,requestAnimationFrame(cb){frames.set(++id,cb);return id},cancelAnimationFrame(key){frames.delete(key)}})({
+ const game=vm.runInNewContext('('+code.trim()+')',{bun330:()=>false,mkText300:v=>v,Marks311,Math:math,document:doc,requestAnimationFrame(cb){frames.set(++id,cb);return id},cancelAnimationFrame(key){frames.delete(key)}})({
   get,now:()=>timer,lab:true,icon:()=>'',valid:j=>live&&!j.paid,chime(hit){chimes++;if(!hit)loss++},
   serve(j,grade){ok(!j.paid);j.paid=true;paid.push(grade)}
  });
@@ -54,8 +56,9 @@ for(const [index,width] of [284,356,438].entries()){
   for(const m of z.matchAll(/(?:url\(#|href="#)(mk23[0-9A-Za-z]+)/g))ok(z.includes(`id="${m[1]}"`),m[1]);
   if(art&&write)images.push([`${String(idx).padStart(2,'0')}-${key}`,z])
  }
- function play(bad=false){
-  const {s}=state(),phase=(k)=>{at(k);tick(125);shot(k)};
+ function play(bad=false,late=false){
+  if(!bad&&!late)tick(26500);
+  const {s}=state(),phase=(k)=>{at(k);if(k===1&&late)tick(26500);tick(125);shot(k)};
   phase(0);
   switch(idx){
    case 1:hold(bad?2070:s.coffee*2250);phase(1);
@@ -102,10 +105,26 @@ for(const [index,width] of [284,356,438].entries()){
   }
   tick(145);at(3);ok.equal(s.stars.length,3);ok(state().review);
   const grade=s.grade;
-  if(bad){ok(grade<3,'expected imperfect '+idx);partial++}
+  if(late){ok.equal(grade,2);ok(s.reason.includes("超時"))}else if(bad){ok(grade<3,'expected imperfect '+idx);partial++}
   else{ok.equal(grade,3,`${idx} ${s.advice.join(',')}`);stars++}
   if(game.active)shot(3);
   count++
+ }
+ if(process.env.BUN340){
+  ok(game.open({station:{idx:2},practice200:true}));
+  tap(114,174);tick(29200);tap(114,174);tap(280,175);at(0);tap(125,181);at(1);
+  tap(325-state().s.thick,174);at(2);drag([98,265],[216,168]);at(3);
+  ok.equal(state().s.grade,3);console.log('PASS alternating taps',width);game.close();
+  ok.equal(Marks311.grade(2,[true,true,true],35,true).stars,3);
+  ok.equal(Marks311.grade(2,[true,false,true],35,true).stars,2);
+  for(const [delay,x,y,end] of [[0,0,175,216],[15200,0,175,216],[0,16,175,216],[0,0,225,216],[0,0,175,265],[23000,0,175,216],[0,23,175,216]]){
+   ok(game.open({station:{idx:2},practice200:true}));
+   drag([98,y],[255,y],[134,y],[245,y]);at(1);tick(delay);
+   const cut=325-state().s.thick+x;drag([240,171],[cut,171]);at(2);
+   drag([98,265],[end,168]);at(3);
+   const r=state().s;ok.equal(r.grade,delay>22000||x>20?2:3);console.log(width,delay,x,y,end,r.grade,r.reason);game.close()
+  }
+  continue
  }
  for(idx of dishes){
   const practice={station:{idx},practice200:true},start=paid.length;
@@ -114,7 +133,7 @@ for(const [index,width] of [284,356,438].entries()){
   game.close();ok(!tab.open);ok.equal(frames.size,0);
   ok(game.open(practice));write=index===1;play();write=false;ok.equal(paid.length,start);ok(!get('again230').hidden);
   const retry=get('again230').onclick;retry();tries++;at(0);play(true);ok.equal(paid.length,start);
-  get('quit220').onclick();tick(100);ok(!game.active);ok(!tab.open);
+  retry();play(false,true);get('quit220').onclick();tick(100);ok(!game.active);ok(!tab.open);
   ok(game.open({station:{idx}}));live=false;game.check();ok(!game.active);voided++;live=true;
   ok(game.open({station:{idx}}));play();up(200,150);ok(!game.active);ok(!tab.open);ok.equal(paid.length,start+1);ok.equal(paid.at(-1),3);
  }

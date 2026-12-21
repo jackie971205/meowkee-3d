@@ -8,6 +8,8 @@
 // node tests/economy-0270.cjs prices 41 top idle 60 ops
 // TYPE=ship node tests/economy-0270.cjs branch 41 top idle 60 ops
 // node tests/economy-0270.cjs protection 41 mid idle 60 none
+// node tests/economy-0270.cjs paths311 41 late tea 1500 hand
+// Compare fixed staffing at Lv.31 or 120. One in-game day, then a real pause/resume with an 8h clock advance.
 const mode110=process.argv[2]||'guide'
 const fs=require('fs'),vm=require('vm')
 let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
@@ -20,6 +22,8 @@ try{for(let [,s] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,4))
 s=s.replace('Mn=new il({antialias:!0,powerPreference:"high-performance"})','Mn=mock()').replace('Er();init3();bootChain();','globalThis.inspectGame=x=>eval(x);Er();init3();bootChain();')
 s=s.replace("const p=pos.set(x,y,z).project(Xt);","const p={x:x/12,y:-z/10,z:0};").replace("const followTags=mkLabels();","const followTags=globalThis.testLabels=mkLabels();").replace("tags.set(g,b);layer.append(b);","tags.set(g,b);globalThis.testTags=tags;layer.append(b);")
 s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventListener('click',chooseSite,true);globalThis.handUI={plates,rings,note,dropSites,tags,chooseSite,outside,reset,active:()=>touch};")
+if(mode110==='paths311')s=s.replace("function mkHostEvent(type,n){","function mkHostEvent(type,n){globalThis.sample311?.(type,n);")
+ .replace("door.splice(i,1);mkHostEvent('left',n);","globalThis.sample311?.('decline',n);door.splice(i,1);mkHostEvent('left',n);");
 vm.runInThisContext(s,{displayErrors:false})}
 let C=meowCompany,A=__proto3d,D=inspectGame,sim=t=>A.advance(t),status=()=>{let w=C.summary();return [w.current,Math.round(w.cash),w.shops.map(s=>[s.closed,s.staff,Math.round(s.receipts),s.servers,s.seats])]}
 let ok=require('node:assert/strict'),W=D("mkWorld"),H=D('hands65'),shop=()=>W.here522(),R=A.stations;
@@ -42,10 +46,18 @@ if(stage==='top'&&process.env.CHAIN_SAVE){
   if(i){s.raw.P.serviceCount=s.raw.serviceCount=1;s.till=30000}
  }
 }
+const compare311=mode110==='paths311',front311=stage==='late'?1:2;
+if(compare311){
+ ok(['late','top'].includes(stage));
+ const home=x.shops[0];
+ Object.assign(home.lesson,{start220:true,gift200:true,rounds220:3,solo180:3,done:true,skip:true,tables310:Math.max(15,home.raw.served),preserve310:false});
+ home.crew70.front=front311;
+ own.legacy=false;
+}
 x.time=Date.now();
 const imp=A.importSaveCode(code(x));ok(imp.ok,imp.why)
 D('business60.close();Vt=false;Dr("overview")')
-own.legacy=false;W.owner110.legacy=false;Object.assign(W.lesson,{start220:true,gift200:true,rounds220:3,solo180:3,done:true,skip:true});
+own.legacy=false;W.owner110.legacy=false;if(!compare311)Object.assign(W.lesson,{start220:true,gift200:true,rounds220:3,solo180:3,done:true,skip:true,tables310:Math.max(15,Cw.sold()),preserve310:true});
 shop().keep250=[0,0];if(stage==='top'&&!process.env.CHAIN_SAVE){Paths270.sync=w=>w.owner110.district270=7;W.owner110.district270=7;}
 ok(D("modern220()"));
 ok(Cw.spec100(build.startsWith('pair')?'pair':build,+build.slice(-1)))
@@ -104,12 +116,37 @@ const bill=W.record;
 W.record=(a,b,g)=>{const c=bill(a,b,g);checks++;clients+=g.party;wait+=g.waitT+(g.finishDelay||0);revenue+=c;return c}
 const bal=()=>D('q-(v.chefDebt||0)-(v.accrued3||0)')-(shop().dueRent||0);
 const xp=()=>Owner110.info(W.owner110).xp
-const step=()=>{ms+=500;sim(.5)}
+let queued=0,peak=0,held=0,readyPeak=0,blocked=0,time311=0;
+const flow={left:0,decline:0,in:0,new:0,oversize:0};
+const step=()=>{
+ ms+=500;sim(.5);
+ if(!compare311||!globalThis.sample311)return;
+ const ready=H.ready(true).length;
+ if(ready)held+=.5;
+ readyPeak=Math.max(readyPeak,ready);
+ peak=Math.max(W.door.length,peak);
+ if(W.door.length){queued+=.5;if(D('mkDoorPlan(mkWorld.door).reason')==='load')blocked+=.5}
+ time311+=.5
+}
 for(let i=0;i<60;i++)step()
 clients=checks=wait=revenue=0;
+if(compare311){
+ ok.equal(D('wr()'),front311);ok.equal(Cw.team().length,2);
+ globalThis.sample311=(type,n)=>{flow[type]+=n}
+}
 const gross=shop().activeSales,base=bal(),sold=Cw.sold(),old=xp(),nt=Cw.team().length,ws=D('$e.length'),initial=W.period,baseR=shop().activeRent
 for(let i=0;i<duration*2;i++){
- if(style==='tea'&&i%10===0&&!H.stocked92(0)){
+ if(style==='assist'){
+  // Use the actual optional service button. The same ticket must not be accepted twice.
+  if(i%2===0){
+   D('boardHint220()');const b=node('learn220');
+   if(!b.hidden&&!b.disabled&&b.dataset.path==='serve'){
+    const click=b.onclick,f=D('floor170');
+    ok(!f.job&&!f.line.length);click();ok(f.job&&f.job.k===3);del++;
+    const ticket=f.job.j;ok(!D('$e').some(w=>w.task===ticket));click();ok.equal(f.job.j,ticket);ok(!f.line.length)
+   }
+  }
+ }else if(style==='tea'&&i+9<duration*2&&i%10===0&&!H.stocked92(0)){
   const j=H.offer92(0),p=j&&H.make(j,'start');
   if(p){
     let t=ms;const mid=a=>(p.zones[a][0]+p.zones[a][1])/2;
@@ -132,10 +169,23 @@ for(let i=0;i<duration*2;i++){
 }
 const net=bal()-base,r=n=>Math.round(n*10)/10,up=xp()-old
 let o={stage,style,build,seed:+process.argv[3],lv:lvl,points:e.points,spent:e.points-e.free,v:e.levels.join(''),nt,ws,initial,end:W.period,duration,taps,del,cups,crafted,net:r(net),per:r(net*60/duration),sales:r(shop().activeSales-gross),rent:r(shop().activeRent-baseR),plates:Cw.sold()-sold,checks,clients,wait:r(wait/checks),xp:up}
+if(compare311){
+ ok.equal(time311,duration);
+ ok(checks>0&&o.plates>0&&Number.isFinite(o.wait));
+ ok.equal(D('wr()'),front311);ok.equal(Cw.team().length,2);
+ if(style==='tea')ok(cups>0);
+ if(['drag','assist'].includes(style))ok(del>0);
+ Object.assign(o,{cash:r(D('q')),queued,peak,held,readyPeak,blocked,flow,patienceLost:flow.left-flow.decline,handSeconds:cups*4.5});
+ globalThis.sample311=null;
+}
 ok(Number.isFinite(net))
 const before=bal(),start=Date.now(),date=Date.now,orig=xp();
 W.pause();o.awayRate=r(W.summary().shops[0].profile.net);let seconds=+(process.env.AWAY||28800)
-Date.now=()=>start+seconds*1000;W.resume();Date.now=date;
+const resumeTime=W.time+seconds*1000;
+Date.now=()=>resumeTime;W.resume();Date.now=date;
+if(compare311){
+ const after=bal();W.resume();ok.equal(bal(),after)
+}
 o.chain=W.summary().shops.map(s=>[s.name,s.staff,s.servers,Math.round(s.profile.net)]);o.away=r(W.summary().lastAway);o.diff=r(bal()-before);o.awayXP=xp()-orig;
 ok(W.save());ok(Number.isFinite(o.away)&&o.away>=0);ok(A.importSaveCode(A.exportSaveCode()).ok);
 console.log(JSON.stringify(o))
