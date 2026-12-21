@@ -227,6 +227,9 @@ function playCup(){
 let paidBursts=0;
 const attach=node('work170').append;
 node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin210')paidBursts++;attach(...nodes)};
+if(mode110==='passive440'){require('./passive-0440.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
+if(mode110==='storage440'){require('./storage-0440.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
+if(mode110==='layout440'){require('./layout-0440.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
 if(mode110==='kitchen430'){require('./kitchen-0430.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs});process.exit(0)}
 if(mode110==='opening330'){
  if(process.env.GUIDE410){
