@@ -17,6 +17,7 @@ s=s.replace("layer.addEventListener('click',chooseSite,true);","layer.addEventLi
 s=s.replace('const wipes210=new Map(), rings210=new Map();','const wipes210=new Map(), rings210=new Map();globalThis.testScene210={wipes:wipes210,rings:rings210};');
 if(['next','run','stall','hold210','floorOnly','away','shop200'].includes(mode110))s=s.replace("l.start220=true;","l.start220=false;");
 s=s.replace("return {open,close,check,get active()", "return {get test(){return s.thick},open,close,check,get active()");
+if(mode110==='opening330')s=s.replace("const credited=mkWorld?.record(i,combo,n)??i;","globalThis.audit430?.(n,nn,i);const credited=mkWorld?.record(i,combo,n)??i;");
 if(mode110==='opening330')s=s.replace(" function collect330(){"," globalThis.testCollect400=collect330; function collect330(){");
 if(mode110==='opening330'||process.env.AUTOSERVICE)s=s.replace("const tickets330=new Map(), controls330=new Map();","const tickets330=globalThis.testRows330=new Map(), controls330=globalThis.testRail330=new Map();");
 if(mode110==='hire250')s=s.replace("d.addEventListener('click',e=>{\n   const b=e.target.closest('[data-op]')","d.addEventListener('click',globalThis.teamClick250=e=>{\n   const b=e.target.closest('[data-op]')");
@@ -226,6 +227,7 @@ function playCup(){
 let paidBursts=0;
 const attach=node('work170').append;
 node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin210')paidBursts++;attach(...nodes)};
+if(mode110==='kitchen430'){require('./kitchen-0430.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs});process.exit(0)}
 if(mode110==='opening330'){
  if(process.env.GUIDE410){
   // Let the regular render loop dispatch tutorials, including native dialogs.

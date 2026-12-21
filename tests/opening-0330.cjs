@@ -1,6 +1,17 @@
 // Run the real shift and pointer handlers with the existing deterministic clock,
 // DOM and renderer substitutes. No imported progress, cash, XP or stage skips.
 module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat210,wipe210,playCup,deliver210,restore,fit200,state})=>{
+ // Tray stops can synchronize three guest payments. Audit each actual
+ // customer and line item, including across the larger tutorial time steps.
+ const paid430=new Set(),ledger430=[];
+ globalThis.audit430=(guest,at,amount)=>{
+  ok(Number.isFinite(amount));ok(!paid430.has(guest),'duplicate bill');
+  paid430.add(guest);
+  if(guest.short220)return;
+  ok.equal(guest.servedCount,guest.items.length);
+  ok.deepEqual(guest.items.map(s=>s.idx).sort(),guest.billItems.map(x=>x.idx).sort());
+  ledger430.push([at,guest.items.length,amount])
+ };
  const guided=!!process.env.GUIDE410;
  const chef=process.env.ROLE==='chef',n=()=>W.lesson.tables310,c=()=>W.lesson.course330;
  const f=D('guide330'),trace=[],gates=[],armed=!!process.env.RELOAD;
@@ -196,7 +207,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   }
   if(!n()){ok(!node('rank350').hidden);ok.match(node('lv350').textContent,/Lv\.1$/);ok.match(node('count330').textContent,/1\/6/);ok.match(node('aim370').textContent,/0\/3/)}
   if(n()===4&&!node('wait350').hidden&&D('timed220()'))timed=true;
-  if(n()!==prev){const delta=n()-prev;ok(delta===1||delta===2&&D('!pay220()&&wr()>0')&&n()>=9,'unexpected receipt count '+delta);prev=n();trace.push([prev,delta,clock(),Math.round(cash()),D('crew70.sold()')]);console.log('paid',trace.at(-1));ok(Number.isFinite(cash()))}
+  if(n()!==prev){const delta=n()-prev;ok(n()===ledger430.length&&(delta===1||delta<=3&&D('!pay220()&&wr()>0')&&n()>=9),'unexpected receipt count '+delta);if(delta>1)console.log('distinct bills',ledger430.slice(prev));prev=n();trace.push([prev,delta,clock(),Math.round(cash()),D('crew70.sold()')]);console.log('paid',trace.at(-1));ok(Number.isFinite(cash()))}
   if(guided&&respond())continue;
   if(f.page){checkGate(f.page);continue}
   if(H.brewing()&&!D('cook220.active')){playCup();continue}
@@ -331,6 +342,6 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  if(!D('trial110')){
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
   ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),4);ok.equal(R[0].level,1)}
- console.log('PASS 0.42',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+ console.log('PASS 0.43',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 

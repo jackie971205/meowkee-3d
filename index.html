@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data:; media-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.42.0</title>
-<link rel="stylesheet" href="./menu-0420-5acf7f41939c.css"><script src="./staff-0420-b59c5783f32c.js"></script><script src="./start-0420-0738c5c98c1e.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
+<title>喵記茶餐廳 3D · 街坊小店 0.43.0</title>
+<link rel="stylesheet" href="./menu-0430-dcd237053522.css"><script src="./staff-0420-b59c5783f32c.js"></script><script src="./start-0420-0738c5c98c1e.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
 <div class="board">
 <div class="hero">
 
@@ -45,7 +45,7 @@
 <div class="select">
 <h2>由旺角開到全香港</h2><p>由三張枱、一杯奶茶開始。</p><label id="language300" translate="no"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><select id="lang300" aria-label="語言">
 <option value="cn" lang="zh-Hans">简体中文</option><option value="tw" lang="zh-Hant">繁體中文</option><option value="hk" lang="zh-HK">香港廣東話</option>
-</select></label><nav id="mk-games"></nav><p id="menu-note">0.42.0　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
+</select></label><nav id="mk-games"></nav><p id="menu-note">0.43.0　·　主線自動儲存喺呢個瀏覽器</p></div></div></section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
 <div id="toast"></div>
@@ -95,7 +95,7 @@
 <div class="spread312"><figure id="art312" aria-hidden="true"></figure>
 <section><div class="voice420"><i id="face420" aria-hidden="true"></i><b id="who312"></b><small id="pos312"></small></div><p id="line312" aria-live="polite"></p>
 <footer><button id="prev312">上一句</button><button id="auto420"></button><button id="next312"></button></footer><div id="choose312"><button id="pick312-0">第一位客人</button><button id="pick312-1">沖茶嘅手</button></div></section></div></dialog>
-<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0420">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
+<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0430">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
 <dialog id="choose310"><header>手作餐品<form method="dialog"><button>返回</button></form></header><section></section></dialog><dialog id="cook220"  aria-labelledby="name220"><header><i id="dish220"></i><div><small id="step220"></small><strong id="name220"></strong></div><button id="quit220">稍後再做</button></header><div id="tabs230" aria-label="製作步驟"></div>
 <div id="board220" aria-describedby="task220 note220"><svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="art230"></g><g id="stage230"></g></svg><span id="feedback230" role="status" hidden></span></div>
 <footer><strong id="result230" hidden></strong><h3 id="task220" aria-live="polite"></h3><div id="note220"></div><button id="action230" hidden></button><button id="again230" hidden>再整一份</button></footer></dialog>
@@ -106,6 +106,7 @@
 <div id="rank350" hidden><button type="button" id="guide370" aria-haspopup="dialog">玩法</button><b id="lv350"></b><progress max="100" id="xp350" aria-label="老闆經驗"></progress><span hidden id="wait350"></span></div><div id="unlock350" role="status" hidden></div>
 <div id="card360" role="button" hidden><b id="base360"></b><span id="extra360"></span><small id="market390"></small><small id="variety360" hidden></small></div>
 <dialog id="brief400" aria-labelledby="headline400"><div id="body400"></div></dialog>
+<dialog id="sheet430" aria-label="工作排程"><header>工作排程<small>已暫停</small><button type="button" id="back430" aria-label="返回餐廳">×</button></header><div id="list430"></div><button type="button" id="resume430">繼續經營　›</button></dialog>
 <dialog id="orders400" aria-label="廚房全部訂單"><header><strong>廚房 · 全部訂單</strong><button type="button" data-out400 aria-label="返回餐廳">×</button></header><div id="book400"></div></dialog>
 <dialog id="hub390" aria-label="旺角店務"><header><strong>我的員工</strong><span></span><button type="button" data-hub="close" aria-label="關閉">×</button></header><div id="inside390"></div></dialog>
 <dialog id="notes370" aria-labelledby="title370">
@@ -140,6 +141,7 @@
   <div id="pass350" hidden></div>
   <div id="rail400" hidden><div id="short400"></div><button type="button" id="more330">全部訂單</button></div>
   <div id="line330" hidden><div id="tray330"></div></div>
+  <button type="button" id="plan430" hidden aria-haspopup="dialog">排程</button>
  </section>
  <div id="rack170">
   <div id="card290" hidden>
@@ -209,8 +211,8 @@
  </div>
 </section>
 <button id="hire270" hidden></button>
-<script src="./dispatch-0420-6b55d82f456d.js"></script>
-<script src="./restaurant-0420-9af35460f34b.js"></script>
+<script src="./dispatch-0430-d506842247f3.js"></script>
+<script src="./restaurant-0430-8e40a8280289.js"></script>
 <script src="./fallback-0130-9808f858693b.js"></script></body><!--
 The MIT License
 
