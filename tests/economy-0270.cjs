@@ -107,9 +107,43 @@ if(mode110==='branch'){
  ok(newRate<=old+.01);ok(A.importSaveCode(A.exportSaveCode()).ok);
  console.log(type,{sold,live,remote:y.till-b.till,forecast:old,newRate});process.exit(0)
 }
+const kitchenRun=mode110==='fusion441'?require('./fusion-economy-0441.cjs')({D,R,W,Cw,ok,shop}):null;
 const e=Cw.info100(),lvl=L.level();
 if(process.env.GRADE)for(const s of R.filter(x=>x.unlocked)){s.hidden=0;s.step=6;s.cycle=+process.env.GRADE;D('Ks')(s)}
 seed=+process.argv[3]
+// Isolate the kitchen from changing guests, bills and floor traffic. Release
+// identical pairs every half second and clear the pass immediately on plating.
+// FIXED441=1 GEAR=2 DISHES=14 MACHINE=all COOKS=1 node tests/economy-0270.cjs fusion441 41 late idle 600 mixed
+if(kitchenRun&&process.env.FIXED441){
+ const line=D('In'),newOrder=D('mkFlow.order'),stepCook=D('(dt)=>{nn+=dt;crew70.kitchen(dt)}');
+ const sent=[],seen=new Set(),durations=[],times=[];
+ line.length=0; // Clear the saved fixture’s four old service tasks before measuring.
+ const pattern=[0,2,4,3,6,7,1,5];
+ let frame=0;
+ for(;frame<12000&&seen.size<96;frame++){
+  if(frame%5===0&&sent.length<96){
+   const station=R[pattern[(frame/5)%8]];
+   ok(W.onSale(station));
+   const cust={terms:{service72:true},items:[station,station],party:2};
+   for(let i=0;i<2;i++){
+    const ticket=newOrder({type:'serve',cust,station});
+    line.push(ticket);sent.push(ticket)
+   }
+  }
+  stepCook(.1);
+  for(let i=line.length-1;i>=0;i--){
+   const j=line[i];if(!j.snap?.cooked)continue;
+   ok(!seen.has(j));seen.add(j);
+   durations.push(j.snap.cookDur);times.push(j.readyAt-j.placed);
+   line.splice(i,1)
+  }
+ }
+ ok.equal(line.length,0);ok.equal(seen.size,96);
+ ok(sent.every(x=>seen.has(x)&&x.snap.menu===x.station.price));
+ const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ console.log(JSON.stringify({...kitchenRun,seed:+process.argv[3],cooks:Cw.team().length,count:seen.size,seconds:frame/10,meanBatch:avg(durations),meanDelay:avg(times),faceValue:sent.reduce((v,t)=>v+t.snap.menu,0)}));
+ process.exit(0)
+}
 let ms=0;performance.now=()=>ms;
 let cups=0,crafted=0,taps=0,del=0,clients=0,checks=0,wait=0,revenue=0
 const bill=W.record;
@@ -168,7 +202,7 @@ for(let i=0;i<duration*2;i++){
  step()
 }
 const net=bal()-base,r=n=>Math.round(n*10)/10,up=xp()-old
-let o={stage,style,build,seed:+process.argv[3],lv:lvl,points:e.points,spent:e.points-e.free,v:e.levels.join(''),nt,ws,initial,end:W.period,duration,taps,del,cups,crafted,net:r(net),per:r(net*60/duration),sales:r(shop().activeSales-gross),rent:r(shop().activeRent-baseR),plates:Cw.sold()-sold,checks,clients,wait:r(wait/checks),xp:up}
+let o={...kitchenRun,stage,style,build,seed:+process.argv[3],lv:lvl,points:e.points,spent:e.points-e.free,v:e.levels.join(''),nt,ws,initial,end:W.period,duration,taps,del,cups,crafted,net:r(net),per:r(net*60/duration),sales:r(shop().activeSales-gross),rent:r(shop().activeRent-baseR),plates:Cw.sold()-sold,checks,clients,wait:r(wait/checks),xp:up}
 if(compare311){
  ok.equal(time311,duration);
  ok(checks>0&&o.plates>0&&Number.isFinite(o.wait));
@@ -188,5 +222,11 @@ if(compare311){
 }
 o.chain=W.summary().shops.map(s=>[s.name,s.staff,s.servers,Math.round(s.profile.net)]);o.away=r(W.summary().lastAway);o.diff=r(bal()-before);o.awayXP=xp()-orig;
 ok(W.save());ok(Number.isFinite(o.away)&&o.away>=0);ok(A.importSaveCode(A.exportSaveCode()).ok);
+if(kitchenRun){
+ ok(checks>0&&Number.isFinite(o.wait));
+ ok.equal(R.filter(s=>s.unlocked).length,kitchenRun.dishCount);
+ ok.equal(R.filter(W.onSale).length,kitchenRun.active);
+ ok.equal(R.filter(s=>s.fused441).length,({all:8,dual:4,first:1})[kitchenRun.mode]||0)
+}
 console.log(JSON.stringify(o))
 }catch(e){console.error(e.stack.split('\n').filter(s=>s.length<500).slice(0,13).join('\n'));process.exitCode=1}
