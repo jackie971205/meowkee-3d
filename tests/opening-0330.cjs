@@ -342,6 +342,6 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  if(!D('trial110')){
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
   ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),4);ok.equal(R[0].level,1)}
- console.log('PASS 0.46.0',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+ console.log('PASS 0.46.1',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 

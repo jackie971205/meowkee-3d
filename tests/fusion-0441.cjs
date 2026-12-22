@@ -13,6 +13,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
   ok.equal(k.slots.filter(Boolean).length,R.filter(s=>s.unlocked).length);
   for(const s of R)if(s.unlocked){
    const i=s.idx;
+   ok.equal(s.kit430.position.x,s.x);ok.equal(s.kit430.name,D('hk240()').appliance461(s.id).name);
    ok.equal(s.x,k.slots[i]*1.30);ok.equal(s.proxy.position.x,s.x);ok.equal(s.passProxy460.position.x,s.x);ok.equal(s.cookX,s.x);
    ok.equal(s.fused441,k.extras[i]===9);
    if(s.fused441){ok(s.extra440&&s.equip>=1);ok.equal(s.auxX440,0);ok(!s.auxKit440?.visible)}

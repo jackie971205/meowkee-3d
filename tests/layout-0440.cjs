@@ -23,7 +23,10 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
  ok.equal(a.x,2.6);ok.equal(a.extra440,true);ok.equal(a.auxX440,1.30);
  ok(quick()<oldQuick);ok(pace()<slow);ok.equal(cap(),4);
  D('mkShowFood();art75.tick()');
- ok(a.auxKit440.visible);ok.equal(a.auxHit440.userData.station,a);
+ ok(a.auxKit440.visible);
+ ok.equal(a.auxKit440.name,'冰室 · teaBoiler');ok.equal(a.auxKit440.position.x,a.auxX440);
+ ok.equal(a.auxKit440.children[0].geometry,a.kit430.children[0].geometry);
+ ok.equal(a.auxHit440.userData.station,a);
  const after=cash(),fast=pace();
  open();act('aux','apply');
  ok.equal(cash(),after);ok.equal(layout().extras[0],8);ok(!a.auxKit440.visible);
