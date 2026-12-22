@@ -18,7 +18,7 @@ module.exports=({D,A,W,node,store,cash,ok})=>{
  };
  ok.equal(limit(),4);ok.equal(D('He'),0);
  ok.equal(D('mkEdge()'),4);ok.equal(D('mkPlot460()'),4);
- for(let i=0;i<=7;i++)ok.equal(D('mkEdge('+i+')'),4+.5*i);
+ for(let i=0;i<=7;i++)ok.equal(D('mkEdge('+i+')'),[4,4.7,5.2,5.9,6.6,7.2,7.5,8][i]);
  ok.equal(D('mkServiceEdge462()'),5.115);clear();
  ok.equal(D('MKSpace460.benchZ'),-8.70);
  ok.equal(D('MKSpace460.gap'),.78);
@@ -28,7 +28,7 @@ module.exports=({D,A,W,node,store,cash,ok})=>{
  ok.match(D('mkIssue')(legacy),/4 張/);
  if(!D('demo450')){
   ok.equal(count(),3);ok.equal(D('mkIssue(mkDecode(mkStarter(0,0,1)).items)'),'');
-  ok.match(D('mkFull462()'),/Lv.15/);
+  ok.match(D('mkFull462()'),/Lv.7/);
   ok(!W.budget('expand','pay',0));
   ok.equal(D('mkReadLayout')(encode(legacy)).ok,false);
   ok.equal(count(),3);ok.equal(limit(),4);
@@ -51,7 +51,7 @@ module.exports=({D,A,W,node,store,cash,ok})=>{
  }
  ok.equal(count(),4);ok.equal(cash(),7500);ok(D('school110.allow(15)'));
  const start=cash(),layout=D('Ko()'),visits=rows();ok(visits.length>0);
- ok.match(D('mkRoomNotice()'),/第 5 張/);
+ ok.match(D('mkRoomNotice()'),/4 → 6 張/);
  editor.open();ok(sheet.open);
  ok.match(el('count').textContent,/4\/4/);ok(!el('grow462').hidden);
  for(const t of ['wood','table','bar','booth','large','long']){
@@ -69,17 +69,17 @@ module.exports=({D,A,W,node,store,cash,ok})=>{
  ok.equal(cash(),start);ok.equal(W.fund().total,800);
  act('add:expand:0');ok.equal(cash(),start-200);ok.equal(limit(),4);ok.equal(D('mkEdge()'),4);
  act('pay:expand:0');ok(!expand.open);ok.equal(cash(),start-800);
- ok.equal(D('He'),1);ok.equal(D('mkEdge()'),4.5);ok.equal(count(),4);ok.equal(limit(),Infinity);
+ ok.equal(D('He'),1);ok.equal(D('mkEdge()'),4.7);ok.equal(count(),4);ok.equal(limit(),6);
  ok(!W.budget('expand','pay',0));ok.equal(cash(),start-800);
- clear();editor.open();ok(el('grow462').hidden);
- click('add-wood');ok.match(el('count').textContent,/5 張/);ok(!el('apply').disabled);
+ clear();editor.open();ok(!el('grow462').hidden);
+ click('add-wood');ok.match(el('count').textContent,/5\/6 張/);ok(!el('apply').disabled);
  ok.match(el('status').textContent,/預覽/);ok.equal(cash(),start-800);ok.equal(count(),4);
- click('undo');ok.match(el('count').textContent,/4 張/);ok.equal(D('Ko()'),layout);
+ click('undo');ok.match(el('count').textContent,/4\/6 張/);ok.equal(D('Ko()'),layout);
  click('add-wood');click('apply');ok(!sheet.open);
  ok.equal(count(),5);ok.equal(cash(),start-920);ok.deepEqual(rows(),visits);
  ok.equal(D('cn.reduce((a,t)=>a+dn[t.type].capacity,0)'),10);clear();
  const paid=cash(),code=A.exportSaveCode();ok(A.importSaveCode(code).ok);
- ok.equal(count(),5);ok.equal(D('He'),1);ok.equal(D('mkEdge()'),4.5);ok.equal(cash(),paid);clear();
+ ok.equal(count(),5);ok.equal(D('He'),1);ok.equal(D('mkEdge()'),4.7);ok.equal(cash(),paid);clear();
  const oldSales=W.here522().activeSales;
  A.advance(120);ok(W.here522().activeSales>oldSales);ok(Number.isFinite(cash()));
  ok(W.save());ok(!Object.keys(store).some(k=>k.startsWith('mk.60.main')));

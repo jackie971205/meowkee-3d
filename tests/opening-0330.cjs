@@ -48,7 +48,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    map.onpointerdown(pt);map.onpointerup(pt);ok(!node('ml-apply').disabled);node('ml-apply').onclick();
    ok.equal(D('cn.length'),4);ok.equal(cash(),prev[0]);
    ok.equal(D('mkLimit462()'),4);ok.equal(D('mkEdge()'),4);
-   ok.match(D('mkFull462()'),/Lv.15/);ok.equal(D('mkBlock77(pn)'),'');
+   ok.match(D('mkFull462()'),/Lv.7/);ok.equal(D('mkBlock77(pn)'),'');
   }
   if(g==='finish'){ok.equal(n(),6);go('finish');ok(c().done);
    ok.equal(cash(),prev[0]+180);ok(!f.step('finish'));ok.equal(cash(),prev[0]+180);
@@ -211,6 +211,18 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   if(n()===4&&!node('wait350').hidden&&D('timed220()'))timed=true;
   if(n()!==prev){const delta=n()-prev;ok(n()===ledger430.length&&(delta===1||delta<=3&&D('!pay220()&&wr()>0')&&n()>=9),'unexpected receipt count '+delta);if(delta>1)console.log('distinct bills',ledger430.slice(prev));prev=n();trace.push([prev,delta,clock(),Math.round(cash()),D('crew70.sold()')]);console.log('paid',trace.at(-1));ok(Number.isFinite(cash()))}
   if(guided&&respond())continue;
+  if(process.env.GROW470&&D('school110.allow(7)&&!He')&&!F.job&&!f.page&&!H.brewing()&&!D('cook220.active')){
+   const prev=cash();
+   ok.equal(D('school110.level()'),7);ok(W.fund().ready);
+   D('mkEditor.open()');node('ml-grow462').onclick();
+   const chain=node('mk-chain');ok(chain.open);
+   chain.onclick({target:{closest:()=>({dataset:{mk:'pay:expand:0'}})}});
+   ok(!chain.open);ok.equal(D('He'),1);ok.equal(cash(),prev-800);
+   D('mkEditor.open()');node('ml-add-wood').onclick();node('ml-add-wood').onclick();
+   ok(!node('ml-apply').disabled,node('ml-status').textContent);
+   node('ml-apply').onclick();ok.equal(D('cn.length'),6);ok.equal(cash(),prev-1040);
+   console.log('EXPAND',n(),prev,cash());continue
+  }
   if(f.page){checkGate(f.page);continue}
   if(H.brewing()&&!D('cook220.active')){playCup();continue}
   if(D('cook220.active')){bun();continue}
@@ -343,7 +355,8 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  }
  if(!D('trial110')){
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
-  ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),4);ok.equal(R[0].level,1)}
- console.log('PASS 0.46.2',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+  ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),process.env.GROW470?6:4);ok.equal(R[0].level,1)}
+ if(process.env.GROW470){ok.equal(D('cn.length'),6);ok.equal(D('mkBlock77(pn)'),'');ok(n()>=50)}
+ console.log('PASS 0.47.0',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 
