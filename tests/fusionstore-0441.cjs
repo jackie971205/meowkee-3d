@@ -15,9 +15,9 @@ module.exports=({D,W,A,ok,cash,store,R})=>{
    const p=k.extras[s.idx],physical=p!==8&&p!==9&&!!p;
    ok.equal(!!s.fused441,p===9);
    ok.equal(!!s.extra440,p===9||physical);
-   ok.equal(s.auxX440,physical?p*1.15:0);
+   ok.equal(s.auxX440,physical?p*1.30:0);
    if(!physical)ok(!s.auxKit440?.visible&&!s.auxMat440?.visible);
-   if(s.unlocked)ok.equal(s.x,k.slots[s.idx]*1.15)
+   if(s.unlocked)ok.equal(s.x,k.slots[s.idx]*1.30)
   }
   ok.deepEqual(read().shops[0].kitchen440,k)
  };

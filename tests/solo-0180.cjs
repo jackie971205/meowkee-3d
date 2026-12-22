@@ -37,7 +37,7 @@ const result=D(`(()=>{
    const workers=$e;
    for(let i=workers.length;i<6;i++)Jl();
    let c=staff420(6);
-   K.add(c.group);c.group.position.set(0,1.58,-6.663);c.group.userData.mode70='cook';
+   K.add(c.group);c.group.position.set(0,MKSpace460.floorY,MKSpace460.cookZ);c.group.userData.mode70='cook';
    c.group.visible=true;f0[0]=c;
    for(let i=0;i<6;i++){
     const w=$e[i];

@@ -32,7 +32,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs})=>{
  wait(()=>F.job?.resume440,150);
  ok(F.job.j===bun&&tea.snap.cooked&&!bun.snap.cooked);
  wait(()=>F.job?.step==='cook',150);
- ok(hero.z< -5.3&&hero.y>1&&Math.abs(hero.x-bun.station.x)<.1,'owner returns to the same station to plate');
+ ok(Math.abs(hero.z+7.51)<.1&&Math.abs(hero.y-.12)<.025&&Math.abs(hero.x-bun.station.x)<.1,'owner returns to the same station to plate');
  wait(()=>bun.snap.cooked);
  ok(!F.late440());
  wait(()=>!F.job&&!F.line.length,250);

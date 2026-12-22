@@ -37,7 +37,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs})=>{
  ok(F.add(2,a.cust,null,false,a));ok.equal(F.job.jobs.length,3);
  wait(()=>F.job?.step==='cook');
  const hero=D("Rn.group.position");
- ok(hero.z< -5.3&&hero.y>1&&Math.abs(hero.x-a.station.x)<.1,"cook only in the aisle at the target station");
+ ok(Math.abs(hero.z+7.51)<.1&&Math.abs(hero.y-.12)<.025&&Math.abs(hero.x-a.station.x)<.1,"cook only in the aisle at the target station");
  const inReach=g=>Math.hypot(g.table.x-hero.x,g.table.z-hero.z)<2.1&&hero.y<.3;
  const duration=a.snap.cookDur;ok(duration>0&&Number.isFinite(duration));
  ok(F.add(3,a.cust));wait(()=>F.job?.k===3);

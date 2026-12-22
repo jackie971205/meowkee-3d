@@ -13,7 +13,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
   ok.equal(k.slots.filter(Boolean).length,R.filter(s=>s.unlocked).length);
   for(const s of R)if(s.unlocked){
    const i=s.idx;
-   ok.equal(s.x,k.slots[i]*1.15);ok.equal(s.proxy.position.x,s.x);ok.equal(s.cookX,s.x);
+   ok.equal(s.x,k.slots[i]*1.30);ok.equal(s.proxy.position.x,s.x);ok.equal(s.passProxy460.position.x,s.x);ok.equal(s.cookX,s.x);
    ok.equal(s.fused441,k.extras[i]===9);
    if(s.fused441){ok(s.extra440&&s.equip>=1);ok.equal(s.auxX440,0);ok(!s.auxKit440?.visible)}
   }
@@ -27,7 +27,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
   ok.equal(layout().size,8);ok.equal(a.fused441,false);ok(a.extra440);assertGrid();
   const before=cash(),single=time(),slot=layout().extras[0];
   open();act('p'+slot,'expand','fuse','p5','apply','apply');
-  ok.equal(before-cash(),1250);ok.equal(a.x,5*1.15);ok(a.fused441);assertGrid();
+  ok.equal(before-cash(),1250);ok.equal(a.x,5*1.30);ok(a.fused441);assertGrid();
   ok.equal(single,time());ok.equal(cap(),4);
   open();act('up','apply');ok.equal(before-cash(),2800);ok.equal(a.equip,2);ok.equal(cap(),5);
   const faster=time();ok(faster<single);
@@ -105,7 +105,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
  open();act('p-2','fuse','apply','apply');ok(b.fused441);ok.equal(cash(),0);
  open();act('p-2','aux','apply');open();act('p-2','fuse','apply');ok(b.fused441);ok.equal(cash(),0);
  D('tt(6000)');
- open();act('move','p-2','apply');assertGrid();ok(a.fused441&&b.fused441);ok.equal(a.x,-2.3);
+ open();act('move','p-2','apply');assertGrid();ok(a.fused441&&b.fused441);ok.equal(a.x,-2.6);
  D('mkShowFood();art75.tick()');fit200();tick(55);
  const tea=jobs.find(j=>j.station===a),bun=jobs.find(j=>j.station===b);
  ok(bun&&tea);ok(F.add(2,bun.cust,null,false,bun));ok(F.add(2,tea.cust,null,false,tea));ok(F.add(3,bun.cust));
