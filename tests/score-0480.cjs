@@ -1,4 +1,4 @@
-// node score-test.cjs [file containing function mkScore480]
+// node tests/score-0480.cjs start-0481-*.js
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const code=fs.readFileSync(process.argv[2]||__dirname+'/score.js','utf8');
 const i=code.indexOf('function mkScore480(');assert(i>=0);
@@ -30,7 +30,7 @@ const env={window:{AudioContext:Ctx},setInterval:f=>{timers.add(f);return f},set
 const make=vm.runInNewContext(src+';mkScore480',env);
 (async()=>{
  const themes=new Set();
- for(const scene of 'abc'){
+ for(const scene of 'fmpc'){
   const before=contexts.length,s=make(scene);
   assert.equal(contexts.length,before);
   assert.deepEqual(await Promise.all([s.start(),s.start()]),[true,true]);
@@ -43,7 +43,7 @@ const make=vm.runInNewContext(src+';mkScore480',env);
   const pending=s.start();s.stop();assert.equal(await pending,false);assert.equal(timers.size,0);
   assert(await s.start());s.stop();assert.equal(timers.size,0)
  }
- assert.equal(themes.size,3);
- env.window={};assert.equal(await make('a').start(),false);
- console.log('PASS three score themes, 117s per scene, no implicit play, no duplicate timers, resume race, stop, restart, missing audio API')
+ assert.equal(themes.size,4);
+ env.window={};assert.equal(await make('m').start(),false);
+ console.log('PASS four score themes, 117s per scene, no implicit play, no duplicate timers, resume race, stop, restart, missing audio API')
 })().catch(e=>{console.error(e);process.exitCode=1})
