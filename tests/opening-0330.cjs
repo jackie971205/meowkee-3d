@@ -47,6 +47,8 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    const pt={...ptr210(210,120),target:{closest:()=>null}};
    map.onpointerdown(pt);map.onpointerup(pt);ok(!node('ml-apply').disabled);node('ml-apply').onclick();
    ok.equal(D('cn.length'),4);ok.equal(cash(),prev[0]);
+   ok.equal(D('mkLimit462()'),4);ok.equal(D('mkEdge()'),4);
+   ok.match(D('mkFull462()'),/Lv.15/);ok.equal(D('mkBlock77(pn)'),'');
   }
   if(g==='finish'){ok.equal(n(),6);go('finish');ok(c().done);
    ok.equal(cash(),prev[0]+180);ok(!f.step('finish'));ok.equal(cash(),prev[0]+180);
@@ -342,6 +344,6 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  if(!D('trial110')){
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
   ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),4);ok.equal(R[0].level,1)}
- console.log('PASS 0.46.1',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+ console.log('PASS 0.46.2',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 

@@ -230,6 +230,7 @@ node('work170').append=(...nodes)=>{for(const n of nodes)if(n.className==='coin2
 if(mode110==='passive440'){require('./passive-0440.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
 if(mode110==='storage440'){require('./storage-0440.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
 if(mode110==='fusionstore441'){require('./fusionstore-0441.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
+if(mode110==='room462'){require('./room-0462.cjs')({D,R,A,ok,node,store,cash,W});process.exit(0)}
 if(mode110==='equipment461'){require('./equipment-0461.cjs')({D,R,A,ok,store,W,fit200});process.exit(0)}
 if(mode110==='dinner450'){require('./dinner-0450.cjs')({D,R,A,ok,node,store,cash,W});process.exit(0)}
 if(mode110==='fusion441'){require('./fusion-0441.cjs')({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store});process.exit(0)}
