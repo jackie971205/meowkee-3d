@@ -2,7 +2,7 @@
 
 **0.46.1　修正廚房圓枱同廚師煮食動作**　2026-12-21　以 GitHub 主線 41a62ff（0.46.0）為底稿。
 
-[跟住廚師睇爐具](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=stoves&v=0461)　｜　[晚市全店](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=wide&v=0461)　｜　[主選單](https://jackie971205.github.io/meowkee-3d/?v=0461)
+[跟住廚師睇爐具](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=stoves&v=0461b)　｜　[晚市全店](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=wide&v=0461b)　｜　[主選單](https://jackie971205.github.io/meowkee-3d/?v=0461b)
 
 - 重現舊版問題。建立廚具時，餐品序號未填好，14 個爐位都誤用咗客人圓枱連椅模型。改用一開始已經有嘅餐品代號，未登記嘅新餐品預設用單頭爐。餐枱只接受明確指定嘅款式。
 - 14 個爐位配 11 款廚具，包括紅柄茶壺、焗爐、雙格麵爐、燒味砧板、平底鑊、咖喱鑊同凍飲機。調低茶壺柄同焗爐，廚師面前留位沖茶、撈麵同斬料。成品圖樣移到右前角，出餐位繼續擺已煮好嘅餐。
@@ -10,6 +10,8 @@
 - 晚市加 room=stoves 近鏡，鏡頭跟住廚師。拖動、縮放或按「全店」可離開跟拍。正式經營維持原本視角，兩條晚市連結都唔寫入正式進度。
 
 **檢查同待確認項目**
+
+公開試玩頁 6509c51 已見到貓廚師喺麵爐撈麵、去砧板斬叉燒，按「全店」可以睇返出餐枱同用餐區。近鏡發現「2 份同煮」提示短暫遮面，已將同煮同補火提示縮細、移到廚師帽上方。新增檢查提示下緣位置。
 
 25 項自動檢查通過。包括 6 次樓面同廚師路線開局、單人煮食送餐執枱、主副機調位、雙機融合、存檔同示範場隔離、美術同座位。兩場 120 秒晚市分別收款 55 份（單機）同 57 份（融合）。數字只作流程核對。
 
