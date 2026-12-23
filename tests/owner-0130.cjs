@@ -94,7 +94,7 @@ if(mode110==='map'){
   }
   D("mkPage.show('road')");ok(screen().includes('五店齊開'));ok(screen().includes('13 / 15'))
  }
- let t=MKRules.clone(start.shops[0]);for(const [step,stars] of [[8,2],[9,3],[0,3]]){t.guide90.step=step;HK130.mark([t],0);ok.equal(t.stars130,stars)}
+ let t=MKRules.clone(start.shops[0]);for(const [step,stars] of [[8,1],[9,1],[0,1]]){t.guide90.step=step;HK130.mark([t],0);ok.equal(t.stars130,stars)}
  console.log('OK · menu, gate boundary, split funding, four paths, districts, duplicate prevention, star retention, reload, completion')
 }else 
 if(['arc','long'].includes(mode110)){

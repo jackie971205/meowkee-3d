@@ -1,5 +1,15 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+**0.53.0　冰室孖寶與四市口碑**　2026-12-23
+
+[主畫面](https://jackie971205.github.io/meowkee-3d/?v=0530)　｜　[由零試玩](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0530)　｜　[下午茶](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&boss=1&tea=1&v=0530)　｜　[三星挑戰](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&boss=1&review=3&v=0530)
+
+- 由 0.48.1 更新。加入四市策略、排更、老闆技能、商機、員工專修、拍檔、招牌菜及回頭客。保留一鍵安排與自動經營。
+- 趕車早餐、午市快線、冰室孖寶、團圓好菜各有唔同客群同出品要求。下午茶有兩張推介卡，散點亦可記入 12 款圖鑑。
+- 旺角一星後可發展分店，二星任三市、三星四市。口碑記錄可同時符合快手、品質、手作、服務同綜合路線。保留原有星級及成長，修正跨市結算、重複入帳，隔離新試玩備份。
+- 驗收涵蓋四市配對、由零開局、評星、讀檔、試玩隔離及三種 Chrome 手機視窗。合成資料同模型無法代表真人體驗。遊戲存檔屬於當前瀏覽器與網站，轉網址唔會自動同步。
+- 下一步優先驗證真機觸控、載入、切換背景後恢復及首個下午茶。成熟店多條評星路線重疊，三星後分店差異仍待改善。
+
 **0.48.1　四款角色主畫面**　2026-12-22　由主線 ca10cf4（0.48.0）更新。
 
 [主畫面](https://jackie971205.github.io/meowkee-3d/?v=0481)　｜　[由零試玩，獨立於正式進度](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0481)

@@ -106,6 +106,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   const before=snapshot();tick(3);ok.deepEqual(snapshot(),before,'reading freezes customers and wages')
  };
  let hireAt=null,orders=0;
+ const prompts520=[];
  const parts=[];
  function respond(){
   if(process.env.FILM420){
@@ -128,7 +129,12 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    const body=node('body400');
    ok.match(body.innerHTML,/data-next400="0"/);
    console.log('guide',n(),body.innerHTML.match(/<h2[^>]*>([^<]+)/)?.[1]);
-   body.onclick({target:{closest:()=>({dataset:{next400:'0'}})}});
+   const at=D('nn'),last=prompts520.at(-1),skill=body.innerHTML.includes('data-next400="3"')&&D('school110.level()')>=10;
+   if(c().used390&&last){ok(at-last[0]>=39.99,'tutorial pacing');ok(n()-last[1]>=3,'no stacked pauses')}
+   prompts520.push([at,n()]);
+   const choice=skill?(process.env.CHOICE520||'0'):'0',points=skill?D('crew70.free100()'):null;
+   body.onclick({target:{closest:()=>({dataset:{next400:choice}})}});
+   if(skill){ok(c().seen400.path);ok.equal(D('crew70.free100()'),points-(choice==='3'?0:5));console.log('skill520',choice,points,D('crew70.free100()'))}
    return true
   }
   if(hub.open){
@@ -147,6 +153,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
     hubClick('close');ok(hub.open,'cannot skip by closing');
     const bal=cash();hireAt=n();hubClick('use');
     ok(c().used390,'sponsored second hire must succeed');
+    ok(!brief.open&&!hub.open&&c().seen400.team,'hire confirmation must not interrupt service');
     ok.equal(D('crew70.team()[0].id'),2);
     if(D('typeof staff420')==='function'){
      ok.equal(D('$e[0].char.staff420.index'),0);ok.equal(D('chefModels3.get(2).staff420.index'),6)
@@ -168,11 +175,30 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  }
  let prev=0,early=0,high=0,took=false,timed=false;
  const market=!!process.env.MARKET360;
- const goal=market?65:process.env.FIFTY?50:15;
+ const goal=process.env.MATES500?75:market?65:process.env.FIFTY?50:15;
+ let opened500=0,opened510=0;
+ // STREET510 + MARKET360 + MATES500 exercises fresh paid progress using the existing tutorial.
+ const checkStreet=!!process.env.STREET510;
+
  let batches=0,menu=0,rest=0,maxRest=0;
 
  for(let z=0;z<12000&&(!c().done||prev<goal);z++){
   if(n()<goal)tick(2);
+  if(process.env.MATES500){
+   const lv=D('school110.level()'),go=D('live490()');
+   if(!go)ok(!D('mates500.roster().length'));
+   if(lv<12||!c().done)ok(!go);
+   if(checkStreet&&!go)ok(!D('street510.open()'));
+   if(checkStreet&&go&&!opened510&&D('street510.open()')){
+    const a=D('street510'),b=D('streetView510');
+    ok(D('re.filter(x=>x.unlocked).length')>=4);
+    ok.equal(a.summary().i,-1);b.reset();ok(b.panel().includes('掛上招牌'));
+    const money=cash();ok(b.action('use').includes('已掛牌'));ok.equal(a.summary().i,0);
+    ok.equal(a.summary().sold,0);ok.equal(money,cash());opened510=n();
+    console.log('opened510',n(),lv,D('nn'))
+   }
+   if(go&&!opened500){opened500=n();ok(lv>=12);ok(D('mateView500.action("recommend")'));ok(D('mates500.selected()?.active'))}
+  }
   if(!guided&&process.env.VOUCHER390&&n()===10&&!c().used390){
    const hub=node('hub390');hub.showModal=()=>hub.open=true;hub.close=()=>hub.open=false;
    const hit=k=>hub.onclick({target:{closest:()=>({dataset:{hub:k}})}});
@@ -342,7 +368,19 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   hubClick('tasks:daily');hubClick('take:all');hubClick('take:all');
   ok(Math.abs(cash()-before-available)<.001,'single award across repeat taps');
   hubClick('close');
+  console.log('prompts520',JSON.stringify(prompts520));
   console.log('guided tour',hireAt,'orders',orders,'lessons',Object.keys(c().seen400));
+ }
+ if(process.env.MATES500){
+  ok(opened500>0);ok(D('live490()'));
+  D("open390('staff')");ok.match(node('inside390').innerHTML,/data-hub="mates500"/);hubClick('mates500');
+  ok.match(node('pane490').innerHTML,/m5hero/);
+  console.log('activated500',opened500,n(),D('school110.level()'),D('mates500.summary()'))
+ }
+ if(checkStreet){
+  const a=D('street510'),stats=a.summary();ok(opened510>0);ok(stats.sold>0&&stats.sold<=n()-opened510);
+  ok(stats.again<=stats.good&&stats.good<=stats.sold);
+  console.log('street510',JSON.stringify({when:opened510,paid:n(),...stats}))
  }
  if(process.env.STRESS)ok(stressed);
  ok(timed,'missing patience at table five');if(process.env.TAKE)ok(took);
@@ -357,6 +395,6 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
   ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),process.env.GROW470?6:4);ok.equal(R[0].level,1)}
  if(process.env.GROW470){ok.equal(D('cn.length'),6);ok.equal(D('mkBlock77(pn)'),'');ok(n()>=50)}
- console.log('PASS 0.48.1',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+ console.log('PASS 0.53.0',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 
