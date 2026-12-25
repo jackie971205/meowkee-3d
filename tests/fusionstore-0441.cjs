@@ -74,15 +74,15 @@ module.exports=({D,W,A,ok,cash,store,R})=>{
  ok(!from(invalidBranch).ok);ok.equal(W.current,1);
  load(branch);ok(!R.some(s=>s.fused441||s.extra440||s.auxX440));
  ok(W.visit(0));D('mkTrip.skip()');check(fused);
- // A new primary must evict a physical backup ahead of a fused one even if the
- // fused station appears first. Verify full-board marker round trips as well.
+ // A pending primary must preserve both physical and fused backups.
+ // Verify full-board marker round trips as well.
  const all=clone(good),home=all.shops[0],k=home.kitchen440;
  Object.assign(k,{size:14,slots:D('bays440(14)'),extras:Array(14).fill(9)});
  home.raw.stations.forEach(s=>{s.unlocked=true;s.equip=Math.max(1,s.equip)});
  load(all);check(k);load(read());check(k);
  const next=clone(k);next.slots[13]=0;next.extras[13]=0;next.extras[12]=7;
  const refreshed=D('layout440')(next);
- ok.deepEqual(refreshed.slots,k.slots);ok.deepEqual(refreshed.extras,[...Array(12).fill(9),9,0]);
+ ok.deepEqual(refreshed.slots,next.slots);ok.deepEqual(refreshed.extras,next.extras);ok(refreshed.park570[13]);
  if(practice)ok.equal(keys().length,0);else ok(keys().length>0);
  console.log('PASS fusionstore441',practice?'practice':'story',changes.length,'invalid layouts, checkpoint recovery, branch isolation, 14 fusions')
 }

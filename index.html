@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data:; media-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.53.0</title>
-<link rel="stylesheet" href="./menu-0530-d16fb4ba9162.css"><script src="./staff-0420-b59c5783f32c.js"></script><script src="./start-0481-964c38c77e96.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
+<title>喵記茶餐廳 3D · 街坊小店 0.59.1 · 出餐枱</title>
+<link rel="stylesheet" href="./menu-0591-db3c65560c32.css"><script src="./staff-0591-4fd3656f2b58.js"></script><script src="./start-0481-964c38c77e96.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
 <div class="panorama480" aria-hidden="true">
  <picture><source media="(min-aspect-ratio: 1/1)" id="wide480"><img id="art480" alt="" fetchpriority="high" draggable="false"></picture>
  <canvas id="weather480"></canvas>
@@ -28,7 +28,7 @@
  <h1 aria-label="喵記茶餐廳" translate="no"><span>喵記茶餐廳</span><img alt="" id="logo480" draggable="false" fetchpriority="high"></h1>
  <div class="door480">
   <div class="profile480" id="resume480" hidden></div>
-  <a id="play60" href="?play=story&amp;v=0530">
+  <a id="play60" href="?play=story&amp;v=0591">
    <svg viewBox="0 0 42 38" class="paw480" aria-hidden="true"><ellipse cx="6" cy="15" rx="4.7" ry="6.5" transform="rotate(-24 6 15)"/><ellipse cx="16" cy="8" rx="4.7" ry="6.8" transform="rotate(-9 16 8)"/><ellipse cx="27" cy="8" rx="4.7" ry="6.8" transform="rotate(8 27 8)"/><ellipse cx="36" cy="15" rx="4.7" ry="6.5" transform="rotate(24 36 15)"/><path d="M21 17Q27 17 33 26C39 35 32 39 24 35Q21 34 18 35C9 39 3 34 9 26Q15 17 21 17Z"/></svg>
    <strong id="enter480">進入遊戲</strong>
    <svg viewBox="0 0 32 24" class="arrow480" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true"><path d="m5 4 8 8-8 8" opacity=".48"/><path d="m17 4 8 8-8 8"/></svg>
@@ -36,11 +36,11 @@
   <div class="device480"><svg viewBox="0 0 18 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="1.5" width="12" height="19" rx="3"/><path d="M7 17.5h4"/></svg><span id="local480">遊客登入 · 本機存檔</span></div>
  </div>
 </div>
-<div id="menu-note" translate="no">v0.53.0</div>
+<div id="menu-note" translate="no">v0.59.1 · 出餐枱</div>
 <dialog class="sheet480" id="news480" aria-labelledby="newsTitle480">
  <header><h2 id="newsTitle480">遊戲公告</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
- <article><small>MEOW KEE　/　v0.53.0</small>
- <h3>新登場 · 冰室孖寶</h3><p>下午茶入老闆手帳，揀飲品配茶點，散點都計。二星揀三市，三星挑戰四市。每市四枚章，失手保留口碑。</p><h3>旺角招牌菜</h3><p>完成教學、老闆 Lv.12 並開過四款餐品，去「老闆 → 招牌」揀一道菜。滿足同一客群兩次，佢哋就有機會返嚟再食。</p><h3>金牌拍檔</h3><p>完成教學，老闆升到 Lv.12，就可以喺手帳揀拍檔。♥ 代表默契加速，★ 代表有新招牌可以掛。試玩室可以直接試。</p><h3>歡迎嚟到喵記</h3>
+ <article><small>MEOW KEE　/　v0.59.1 · 出餐枱</small>
+ <h3>茶記拍檔</h3><p>喺「員工」撳頭像睇專長、試制服。升到 Lv.12 後，可以揀人做門面。親自招呼相熟街坊，仲有合照留念。</p><h3>旺角街坊相簿</h3><p>堂食埋單留足印。喺「經營」打開相簿，撳剪影睇線索，揀一位想遇見嘅街坊。熟客會叫私房單、送手信，仲可以擺佢嘅立牌。</p><h3>旺角新鮮上架</h3><p>「餐品」揀心水加配同分享菜，「建設」換新裝。收藏 6 款即獎 $80。旺角收枱儲小費，下次返嚟自動入帳。</p>
  <p>由旺角三張枱開始，沖奶茶、焗菠蘿油，請貓咪拍檔一齊開店。</p>
  <h3>老闆 Lv.7 開放擴建</h3>
  <p>入「佈置」預覽新樓面，首次擴建 $800。想試晒七級，可以去試玩室。</p>
@@ -51,40 +51,45 @@
 <dialog class="sheet480" id="labs480" aria-labelledby="trialTitle480">
  <header><h2 id="trialTitle480">試玩室</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
  <div id="trialGrid480"><p>試玩唔會改動正式進度。</p>
-<a id="trial160" href="?play=story&amp;school=solo&amp;v=0530"><b>由零試玩</b><small>三張枱起步 · 不存檔</small></a>
-<a id="trial470" href="?play=story&amp;school=profit&amp;room=build&amp;v=0530"><b>七級擴建</b><small>$400,000 試玩金</small></a>
-<a id="trial530" href="?play=story&amp;school=profit&amp;boss=1&amp;tea=1&amp;v=0530"><b>下午茶配搭</b><small>配茶點 · 儲街坊口碑</small></a>
-<a id="trial520"  href="?play=story&amp;school=profit&amp;boss=1&amp;review=3&amp;v=0530"><b>旺角摘星</b><small>差一組晚市　·　不存檔</small></a>
-<a id="trial510" href="?play=story&amp;school=profit&amp;boss=1&amp;street=1&amp;v=0530"><b>旺角招牌菜</b><small>試做茶水冰室 · 留住回頭客</small></a>
-<a id="trial500" href="?play=story&amp;school=profit&amp;boss=1&amp;team=1&amp;v=0530"><b>金牌拍檔</b><small>試配員工 · 旺角名店</small></a>
-<a id="trial490" href="?play=story&amp;school=profit&amp;boss=1&amp;v=0530"><b>老闆手帳</b><small>試配餐市、排更同技能</small></a>
-<a id="trial450" href="?play=story&amp;school=profit&amp;v=0530"><b>旺角晚市</b><small>1 位廚師 · 8 部副機</small></a>
-<a id="trial441" href="?play=story&amp;school=hire&amp;kitchen=3&amp;v=0530"><b>滿格廚房</b><small>雙機融合</small></a>
-<a id="trialLink440" href="?play=story&amp;school=hire&amp;kitchen=2&amp;v=0530"><b>半自由廚房</b><small>調位、升級同加副機</small></a>
-<a id="trial430" href="?play=story&amp;school=hire&amp;kitchen=1&amp;v=0530"><b>一人廚房</b><small>兩枱試排程</small></a>
-<a id="trial220" href="?play=story&amp;school=recipes&amp;v=0530"><b>手作練習室</b><small>14 款餐品</small></a>
+<a id="trial590" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=team&amp;v=0591"><b>茶記拍檔</b><small>試衫同睇合照 · 不存檔</small></a>
+<a id="trial580" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=album&amp;v=0591"><b>街坊相簿</b><small>試睇角色 · 不存檔</small></a>
+<a id="trial570" href="?play=story&amp;school=profit&amp;room=studio&amp;v=0591"><b>自由裝修</b><small>試襯花園 · $400,000 試玩金</small></a>
+<a id="trial160" href="?play=story&amp;school=solo&amp;v=0591"><b>由零試玩</b><small>三張枱起步 · 不存檔</small></a>
+<a href="?play=story&amp;school=profit&amp;boss=1&amp;counter=8&amp;v=0591"><b>八枱廚房</b><small>輕撳快煮 · 長按手作</small></a>
+<a href="?play=story&amp;school=profit&amp;boss=1&amp;counter=18&amp;auto=1&amp;v=0591"><b>滿級廚房</b><small>18 張枱 · 14 部融合機</small></a>
+<details class="lab550"><summary>更多試玩場</summary><div><a id="trial470" href="?play=story&amp;school=profit&amp;room=build&amp;v=0591"><b>七級擴建</b><small>$400,000 試玩金</small></a>
+<a id="trial530" href="?play=story&amp;school=profit&amp;boss=1&amp;tea=1&amp;v=0591"><b>下午茶配搭</b><small>配茶點 · 儲街坊口碑</small></a>
+<a id="trial520"  href="?play=story&amp;school=profit&amp;boss=1&amp;review=3&amp;v=0591"><b>旺角摘星</b><small>差一組晚市　·　不存檔</small></a>
+<a id="trial510" href="?play=story&amp;school=profit&amp;boss=1&amp;street=1&amp;v=0591"><b>旺角招牌菜</b><small>試做茶水冰室 · 留住回頭客</small></a>
+<a id="trial500" href="?play=story&amp;school=profit&amp;boss=1&amp;team=1&amp;v=0591"><b>金牌拍檔</b><small>試配員工 · 旺角名店</small></a>
+<a id="trial490" href="?play=story&amp;school=profit&amp;boss=1&amp;v=0591"><b>四市策略</b><small>試配餐市同冰室孖寶</small></a>
+<a id="trial450" href="?play=story&amp;school=profit&amp;v=0591"><b>旺角晚市</b><small>1 位廚師 · 8 部副機</small></a>
+<a id="trial441" href="?play=story&amp;school=hire&amp;kitchen=3&amp;v=0591"><b>融合練習</b><small>滿格試合併副機</small></a>
+<a id="trialLink440" href="?play=story&amp;school=hire&amp;kitchen=2&amp;v=0591"><b>半自由廚房</b><small>調位、升級同加副機</small></a>
+<a id="trial430" href="?play=story&amp;school=hire&amp;kitchen=1&amp;v=0591"><b>一人廚房</b><small>兩枱試排程</small></a>
+<a id="trial220" href="?play=story&amp;school=recipes&amp;v=0591"><b>手作練習室</b><small>14 款餐品</small></a>
 <button type="button" id="practice69"><b>斬叉燒飯</b><small>練刀法同擺碟</small></button>
-<a id="trial250" href="?play=story&amp;school=hire&amp;v=0530"><b>第一位拍檔</b><small>試請第一位幫手</small></a>
-<a id="trialBun260" href="?play=story&amp;school=bun&amp;v=0530"><b>菠蘿油</b><small>三杯奶茶之後</small></a>
-<a id="trialPath260" href="?play=story&amp;school=career&amp;stage=120&amp;v=0530"><b>技能分配</b><small>試配 100 點技能</small></a>
-<a id="freeTrial170" href="?play=story&amp;school=free&amp;v=0530"><b>指揮阿喵</b><small>拖餐幫手</small></a>
-<a id="try140" href="?play=story&amp;school=walk&amp;v=0530"><b>試做貓老闆</b><small>改名同行路</small></a>
-<a id="look240" href="?play=story&amp;school=walk&amp;look=art&amp;v=0530"><b>阿喵造型館</b><small>睇廚具同枱凳</small></a>
-<a id="mapTrial130" href="?play=story&amp;school=map&amp;v=0530"><b>香港地圖</b><small>旺角一星</small></a>
-<a id="trial280" href="?play=story&amp;school=venture&amp;v=0530"><b>分店投資</b><small>90 秒短約</small></a>
-<a id="practice124" href="?play=story&amp;school=skills&amp;v=0530"><b>三大流派</b><small>Lv.41 · 獨立存檔</small></a>
-<a id="practice125" href="?play=story&amp;school=mastery&amp;v=0530"><b>滿級旺角店</b><small>Lv.120 · 獨立存檔</small></a>
-<a id="schoolLink110" href="?play=story&amp;school=1&amp;v=0530" hidden><b>新手試玩</b><small>獨立存檔</small></a>
-</div>
+<a id="trial250" href="?play=story&amp;school=hire&amp;v=0591"><b>第一位拍檔</b><small>試請第一位幫手</small></a>
+<a id="trialBun260" href="?play=story&amp;school=bun&amp;v=0591"><b>菠蘿油</b><small>三杯奶茶之後</small></a>
+<a id="trialPath260" href="?play=story&amp;school=career&amp;stage=120&amp;v=0591"><b>技能分配</b><small>試配 100 點技能</small></a>
+<a id="freeTrial170" href="?play=story&amp;school=free&amp;v=0591"><b>指揮阿喵</b><small>拖餐幫手</small></a>
+<a id="try140" href="?play=story&amp;school=walk&amp;v=0591"><b>試做貓老闆</b><small>改名同行路</small></a>
+<a id="look240" href="?play=story&amp;school=walk&amp;look=art&amp;v=0591"><b>阿喵造型館</b><small>睇廚具同枱凳</small></a>
+<a id="mapTrial130" href="?play=story&amp;school=map&amp;v=0591"><b>香港地圖</b><small>旺角一星</small></a>
+<a id="trial280" href="?play=story&amp;school=venture&amp;v=0591"><b>分店投資</b><small>90 秒短約</small></a>
+<a id="practice124" href="?play=story&amp;school=skills&amp;v=0591"><b>三大流派</b><small>Lv.41 · 獨立存檔</small></a>
+<a id="practice125" href="?play=story&amp;school=mastery&amp;v=0591"><b>滿級旺角店</b><small>Lv.120 · 獨立存檔</small></a>
+<a id="schoolLink110" href="?play=story&amp;school=1&amp;v=0591" hidden><b>新手試玩</b><small>獨立存檔</small></a>
+</div></details></div>
 </dialog>
 </section><div id="app"></div><div id="grade"></div>
 <div class="hud"><div class="pill"><button id="chainName" aria-label="分店管理">旺角總店</button> <span id="money">$500</span></div><div class="pill" id="pop">🔥 名氣 0/100 冷清無人知 · 客流+0% · 距有街坊識 10</div><div class="pill" id="incomePill" role="button" tabindex="0" aria-haspopup="dialog" title="本店收支明細">淨額 統計中</div><div class="pill" id="goalPill">🎯 服務 10 位客人 0/10</div><div class="pill" id="clean">🚻 乾淨 100%</div><div class="pill" id="fps">— fps</div></div>
 <div class="badge">✨ 真 3D · 沉浸喺餐廳入面 · 唔影響 2D 存檔</div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="hint">① 撳下面金色「⬆️ 升級」，揀一個餐品升級</div>
 <div id="upgradePanel" aria-label="升級版面">
  <div id="upHead"><div><b id="upTitle">🏮 管理介面</b><small id="upSub">餐品、經營、日常同獎勵</small></div><div id="upMoney">$500</div><button id="upClose">✖ 閂</button></div>
- <div id="upRecommend"></div>
+ <div id="upRecommend"></div><nav id="areas540" aria-label="本頁分類" hidden></nav>
  <div id="upTabs"><button data-uptab="stations" class="on">🍜 餐品</button><button data-uptab="manage">🏮 經營</button><button data-uptab="daily">🎯 日常</button><button data-uptab="shop">🎁 獎勵</button></div>
  <div id="upList"></div>
 </div>
@@ -100,18 +105,20 @@
  <div id="rooms77" hidden><div><b></b><small></small></div><button id="facility77"></button><button data-view="overview">返全店</button></div><div class="seatBar76"><button data-view="overview">⌂ 返全店</button><button data-view="tablefood">下一枱　›</button></div>
 <div class="actions"><button id="mk-camera" aria-expanded="false" aria-controls="mk-views">⚙️
 設定</button>
-  <button id="upgrade">餐品<span id="upgradeBadge"></span></button><button id="chef312">廚師</button><button id="floor312">樓面</button><button id="patrolBtn">👑 巡店</button><button id="manageBtn">🏮 經營<span id="manageBadge"></span></button><button type="button" data-tip370="設備調位" id="shop440" aria-haspopup="dialog" hidden>廚房</button><button id="decorBtn">佈置</button><button id="open312">選單</button><button id="outfit">🗺️ 地圖</button><button id="soundBtn" title="聲效開關">🔊</button><button id="quality" title="流暢/省電">⚙️</button>
+  <button id="upgrade">餐品<span id="upgradeBadge"></span></button><button id="chef312">廚師</button><button id="patrolBtn">👑 巡店</button><button type="button" data-tip370="設備調位" id="shop440" aria-haspopup="dialog" hidden>廚房</button><button id="decorBtn">佈置</button><button id="build550" type="button" aria-haspopup="dialog" data-tip370="廚房 · 佈置 · 擴建">建設</button><button id="manageBtn" data-tip370="四市與分店">經營<span id="manageBadge"></span></button><button id="outfit">🗺️ 地圖</button><button id="soundBtn" title="聲效開關">🔊</button><button id="quality" title="流暢/省電">⚙️</button>
  </div>
 </div>
-<button id="news312" translate="no" hidden></button>
+
 <dialog id="pref340"></dialog>
+<dialog id="album580" aria-labelledby="albumTitle580"></dialog>
+<dialog id="nav540" aria-labelledby="nav540Title"><header><div><b id="nav540Title">經營</b><small id="nav540Here"></small></div><button type="button" id="nav540Exit" aria-label="返回餐廳">×</button></header><div id="nav540Grid"></div></dialog>
 <dialog id="sheet312" aria-labelledby="title312">
 <header><button type="button" id="back410" hidden aria-label="返回選單"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7" stroke="currentColor"/></svg></button><div><strong id="title312">店舖選單</strong><small id="summary312" translate="no"></small></div><button type="button" id="dismiss312" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 18 18M6 18 18 6" stroke="currentColor"/></svg></button></header>
 <section id="index410">
-<button type="button" id="story410"><i aria-hidden="true"></i><span>街坊故事</span><b id="sceneTitle410" translate="no"></b><em id="sceneAction410" translate="no"></em></button>
-<div class="links312"><button type="button" id="menu440" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 52" fill="none" stroke="#543124" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M18 11c-6-6 4-5 0-9m19 9c-6-6 4-5 0-9" stroke="#db8e3b"/><path d="M23 16V9h10v7M10 25H3v5h7m36-5h7v5h-7" fill="#f8bb4f"/><path d="M9 22h38v12q0 10-11 10H20Q9 44 9 34Z" fill="#eb6043"/><path d="M7 22q3-9 21-9t21 9Z" fill="#ffe9ad"/><path d="M15 27v6l2 3" stroke="white"/><path d="M10 45h36" stroke="#296b5c" stroke-width="5"/></svg><b>廚房設備</b></button><button type="button" id="run312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h38v27H9z" fill="#fff0c4"/><path d="M14 26h11v19H14z" fill="#358b7e"/><path d="M30 26h12v12H30z" fill="#a9ded9"/><path d="m33 32 3-3m-1 6 4-4" stroke="white"/><path fill="#d64e32" d="M5 18 12 6h32l7 12q0 10-9 4-4 5-9 0-5 5-10 0-4 5-9 0-9 6-9-4Z"/><path fill="#fff0c4" d="m14 18 4-12h6l-1 12v4q-4 5-9 0Zm28 0L38 6h-6l1 12v4q5 5 9 0Z"/><path d="M5 45h46" stroke-width="3"/></svg><span>經營</span></button><button type="button" id="tally312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="37" height="39" rx="6" fill="#226e61"/><rect x="11" y="4" width="33" height="38" rx="4" fill="#48a593"/><rect x="16" y="9" width="23" height="9" rx="2" fill="#fff0bc"/><path d="M17 25h3m5 0h3m5 0h3m-19 7h3m5 0h3" stroke="#fff8d9" stroke-width="3.6"/><circle cx="40" cy="35" r="12" fill="#ee983b"/><circle cx="40" cy="33" r="11" fill="#ffd569"/><path d="M44 29h-6q-4 2 0 4h4q4 2 0 4h-6m4-10v12"/></svg><span>收支</span></button><button type="button" id="orders312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13q4-4 1-9m16 9q4-4 1-9" stroke="#cf713d"/><ellipse cx="28" cy="16" rx="21" ry="5" fill="#ffdfa1"/><path d="M7 16q0 23 21 23t21-23q-21 10-42 0Z" fill="#fff9de"/><path fill="#398e78" d="M8 23q20 9 40 0l-3 7q-17 7-34 0Z"/><path d="M17 9 41 2m-22 9 25-4" stroke-width="2.8"/><path d="M20 39v3h16v-3" fill="#ffd885"/><ellipse cx="28" cy="45" rx="24" ry="3" fill="#ffbe4c"/></svg><span>出餐速度</span></button><button type="button" id="map312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffefd0" d="m4 16 16-6 16 6 16-6v32l-16 6-16-6-16 6Z"/><path fill="#6bb49b" d="M5 32q8-8 15-3l16 6 15-9v15l-15 6-16-6-15 6Z" stroke="none"/><path d="M20 11v30m16-24v29" opacity=".4"/><ellipse cx="28" cy="35" rx="7" ry="2" fill="#285d53" stroke="none"/><path fill="#e55f3b" d="M28 34Q16 22 16 15a12 12 0 0 1 24 0q0 7-12 19Z"/><circle cx="28" cy="15" r="5" fill="#fff5d4"/></svg><span>分店</span></button><button type="button" id="business312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff7de" d="M11 4h34v44l-6-4-5 4-6-4-6 4-5-4-6 4Z"/><rect x="5" y="3" width="46" height="7" rx="3" fill="#b15a37"/><path d="M17 17h15m-15 6h9m-9 6h7"/><path d="M27 36h20l3 4H24Z" fill="#ffbd4f"/><path d="M27 36a10 10 0 1 1 20 0Z" fill="#f79c42"/><path d="M37 26v-4m-3 0h6m-9 11 2-3"/></svg><span>店務</span></button><button type="button" id="craft312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="25" cy="42" rx="22" ry="4" fill="#6dbba5"/><path d="M40 19q12-3 11 6-1 8-13 8" stroke-width="6"/><path d="M40 19q12-3 11 6-1 8-13 8" stroke="#fff4db" stroke-width="2.5"/><path d="M7 17q2 30 24 24 11-3 11-24Z" fill="#f8fff0"/><ellipse cx="24.5" cy="17" rx="17.5" ry="5" fill="#f3ba6d"/><path d="M8 24q17 6 33 0" stroke="#288b79" stroke-width="3"/><path d="M15 7q-3-3 0-5m9 5q-3-3 0-5m9 5q-3-3 0-5"/><path d="M19 34q6 5 11 0" stroke="#ce5738" stroke-width="3"/></svg><span>手作</span></button><button type="button" id="target312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="39" height="39" rx="5" fill="#358b7e"/><rect x="12" y="4" width="36" height="39" rx="5" fill="#fff1c9"/><path d="M12 15h36M6 15h8M6 25h8M6 35h8"/><path fill="#f4ab3d" d="m30 18 3.4 6.3 7.6 1.1-5.6 5.5 1.4 7.1-6.8-3.7-6.8 3.7 1.4-7.1-5.6-5.5 7.6-1.1Z"/><path fill="#d35939" d="M35 4h8v16l-4-3-4 3Z"/></svg><span>主線</span></button><button type="button" id="daily312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="42" height="38" rx="6" fill="#e2a24b"/><rect x="7" y="7" width="42" height="36" rx="6" fill="#fff2cc"/><path d="M7 19v-6q0-6 6-6h30q6 0 6 6v6Z" fill="#d85638"/><path d="M17 3v9M39 3v9" stroke-width="4"/><path d="m19 30 6 6 12-12" stroke="#1d7867" stroke-width="4"/></svg><span>簽到</span></button><button type="button" id="try312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff0ce" d="M14 48V5h28v43M9 48h38"/><path fill="#ee5b37" d="M18 5h28l-5 9 5 8H18Z"/><path d="M23 32h10v16H23Z" fill="#4d9785"/></svg><span>試業</span></button><button type="button" id="tour312" hidden>巡店</button></div>
-<footer><button type="button" id="guide312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffdf8e" d="M5 10q10-5 23 3 13-8 23-3v34q-10-6-23 1-13-7-23-1Z"/><path d="M28 13v32m-17-26 10 2m-10 6 10 2m13-10q5-6 9 0t-4 9v1m0 5v.5"/></svg><span>幫助</span></button><button type="button" id="options312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h44M6 26h44M6 39h44" stroke-width="4"/><circle cx="18" cy="13" r="6" fill="#ec8250"/><circle cx="38" cy="26" r="6" fill="#ffe194"/><circle cx="21" cy="39" r="6" fill="#5eb89e"/></svg><span>視角與設定</span></button></footer></section>
-<section id="album410" hidden><div class="shelf420"><strong>旺角相簿</strong><button id="quiet420" role="switch" translate="no"></button></div><figure id="keepsake420" hidden><i></i><figcaption id="label420"></figcaption></figure><div id="episodes312" translate="no"></div></section>
+
+<div class="links312"><button id="floor312" type="button">任務</button><button type="button" id="how550"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffdf8e" d="M5 10q10-5 23 3 13-8 23-3v34q-10-6-23 1-13-7-23-1Z"/><path d="M28 13v32m-17-26 10 2m-10 6 10 2m13-10q5-6 9 0t-4 9v1m0 5v.5"/></svg><span>玩法</span></button><button type="button" data-n540="skills"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#684022" stroke-width="2.2" stroke-linejoin="round"><path fill="#db6a47" d="m15 25-5 19 12-6 3-9 4 9 10 6-6-21Z"/><circle cx="24" cy="18" r="15" fill="#ffcf66"/><path fill="#fff4ce" d="m24 7 3.3 7 8 1.1-5.6 5.6 1.2 7.6-6.9-3.8-7 3.8 1.2-7.6-5.6-5.6 8-1.1Z"/></svg><span>天賦</span></button><button type="button" data-n540="cast"><i aria-hidden="true" class="nav-cat"></i><span>技能</span></button><button type="button" data-n540="save"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#593620" stroke-width="2.5" stroke-linejoin="round"><path d="M8 5H34L42 13V43H6V5Z" fill="#65c1b1"/><path d="M14 5H32V18H14Z" fill="#fff5ce"/><path d="M27 9v6"/><path d="M12 43V26H36V43Z" fill="#fff5ce"/><path d="M17 32h14m-14 5h10"/></svg><span>存檔</span></button><button type="button" id="target312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="39" height="39" rx="5" fill="#358b7e"/><rect x="12" y="4" width="36" height="39" rx="5" fill="#fff1c9"/><path d="M12 15h36M6 15h8M6 25h8M6 35h8"/><path fill="#f4ab3d" d="m30 18 3.4 6.3 7.6 1.1-5.6 5.5 1.4 7.1-6.8-3.7-6.8 3.7 1.4-7.1-5.6-5.5 7.6-1.1Z"/><path fill="#d35939" d="M35 4h8v16l-4-3-4 3Z"/></svg><span>挑戰</span></button></div><details id="shelf550" class="more550"><summary>更多玩法與收藏</summary><div class="links312"><button type="button" data-n540="daily"><i aria-hidden="true" class="nav-bullet"></i><span>活動</span></button><button type="button" data-n540="rewards"><i aria-hidden="true" class="nav-badge"></i><span>獎勵</span></button><button type="button" data-n540="collect"><i aria-hidden="true" class="nav-map"></i><span>收藏</span></button><button type="button" data-n540="takeover"><i aria-hidden="true" class="nav-cup"></i><span>頂更</span></button><button type="button" data-n540="cup"><i aria-hidden="true" class="nav-bowl"></i><span>街坊盃</span></button><button type="button" id="tally312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="37" height="39" rx="6" fill="#226e61"/><rect x="11" y="4" width="33" height="38" rx="4" fill="#48a593"/><rect x="16" y="9" width="23" height="9" rx="2" fill="#fff0bc"/><path d="M17 25h3m5 0h3m5 0h3m-19 7h3m5 0h3" stroke="#fff8d9" stroke-width="3.6"/><circle cx="40" cy="35" r="12" fill="#ee983b"/><circle cx="40" cy="33" r="11" fill="#ffd569"/><path d="M44 29h-6q-4 2 0 4h4q4 2 0 4h-6m4-10v12"/></svg><span>收支</span></button><button type="button" id="craft312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="25" cy="42" rx="22" ry="4" fill="#6dbba5"/><path d="M40 19q12-3 11 6-1 8-13 8" stroke-width="6"/><path d="M40 19q12-3 11 6-1 8-13 8" stroke="#fff4db" stroke-width="2.5"/><path d="M7 17q2 30 24 24 11-3 11-24Z" fill="#f8fff0"/><ellipse cx="24.5" cy="17" rx="17.5" ry="5" fill="#f3ba6d"/><path d="M8 24q17 6 33 0" stroke="#288b79" stroke-width="3"/><path d="M15 7q-3-3 0-5m9 5q-3-3 0-5m9 5q-3-3 0-5"/><path d="M19 34q6 5 11 0" stroke="#ce5738" stroke-width="3"/></svg><span>手作</span></button></div></details><div hidden><button type="button" id="menu440" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 52" fill="none" stroke="#543124" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M18 11c-6-6 4-5 0-9m19 9c-6-6 4-5 0-9" stroke="#db8e3b"/><path d="M23 16V9h10v7M10 25H3v5h7m36-5h7v5h-7" fill="#f8bb4f"/><path d="M9 22h38v12q0 10-11 10H20Q9 44 9 34Z" fill="#eb6043"/><path d="M7 22q3-9 21-9t21 9Z" fill="#ffe9ad"/><path d="M15 27v6l2 3" stroke="white"/><path d="M10 45h36" stroke="#296b5c" stroke-width="5"/></svg><b>廚房設備</b></button><button type="button" id="run312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h38v27H9z" fill="#fff0c4"/><path d="M14 26h11v19H14z" fill="#358b7e"/><path d="M30 26h12v12H30z" fill="#a9ded9"/><path d="m33 32 3-3m-1 6 4-4" stroke="white"/><path fill="#d64e32" d="M5 18 12 6h32l7 12q0 10-9 4-4 5-9 0-5 5-10 0-4 5-9 0-9 6-9-4Z"/><path fill="#fff0c4" d="m14 18 4-12h6l-1 12v4q-4 5-9 0Zm28 0L38 6h-6l1 12v4q5 5 9 0Z"/><path d="M5 45h46" stroke-width="3"/></svg><span>經營</span></button><button type="button" id="orders312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13q4-4 1-9m16 9q4-4 1-9" stroke="#cf713d"/><ellipse cx="28" cy="16" rx="21" ry="5" fill="#ffdfa1"/><path d="M7 16q0 23 21 23t21-23q-21 10-42 0Z" fill="#fff9de"/><path fill="#398e78" d="M8 23q20 9 40 0l-3 7q-17 7-34 0Z"/><path d="M17 9 41 2m-22 9 25-4" stroke-width="2.8"/><path d="M20 39v3h16v-3" fill="#ffd885"/><ellipse cx="28" cy="45" rx="24" ry="3" fill="#ffbe4c"/></svg><span>出餐速度</span></button><button type="button" id="map312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffefd0" d="m4 16 16-6 16 6 16-6v32l-16 6-16-6-16 6Z"/><path fill="#6bb49b" d="M5 32q8-8 15-3l16 6 15-9v15l-15 6-16-6-15 6Z" stroke="none"/><path d="M20 11v30m16-24v29" opacity=".4"/><ellipse cx="28" cy="35" rx="7" ry="2" fill="#285d53" stroke="none"/><path fill="#e55f3b" d="M28 34Q16 22 16 15a12 12 0 0 1 24 0q0 7-12 19Z"/><circle cx="28" cy="15" r="5" fill="#fff5d4"/></svg><span>分店</span></button><button type="button" id="business312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff7de" d="M11 4h34v44l-6-4-5 4-6-4-6 4-5-4-6 4Z"/><rect x="5" y="3" width="46" height="7" rx="3" fill="#b15a37"/><path d="M17 17h15m-15 6h9m-9 6h7"/><path d="M27 36h20l3 4H24Z" fill="#ffbd4f"/><path d="M27 36a10 10 0 1 1 20 0Z" fill="#f79c42"/><path d="M37 26v-4m-3 0h6m-9 11 2-3"/></svg><span>店務</span></button><button type="button" id="daily312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="42" height="38" rx="6" fill="#e2a24b"/><rect x="7" y="7" width="42" height="36" rx="6" fill="#fff2cc"/><path d="M7 19v-6q0-6 6-6h30q6 0 6 6v6Z" fill="#d85638"/><path d="M17 3v9M39 3v9" stroke-width="4"/><path d="m19 30 6 6 12-12" stroke="#1d7867" stroke-width="4"/></svg><span>簽到</span></button><button type="button" id="try312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff0ce" d="M14 48V5h28v43M9 48h38"/><path fill="#ee5b37" d="M18 5h28l-5 9 5 8H18Z"/><path d="M23 32h10v16H23Z" fill="#4d9785"/></svg><span>試業</span></button><button type="button" id="tour312" hidden>巡店</button></div>
+<footer><button id="backHome550" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#edb644" stroke="#423c28" stroke-width="1.6" d="M3 11 12 3l9 8h-2v10h-5v-6h-4v6H5V11Z"/></svg><span>主畫面</span></button><button type="button" id="options312"><svg viewBox="0 0 56 52" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h44M6 26h44M6 39h44" stroke-width="4"/><circle cx="18" cy="13" r="6" fill="#ec8250"/><circle cx="38" cy="26" r="6" fill="#ffe194"/><circle cx="21" cy="39" r="6" fill="#5eb89e"/></svg><span>視角與設定</span></button></footer></section>
+
 <section id="setup410" hidden>
 <h3>餐廳視角</h3><div id="angles410"><button type="button" data-cam410="overview"><svg viewBox="0 0 160 76" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h160v76H0" fill="#b0d0b2"/><path d="M18 10h124v63H18z" fill="#ffe2a5"/><path d="M16 12h128v13H16Z" fill="#19705f"/><path d="M17 6h126v7H17Z" fill="#e05835"/><path d="M24 9h112" stroke="#fff7da" stroke-dasharray="12 12" stroke-width="7"/><path d="M30 37h40M30 59h40m20-22h40M90 59h40" stroke="#c17b48" stroke-width="12"/><g fill="#fffaf0"><rect x="39" y="29" width="22" height="16" rx="3"/><rect x="99" y="29" width="22" height="16" rx="3"/><rect x="39" y="51" width="22" height="16" rx="3"/><rect x="99" y="51" width="22" height="16" rx="3"/></g><path d="M66 72h28" stroke="#d85338" stroke-width="6"/></svg><span>全店</span></button><button type="button" data-cam410="immersive"><svg viewBox="0 0 160 76" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h160v76H0" fill="#f4ddb0"/><path d="M0 0h92v59H0Z" fill="#81b5a3"/><path d="M0 55 24 13h16v11h15V9h16v24h21v24Z" fill="#4f8274"/><path d="M0 0h92v58H0m46 0V0M0 28h92" stroke-width="4"/><path d="M106 29h54v37h-54Z" fill="#14725f"/><path d="M129 0v11M109 25q20-32 40 0Z" stroke-width="2" fill="#e36538"/><path d="M0 53h160v23H0Z" fill="#bd6c44"/><path d="M3 70 30 47h78l26 23Z" fill="#ffeca4"/><ellipse cx="66" cy="62" rx="18" ry="4" fill="#fffcdf"/><path d="M75 46q15-3 10 5-2 6-11 5M53 45q0 33 25 10l1-10Z" fill="#fbf6e3"/><ellipse cx="66" cy="45" rx="13" ry="3" fill="#df984b"/><path d="M56 51q9 4 19 0" stroke="#297567" stroke-width="3"/></svg><span>沉浸</span></button><button type="button" data-cam410="kitchen"><svg viewBox="0 0 160 76" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h160v76H0" fill="#bbd2b4"/><path d="M0 16h160M0 32h160M0 48h160M16 0v48M32 0v48M48 0v48M64 0v48M80 0v48M96 0v48M112 0v48M128 0v48M144 0v48" stroke="#fffaeb" opacity=".75"/><path d="M0 46h160v30H0Z" fill="#187562"/><path d="M0 45h160v8H0Z" fill="#fdcd79"/><path d="M18 38h44v8H18Z" fill="#dc6531"/><path d="M15 24q22 34 50 0l19-8-1-4-19 8Z" fill="#55444a"/><path d="M33 16q-6-5 0-11m10 12q-6-5 0-11" stroke="#fffde9" stroke-width="3"/><path d="M90 46V22h45v24Z" fill="#f4b350"/><ellipse cx="112.5" cy="22" rx="22.5" ry="6" fill="#fece79"/><path d="M90 30q25 12 45 0M90 39q25 12 45 0"/><path d="M15 62h130" stroke="#f8c564" stroke-width="3"/></svg><span>廚房</span></button><button type="button" data-cam410="street"><svg viewBox="0 0 160 76" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h160v76H0" fill="#f7ca92"/><path d="M0 1h24v14h24v45H0ZM116 23h24V6h20v54h-44Z" fill="#5b978c"/><circle cx="120" cy="12" r="9" fill="#fff0b6" stroke="none"/><path d="M0 62h160v14H0Z" fill="#997965"/><path d="M27 13h106v50H27Z" fill="#247761"/><path d="M40 32h25v21H40Zm55 0h25v21H95ZM71 32h18v31H71Z" fill="#ffe6a5"/><path d="M52 32v21m55 0V32"/><path d="M27 14h106l7 13H20Z" fill="#d64e32"/><path d="M32 20h99" stroke="#fff9dd" stroke-dasharray="12 10" stroke-width="12"/><path d="M53 2h54v15H53z" fill="#174b41"/><path d="M62 9h36" stroke="#ffdc97" stroke-width="6" stroke-dasharray="5 5"/><path d="M3 69h154" stroke="#ffe3a7" stroke-width="3" stroke-dasharray="12 9"/></svg><span>街景</span></button></div>
 <h3>遊戲設定</h3>
@@ -122,12 +129,8 @@
 </section>
 </dialog>
 <button type="button" id="wide410"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h14V10m-9 10v-7h4v7" stroke="currentColor"/></svg>全店</button>
-<dialog id="book312" translate="no" aria-labelledby="part312">
-<header><div><small id="no420"></small><strong id="part312"></strong></div><button id="close312" type="button">跳過</button></header>
-<div class="spread312"><figure id="art312" aria-hidden="true"></figure>
-<section><div class="voice420"><i id="face420" aria-hidden="true"></i><b id="who312"></b><small id="pos312"></small></div><p id="line312" aria-live="polite"></p>
-<footer><button id="prev312">上一句</button><button id="auto420"></button><button id="next312"></button></footer><div id="choose312"><button id="pick312-0">第一位客人</button><button id="pick312-1">沖茶嘅手</button></div></section></div></dialog>
-<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0530">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
+
+<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0591">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
 <dialog id="choose310"><header>手作餐品<form method="dialog"><button>返回</button></form></header><section></section></dialog><dialog id="cook220"  aria-labelledby="name220"><header><i id="dish220"></i><div><small id="step220"></small><strong id="name220"></strong></div><button id="quit220">稍後再做</button></header><div id="tabs230" aria-label="製作步驟"></div>
 <div id="board220" aria-describedby="task220 note220"><svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="art230"></g><g id="stage230"></g></svg><span id="feedback230" role="status" hidden></span></div>
 <footer><strong id="result230" hidden></strong><h3 id="task220" aria-live="polite"></h3><div id="note220"></div><button id="action230" hidden></button><button id="again230" hidden>再整一份</button></footer></dialog>
@@ -135,26 +138,35 @@
  <header><span id="badge330"></span><progress id="progress330" max="6"></progress></header>
  <h2 id="heading330"></h2><p id="info330"></p><section id="body330"></section><div id="error330" role="alert"></div>
 </dialog>
-<div id="rank350" hidden><button type="button" id="guide370" aria-haspopup="dialog">玩法</button><b id="lv350"></b><progress max="100" id="xp350" aria-label="老闆經驗"></progress><span hidden id="wait350"></span><span id="tools490" hidden><button type="button" id="open490" aria-haspopup="dialog">老闆</button><button id="cast490-0" type="button" hidden></button><button id="cast490-1" type="button" hidden></button></span></div>
+<button id="invite560" type="button" data-mode="go" aria-label="招客" hidden>
+<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#673521" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="m10 25 4 10c2 3 8 1 7-2l-4-9" fill="#2f9c85"/>
+<path d="M6 15h8c6 0 11-7 14-8v24c-5-2-9-7-14-7H6a5 5 0 0 1 0-9Z" fill="#fff6d8"/>
+<path d="M13 15v9H7a4.5 4.5 0 1 1 0-9Z" fill="#e74e32"/>
+<ellipse cx="28" cy="19" rx="3.4" ry="12.6" fill="#e2623e"/>
+<path d="M17 18c2 0 5-2 6-3" stroke="#efae5b" stroke-width="2.6"/>
+<path class="chant560" d="m34 12 2-3m-1 10h3m-4 7 2 3" stroke-width="2.7"/>
+</svg><span id="inviteLabel560">招客</span></button>
+<div id="cue552" hidden role="status"></div><div id="rank350" hidden><button type="button" id="guide370" aria-haspopup="dialog" aria-label="玩法">?</button><button id="open312" type="button" aria-label="選單"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 5h18M3 12h18M3 19h18"/></svg></button><button type="button" id="lv350" aria-label="老闆等級與解鎖"></button><progress max="100" id="xp350" aria-label="老闆經驗"></progress><span hidden id="wait350"></span><span id="tools490" hidden><button type="button" id="open490" aria-haspopup="dialog">餐市</button><button id="cast490-0" type="button" hidden></button><button id="cast490-1" type="button" hidden></button></span></div>
 <dialog id="boss490" aria-labelledby="head490">
- <div class="top49"><div><strong id="head490">老闆手帳</strong><small id="sky490"></small></div><button type="button" data-b490="exit" aria-label="關閉老闆手帳">×</button></div>
+ <div class="top49"><div><strong id="head490">老闆手帳</strong><small id="sky490"></small></div><button type="button" data-b490="exit" aria-label="關閉本頁">×</button></div>
  <nav id="tabs490" aria-label="手帳分頁"></nav>
  <div id="pane490"></div>
  <div class="bottom49"><span id="msg490" role="status"></span><button type="button" data-b490="exit" id="exit490">繼續營業</button><button type="button" data-b490="save" id="save490" class="on49" hidden>儲存四市</button></div>
 </dialog><div id="unlock350" role="status" hidden></div>
 <div id="card360" role="button" hidden><b id="base360"></b><span id="extra360"></span><small id="market390"></small><small id="variety360" hidden></small></div>
-<dialog id="brief400" aria-labelledby="headline400"><div id="body400"></div></dialog>
+
 <dialog id="studio440" aria-labelledby="title440">
- <header><div><small id="trial440"></small><strong id="title440">半自由廚房</strong></div><b id="money440"></b><button type="button" data-k440="close" aria-label="放棄變更，返回餐廳">×</button></header>
+ <header><div><small id="trial440"></small><strong id="title440">廚房</strong></div><button id="care540" type="button">保養</button><b id="money440"></b><button type="button" data-k440="close" aria-label="放棄變更，返回餐廳">×</button></header>
  <section><b id="slots440"></b><div id="board440"></div><div id="note440" role="status"></div><div id="equipment440"></div></section>
- <footer><button data-k440="undo" id="undo440" type="button">還原</button><small id="sum440"></small><button type="button" class="jade440" id="apply440" data-k440="apply">套用</button></footer>
+ <footer><button data-k440="step570" id="undo440" type="button">↶ 撤銷</button><small id="sum440"></small><button type="button" class="jade440" id="apply440" data-k440="apply">套用</button></footer>
 </dialog>
 <dialog id="sheet430" aria-label="工作排程"><header>工作排程<small>已暫停</small><button type="button" id="back430" aria-label="返回餐廳">×</button></header><div id="list430"></div><button type="button" id="resume430">繼續經營　›</button></dialog>
-<dialog id="orders400" aria-label="廚房全部訂單"><header><strong>廚房 · 全部訂單</strong><button type="button" data-out400 aria-label="返回餐廳">×</button></header><div id="book400"></div></dialog>
+<dialog id="orders400" aria-label="廚房全部訂單"><div id="book400"></div></dialog>
 <dialog id="hub390" aria-label="旺角店務"><header><strong>我的員工</strong><span></span><button type="button" data-hub="close" aria-label="關閉">×</button></header><div id="inside390"></div></dialog>
 <dialog id="notes370" aria-labelledby="title370">
  <header><h2 id="title370">旺角店玩法</h2><small>已暫停</small></header>
- <div id="tips370"></div><form method="dialog"><button type="submit">繼續經營</button></form>
+ <div id="tips370"></div><form method="dialog"><button id="guide312" type="button">搜尋幫助</button><button type="submit">繼續經營</button></form>
 </dialog>
 <div id="bonus360" hidden role="status"></div>
 <section id="work170" aria-label="旺角餐廳互動" hidden>
@@ -179,10 +191,15 @@
    <path d="M37.5 26h.01" stroke-width="2.7"/>
   </svg>
  </div>
+ <div id="pass350" hidden role="group" aria-label="出餐枱"></div>
+ <div id="route591" hidden aria-hidden="true"><svg viewBox="0 0 40 44" width="34" height="37" fill="#fff9e9" stroke="#75391f" stroke-width="2.2" stroke-linejoin="round">
+   <path d="M11 30L3 21Q1 16 6 16L12 20V5Q15 0 18 5V15Q22 10 25 16Q30 13 31 19Q37 17 37 24V30L33 39H17Z"/>
+   <path d="M18 16V20M25 16V21M31 19V23" stroke-linecap="round"/><path d="M15 36H34V42H15Z" fill="#ffb644"/>
+  </svg></div>
+ <div id="end591" hidden aria-hidden="true"></div>
  <section id="kitchen330" hidden aria-label="出餐">
   <div id="caption330" hidden><div class="phase370"><b id="count330"></b><span id="aim370"></span></div><span id="hint330" role="status"></span></div>
-  <div id="pass350" hidden></div>
-  <div id="rail400" hidden><div id="short400"></div><button type="button" id="more330">全部訂單</button></div>
+  <div id="rail400" hidden><div id="short400"></div><button type="button" id="more330" aria-haspopup="dialog">全部訂單</button></div>
   <div id="line330" hidden><div id="tray330"></div></div>
   <button type="button" id="plan430" hidden aria-haspopup="dialog">排程</button>
  </section>
@@ -254,8 +271,8 @@
  </div>
 </section>
 <button id="hire270" hidden></button>
-<script src="./dispatch-0530-89fadbd83958.js"></script>
-<script src="./restaurant-0530-5f74cf98dcd3.js"></script>
+<script src="./dispatch-0591-62d3ed57c82f.js"></script>
+<script src="./restaurant-0591-b8684a5bcce4.js"></script>
 <script src="./fallback-0130-9808f858693b.js"></script></body><!--
 The MIT License
 

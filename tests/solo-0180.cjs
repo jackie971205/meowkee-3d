@@ -3,6 +3,7 @@
 // node tests/solo-0180.cjs scene200 41 (or world200, shop200, service200, quiet200, runner210, chef210, jobs200, hold210)
 // Real game + camera + pointer handlers; the DOM, audio and renderer are stubs.
 const mode110=process.argv[2]||'guide'
+if(mode110==='expire220'){process.argv.splice(2,1);require('./patience-0560.cjs');process.exit(process.exitCode||0)}
 const fs=require('fs'),vm=require('vm')
 let seed=+(process.argv[3]||41);Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 let nodes={},store={}
@@ -67,7 +68,7 @@ const result=D(`(()=>{
 console.log(JSON.stringify(result));ok(Number.isFinite(result.maxReach));ok(result.maxTrayError<.0001);ok(result.maxFloat<.001);ok(new Set(result.names).size===7);process.exit();
 }
 const opening290=mode110==='welcome290',slow290=opening290&&!!process.env.SLOW;
-const scene200=['first300','welcome290','scene200','world200','expire220','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
+const scene200=['first300','welcome290','scene200','world200','games220','batch250','staff220'].includes(mode110),world200=mode110==='world200';
 const open200=()=>R.filter(s=>s.unlocked).map(s=>s.idx);
 function noRush201(){
  const rand=Math.random;
@@ -110,7 +111,7 @@ function seat210(test=false){
  const pin=testScene210.rings.get(t);ok(!pin.hidden&&pin.classList.contains('over210'));
  b.onpointerup(q);ok(!F.job);ok(!W.door.includes(entry));
  if(process.env.MARKET360&&W.frontLog.events.at(-1)?.type==='left'){
-  ok(!node('tip210').hidden);ok.match(node('tip210').textContent,/嫌貴|唔合適/);return
+  ok(node('toast').classList.contains('show'));ok.match(node('toast').textContent,/嫌貴|唔合適/);return
  }
  if(mode110==="route310"&&W.lesson.tables310>=15&&W.frontLog.events.at(-1)?.type==="left")return;ok(xs.some(g=>g.table.places.some(s=>s.t===t)))
 }
@@ -243,7 +244,10 @@ if(mode110==='opening330'){
  if(process.env.GUIDE410){
   // Let the regular render loop dispatch tutorials, including native dialogs.
   globalThis.HTMLElement=class HTMLElement{};
-  const views=['book312','sheet312','brief400','hub390','orders400','lesson330','notes370','tea67','cook220'].map(node);
+  for(const key of ['upgrade','chef312','build550','more330','open312','manageBtn']) {
+   const control=node(key);control.closest=()=>null;control.getClientRects=()=>[control.getBoundingClientRect()];control.disabled=false;control.id=key
+  }
+  const views=['sheet312' ,'hub390','orders400','lesson330','notes370','tea67','cook220'].map(node);
   for(const view of views){
    view.showModal=()=>{view.open=true};
    view.close=()=>{view.open=false;view.onclose?.()}
@@ -252,10 +256,6 @@ if(mode110==='opening330'){
   document.querySelector=s=>s==='dialog[open],#upgradePanel.show'
    ?views.find(v=>v.open)||(node('upgradePanel').classList.contains('show')?node('upgradePanel'):null):select(s);
   node('more330').click=()=>node('more330').onclick();
-  if(process.env.FILM420){
-   globalThis.HTMLDialogElement=class{};
-   D('album420=mount312()')
-  }
  }
  require('./opening-0330.cjs')({D,F,ok,W,H,R,tick,wait,cash,key,node,clock:()=>clock,advance:t=>clock+=t,ptr210,seat210,wipe210,playCup,deliver210,restore,fit200,state});process.exit(0)
 }
@@ -623,21 +623,6 @@ if(scene200){
    ok(A.importSaveCode(snap).ok);W.owner110.credit=xp;tick(1);const money=cash();
    away();console.log('offline',xp,cash()-money);ok(cash()>money)
   }
- }else if(mode110==='expire220'){
-  W.lesson.course330={done:true};W.lesson.tables310=15;
-  wait(()=>W.door.length);W.door[0].ttl=.05;tick(2);ok(!W.door.length);ok(W.lesson.slow220>59);
-  doJob('lead');wait(()=>xs.some(g=>g.wait170!=null));
-  tick(330);ok(!xs.some(g=>g.wait170!=null));ok.equal(cash(),before);
-  doJob('lead');doJob(1);wait(()=>jobs.some(j=>j.cust));
-  tick(510);ok(!jobs.some(j=>j.cust));ok.equal(cash(),before);
-  doJob('lead');wait(()=>xs.some(g=>g.wait170!=null));
-  const g=xs.find(g=>g.wait170!=null);g.items.push(R[0]);
-  doJob(1);doJob(2);wait(()=>!F.job);doJob(3);wait(()=>g.servedCount===1);
-  g.billItems[0].tip65=9;wait(()=>g.short220,630);
-  ok.equal(g.items.length,1);ok.equal(g.billItems.length,1);ok(!jobs.some(j=>j.cust===g));
-  wait(()=>g.noTip220,280);ok.equal(cash(),before);doJob(4);wait(()=>cash()>before);
-  ok.equal(g.earned79.tips,0);ok.equal(g.earned79.duty,0);ok.equal(g.earned79.street,0);
-  console.log('partial charge',cash()-before,g.billItems[0].price);
  }else{
   doJob('lead');doJob(1);
   wait(()=>!spot.hidden&&spot.job.k===2);

@@ -25,14 +25,19 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   ok(!F.add(0));ok(!f.step('bogus'));
   if(g==='staff'){
    ok.match(node('body330').innerHTML,/chef[\s\S]*floor/);
-   ok.match(node('body330').innerHTML,/chef420[\s\S]*白雪[\s\S]*cat410-0[\s\S]*麥芽/);
+   ok.match(node('body330').innerHTML,/data-employee="c2"[\s\S]*白雪[\s\S]*data-employee="w0"[\s\S]*麥芽/);
    D('team3.data().until=Date.now()-1');ok.equal(f.candidate().id,2,'fixed trainee on a refreshed recruitment board');
   }
   if(g==='finish')ok.match(node('body330').innerHTML,/180/);
+  if(process.env.OLD552&&armed&&!D('trial110')){
+   const data={pick:1,seen:3,skipped:1,last:3,quiet:true};
+   c().album420=data;ok(W.save());restore();ok.deepEqual(c().album420,data);
+   ok(!node('book312').open);ok(!node('brief400').open)
+  }
   if(armed&&!D('trial110')){restore();ok.equal(f.page,g);ok.equal(n(),prev[1])}
   if(g==='bun'){
-   ok.equal(R[0].sold,3);ok.equal(n(),3);ok(!R[2].unlocked);ok(!f.step('unlock'));ok(!D('hire220()'));
-   go('open');ok.match(node('body330').innerHTML,/menu370/);go('unlock');ok(!f.step('unlock'));ok(R[2].unlocked);ok.equal(cash(),prev[0]);
+   ok.equal(R[0].sold,3);ok.equal(n(),3);ok(!R[2].unlocked);ok.equal(f.state,'open');ok(!D('hire220()'));
+   ok(!f.step('open'));ok.match(node('body330').innerHTML,/menu370/);go('unlock');ok(!f.step('unlock'));ok(R[2].unlocked);ok.equal(cash(),prev[0]);
   }
   if(g==='staff'){
    ok.equal(n(),4);ok(c().made);ok.equal(R[2].sold,1);ok.equal(D('crew70.limits().total'),1);ok(!f.step('hire'));
@@ -53,7 +58,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   if(g==='finish'){ok.equal(n(),6);go('finish');ok(c().done);
    ok.equal(cash(),prev[0]+180);ok(!f.step('finish'));ok.equal(cash(),prev[0]+180);
    ok(document.body.classList.contains('layout350'));ok.equal(D("stallLevel200(re[3])"),5);ok.equal(D("school110.allow(stallLevel200(re[3]))"),D("school110.level()>=5"));
-   ok.equal(R[3].openCost,450);
+   ok.equal(R[3].openCost,320);
    const saved=D('vt'),frozen=[D('nn'),cash()];
    D("vt='stations'");node('upgradePanel').classList.add('show');ok(D('holdStaff250()'));
    tick(15);ok.deepEqual([D('nn'),cash()],frozen);
@@ -107,23 +112,8 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  };
  let hireAt=null,orders=0;
  const prompts520=[];
- const parts=[];
+
  function respond(){
-  if(process.env.FILM420){
-   const dlg=node('book312');
-   D('album420.tick420()');
-   if(dlg.open){
-    frozen();const id=Number(node('art312').dataset.scene);
-    ok.equal(id,parts.length);parts.push(id);
-    console.log('episode',id,'table',n());
-    if(process.env.SKIP420){node('close312').onclick();ok(!dlg.open);return true}
-    for(let z=0;z<15&&dlg.open;z++){
-     if(!node('choose312').hidden)node('pick312-'+(chef?'0':'1')).onclick();
-     else node('next312').onclick()
-    }
-    ok(!dlg.open);return true
-   }
-  }
   if(brief.open){
    frozen();
    const body=node('body400');
@@ -150,7 +140,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
     ok.equal(D('crew70.team().length'),chef?1:0);
     ok.equal(D('wr()'),chef?0:1);
     ok.match(node('inside390').innerHTML,/data-hub="use"/);
-    hubClick('close');ok(hub.open,'cannot skip by closing');
+    hubClick('close');ok(!hub.open,'can postpone');D("open390('staff')");ok(hub.open);ok.match(node('inside390').innerHTML,/data-hub="use"/);
     const bal=cash();hireAt=n();hubClick('use');
     ok(c().used390,'sponsored second hire must succeed');
     ok(!brief.open&&!hub.open&&c().seen400.team,'hire confirmation must not interrupt service');
@@ -165,9 +155,9 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   }
   if(book.open){
    frozen();orders++;
-   const ticket=node('book400').innerHTML.match(/data-row400="(\d+)"/);
+   const ticket=node('book400').innerHTML.match(/data-do540="(tray|make|zoom)" data-id540="(\d+)"/);
    ok(ticket,'list must include an actionable dish');
-   book.onclick({target:{closest:()=>({dataset:{row400:ticket[1]},hasAttribute:k=>k==='data-row400'})}});
+   book.onclick({target:{closest:sel=>sel==='button'?{dataset:{do540:ticket[1],id540:ticket[2]}}:null}});
    ok(!book.open);return true
   }
   if(node('upgradePanel').classList.contains('show')){node('upClose').onclick();return true}
@@ -268,7 +258,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    if(ticket){
     ok(!ticket.hidden&&ticket.dataset.mode330==='staff');
     ok.match(ticket.pair350.play.innerHTML,/小遊戲/);
-    ok.match(node('hint330').textContent,/廚師煮緊.+綠掣接手，黃掣加速/);
+    ok.match(node('hint330').textContent,/廚師煮緊.+長按接手，連撳加速/);
     press(ticket.pair350.play);
     ok(F.job?.hand180||H.brewing()||D('cook220.active'),'cannot take over '+ticket.row330.id);
     console.log('takeover',ticket.row330.id);took=true;continue
@@ -289,7 +279,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    if(kind==='cook'){
     if(n()<4){
      ok.equal(b.pair350.play.hidden,n()===1,'only the second tea locks the game');
-     if(n()===1&&process.env.BOOST380)ok.equal(node('hint330').textContent,'輕撳黃掣開煮，再連撳加速。按實唔計');
+     if(n()===1&&process.env.BOOST380)ok.equal(node('hint330').textContent,'輕撳設備開煮，再連撳加速。按實唔計');
      ok.equal(b.hidden,n()!==1,'only the second tea is quick');
      if(!b.hidden)ok.match(b.querySelector('b').textContent,/快煮/);
      if(!b.pair350.play.hidden)ok.match(b.pair350.play.innerHTML,n()===0?/沖奶茶|冲奶茶/:n()===2?/按住沖茶|按住冲茶/:/小遊戲|小游戏/);
@@ -350,9 +340,8 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  if(guided){
   ok(c().held400&&c().used390&&c().seen400?.team,'completed handcraft and hiring lessons');
   ok(hireAt>=8&&hireAt<=10,'must teach before table 11');
-  if(c().seen400.queue)ok(orders>0,'order lesson must open the book');
+  if(c().seen400.queue)ok.equal(orders,0,'order tip must not force-open the book');
   if(D('dayView67().i')>0)ok(c().seen400.market,'missing first shift lesson');
-  if(process.env.FILM420)ok.deepEqual(parts,goal>=18?[0,1,2,3]:[0,1,2]);
   const staffView=()=>node('inside390').innerHTML;
   D("open390('staff')");
   ok.match(staffView(),/data-hub="member:0"/);ok.match(staffView(),/data-hub="member:1"/);
@@ -395,6 +384,6 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   const old=JSON.stringify(c()),bal=cash();restore();ok.equal(JSON.stringify(c()),old);
   ok(cash()<=bal+.01,'no re-award on reload');ok(c().done);ok.equal(D('cn.length'),process.env.GROW470?6:4);ok.equal(R[0].level,1)}
  if(process.env.GROW470){ok.equal(D('cn.length'),6);ok.equal(D('mkBlock77(pn)'),'');ok(n()>=50)}
- console.log('PASS 0.53.0',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
+ console.log('PASS 0.54.0',chef?'chef':'floor',gates.join('/'),high,'max food types at once')
 }
 

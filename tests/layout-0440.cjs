@@ -55,14 +55,21 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,node,fit200,seat210,jobs,xs,A,store
  open();act('up','expand');D('tt(10)');act('apply');ok(sheet.open);
  ok.equal(a.equip,1);ok.equal(layout().size,6);ok.equal(cash(),10);
  act('close');
- // A newly unlocked recipe always gets a primary, even on a full board.
+ // A pending legacy unlock must not evict a manually assigned backup.
  const k=D('MKRules.clone(mkWorld.here522().kitchen440)');
  k.size=4;
  const flags=R.map(s=>s.unlocked);
  R.forEach((s,i)=>s.unlocked=i<4);
  const next=D('layout440')(k);
- ok.equal(next.extras[0],8);
- ok.equal(new Set(next.slots.filter(Boolean)).size,4);
+ ok.deepEqual(next.extras,k.extras);
+ ok.equal(next.slots[0],k.slots[0]);ok.equal(next.slots[2],k.slots[2]);
+ ok.equal(new Set(next.slots.filter(Boolean)).size,3);ok(next.park570[3]);
+ const live=W.here522().kitchen440;
+ try{
+  W.here522().kitchen440=k;R[3].unlocked=false;
+  ok(!D('canPlace570(re[3])'));ok.equal(cash(),10);
+  k.size=6;ok(D('canPlace570(re[3])'))
+ }finally{W.here522().kitchen440=live}
  R.forEach((s,i)=>s.unlocked=flags[i]);
  console.log('PASS layout440',{paid:start-after,singleBefore:oldQuick,singleAfter:quick(),twoTea:duration,capacity:cap(),served:3})
 }

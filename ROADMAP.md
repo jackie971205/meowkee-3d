@@ -1,5 +1,14 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+**0.59.1　出餐枱拖送**　2026-12-24
+
+[主畫面](https://jackie971205.github.io/meowkee-3d/?v=0591)　｜　[由零試玩](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0591)　｜　[菠蘿油教學](https://jackie971205.github.io/meowkee-3d/?play=story&school=bun&v=0591)
+
+- 從 0.53.0 更新，包含介面與廚房重整、開局經濟與招客、自由裝修、多套方案、街坊圖鑑及員工專長與換裝。
+- 由出餐枱綠墊上嘅餐品直接拖到客枱綠圈。新手手勢及枱號跟隨實景，放大廚房會預留出餐位。保留自動送餐。
+- 驗收包括 10 次程式開局、5 種尺寸 14 款待送餐品模擬、瀏覽器奶茶及菠蘿油操作。以 GitHub 0.53.0 模擬後期及滿級存檔直接讀入 0.59.1，兩組均通過。待實體手機驗證密集取餐。
+- 本機進度只限同一網站與瀏覽器。私人站與 GitHub Pages 不會自動同步。教學試玩不會覆寫正式進度。
+
 **0.53.0　冰室孖寶與四市口碑**　2026-12-23
 
 [主畫面](https://jackie971205.github.io/meowkee-3d/?v=0530)　｜　[由零試玩](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0530)　｜　[下午茶](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&boss=1&tea=1&v=0530)　｜　[三星挑戰](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&boss=1&review=3&v=0530)

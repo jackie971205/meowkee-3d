@@ -62,7 +62,7 @@ module.exports=({D,A,W,node,store,cash,ok})=>{
  ok.equal(cash(),start);ok.equal(D('Ko()'),layout);
  click('clear');ok.match(el('count').textContent,/0\/4/);
  click('undo');ok.match(el('count').textContent,/4\/4/);
- click('wall');ok(el('grow462').disabled);click('grow462');ok(sheet.open);
+ click('wall');node('style570-wall1').onclick();ok(el('grow462').disabled);click('grow462');ok(sheet.open);
  click('undo');ok(!el('grow462').disabled);click('grow462');
  const expand=node('mk-chain');ok(expand.open&&!sheet.open);
  const act=mk=>expand.onclick({target:{closest:()=>({dataset:{mk}})}});

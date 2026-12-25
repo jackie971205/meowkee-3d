@@ -23,7 +23,7 @@ function exercise(previous){
  const M=D('mates500'),X=D('district500');
  // Capture values by copy, never compare a mutable alias after the next tick.
  const copy=x=>JSON.parse(JSON.stringify(x));
- const old=()=>copy({unlocked:R.map(x=>[x.id,x.unlocked,x.equip,x.step,x.cycle,W.onSale(x)]),
+ const old=()=>copy({study:W.owner110.study,read:W.owner110.read,unlocked:R.map(x=>[x.id,x.unlocked,x.equip,x.step,x.cycle,W.onSale(x)]),
    intro:[state().guide520,state().all520,state().manual520,state().invite520],bank:D('q'),earned:W.here522().activeSales,stars:W.here522().stars130,career:W.owner110.service,
    chosen:D('street510.ledger().i'),list:D('street510.summary()'),team:M.roster().map(x=>[x.key,M.profile(x.key).xp]),plans:state().plans,skills:state().skills.ids,jobs:tally(),silent:state().silent,
     pair:M.selected(),mates:M.summary(),sign:X.sign()?.name,regular:D('v.regularVisits'),points:D('v.regulars')});

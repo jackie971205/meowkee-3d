@@ -1,6 +1,6 @@
 // Independent oracle for the star ladder on the exact module used by the game.
 const fs=require('node:fs'),a=require('node:assert/strict');
-const d=fs.readFileSync(Object.keys(JSON.parse(fs.readFileSync('manifest.json','utf8'))).find(n=>n.startsWith('dispatch-')),'utf8'),i=d.indexOf('const HK130=(()=>');
+const d=fs.readFileSync(fs.readdirSync('.').find(n=>n.startsWith('dispatch-')),'utf8'),i=d.indexOf('const HK130=(()=>');
 const h=new Function(d.slice(i,d.indexOf('\n})();',i)+6)+';return HK130')();
 const setup=()=>({guide90:{step:0},activeSales:135000,raw:{stations:Array(4).fill({unlocked:true})},profile:{lines:[{},{}]},net519:{history:Array(6).fill(500)}})
 for(const key of ['fast','hand','fine','good']){
