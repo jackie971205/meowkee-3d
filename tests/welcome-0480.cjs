@@ -17,7 +17,7 @@ function launch(h,r,wide=false,deny=false,disableSession=false){
  Object.assign(el('art480'),{naturalWidth:wide?1672:941,naturalHeight:wide?941:1672});
  const add=(k,fn)=>{(listeners[k]??=[]).push(fn)};
  const ctx={console,URL,URLSearchParams,Date:class extends Date{getHours(){return h}},Math:Object.create(Math),
-  location:{href:'https://example.org/?v=0592',search:'?v=0592&theme=f&scene=c&hero=m',replace:noop},
+  location:{href:'https://example.org/?v=0593',search:'?v=0593&theme=f&scene=c&hero=m',replace:noop},
   navigator:{languages:['zh-HK']},document:{head:{append:o=>loads.push(o.href)},documentElement:{dataset:{}},getElementById:el,createElement:button,addEventListener:add},
   localStorage:deny?{getItem(){throw Error()},setItem(){throw Error()}}:device(local),sessionStorage:disableSession?{getItem(){throw Error()},setItem(){throw Error()}}:device(sessions),
   addEventListener:add,innerWidth:w,innerHeight:height,devicePixelRatio:3,matchMedia:q=>({matches:wide&&q.includes('aspect-ratio')}),
@@ -44,7 +44,7 @@ function launch(h,r,wide=false,deny=false,disableSession=false){
 const history='mk.welcome.round481',cast='fmpc';
 local['mk.welcome.history']='bb';
 let a=launch(9,.22);
-assert.equal(a.id,'f');assert.equal(a.el('enter480').textContent,'進入遊戲');
+assert.equal(a.id,'f');assert.equal(a.el('enter480').textContent,'從零開始');
 assert(a.el('resume480').hidden);assert.equal(a.el('sound480')['aria-pressed'],'false');
 const pick=a.run('mkSelect480');
 for(const [hour,expected] of [[0,[21,44,16,19]],[5,[21,44,16,19]],[6,[24,14,43,19]],[11,[24,14,43,19]],[12,[28,16,22,34]],[17,[28,16,22,34]],[18,[35,25,12,28]],[22,[35,25,12,28]],[23,[21,44,16,19]]]){
@@ -71,7 +71,7 @@ local['mk.language.v1']='hk';
 const data=a.run(fixture+'; MKRules.pack(trialStore130())');
 local['mk.60.main.story.0']=data;
 a.emit('storage',{key:'mk.60.main.story.0'});
-assert.equal(a.el('enter480').textContent,'繼續經營');
+assert.equal(a.el('enter480').textContent,'繼續遊戲');
 assert.match(a.el('resume480').textContent,/Lv\.\d+.*\$/);
 for(const id of 'mpc')assert.equal(launch(9,0).id,id);
 assert.equal(local[history],cast);
@@ -83,6 +83,6 @@ assert.equal(local['mk.60.main.story.0'],data);
 const blocked=launch(14,.2,false,true);assert.match(blocked.el('local480').textContent,/無法/);
 assert.equal(blocked.id,'f');assert.equal(launch(8,0,false,true).id,'m');
 assert.equal(launch(8,.999,false,true,true).id,'c');
-assert(html.includes('id="play60" href="?play=story&amp;v=0592"'));
+assert(html.includes('id="play60" href="?play=story&amp;v=0593"'));
 for(const anchor of html.matchAll(/<a id="(?!play60)([^"]+)" href="\?play=story([^"]+)"/g))assert(anchor[2].includes('school='),anchor[1]);
 console.log('PASS 481 four scenes, all 24 orders over 10000 draws, no repeats, time boundaries, both orientations, overlays, language, dialogs, saves, restricted storage, no scene overrides');

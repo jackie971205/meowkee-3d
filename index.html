@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data:; media-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>喵記茶餐廳 3D · 街坊小店 0.59.2 · 佈置後繼續營業</title>
-<link rel="stylesheet" href="./menu-0591-db3c65560c32.css"><script src="./staff-0591-4fd3656f2b58.js"></script><script src="./start-0481-964c38c77e96.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
+<title>喵記茶餐廳 3D · 街坊小店 0.59.3 · 旺角試玩室</title>
+<link rel="stylesheet" href="./menu-0593-67cd28325055.css"><script src="./staff-0591-4fd3656f2b58.js"></script><script src="./start-0593-eaa952a58bd3.js"></script></head><body><section id="mk-demo-intro" aria-label="主選單">
 <div class="panorama480" aria-hidden="true">
  <picture><source media="(min-aspect-ratio: 1/1)" id="wide480"><img id="art480" alt="" fetchpriority="high" draggable="false"></picture>
  <canvas id="weather480"></canvas>
 </div>
 <div class="shade480" aria-hidden="true"></div>
 <div class="tools480">
- <button type="button" id="arcade480" aria-haspopup="dialog">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h10q3.4 0 4.2 4.5l1.1 6q.4 6-4 2.5L15.6 16H8.4l-2.7 2.5Q1.3 22 1.7 16l1.1-6Q3.6 5.5 7 5.5Z"/><path d="M6 11h4m-2-2v4m7-1h.2M18 10h.2" stroke-width="2.3"/></svg><span>試玩室</span>
- </button>
+ <button type="button" id="futureBtn593" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 2.6 6.5L22 10l-5.4 4.7 1.6 7L12 18l-6.2 3.7 1.6-7L2 10l7.4-1.5Z"/></svg>未來更新</button>
  <div class="options480">
   <button id="sound480" type="button" aria-pressed="false" aria-label="背景音樂">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3.3" ry="2.6" fill="currentColor"/><ellipse cx="18" cy="15.5" rx="3.3" ry="2.6" fill="currentColor"/><path class="mute480" d="m3 3 18 18" stroke-width="3"/></svg>
@@ -27,20 +25,43 @@
 <div class="entry480">
  <h1 aria-label="喵記茶餐廳" translate="no"><span>喵記茶餐廳</span><img alt="" id="logo480" draggable="false" fetchpriority="high"></h1>
  <div class="door480">
-  <div class="profile480" id="resume480" hidden></div>
-  <a id="play60" href="?play=story&amp;v=0592">
+  <button class="profile480" type="button" id="resume480" aria-haspopup="dialog" hidden></button>
+  <a id="play60" href="?play=story&amp;v=0593">
    <svg viewBox="0 0 42 38" class="paw480" aria-hidden="true"><ellipse cx="6" cy="15" rx="4.7" ry="6.5" transform="rotate(-24 6 15)"/><ellipse cx="16" cy="8" rx="4.7" ry="6.8" transform="rotate(-9 16 8)"/><ellipse cx="27" cy="8" rx="4.7" ry="6.8" transform="rotate(8 27 8)"/><ellipse cx="36" cy="15" rx="4.7" ry="6.5" transform="rotate(24 36 15)"/><path d="M21 17Q27 17 33 26C39 35 32 39 24 35Q21 34 18 35C9 39 3 34 9 26Q15 17 21 17Z"/></svg>
-   <strong id="enter480">進入遊戲</strong>
+   <strong id="enter480">從零開始</strong>
    <svg viewBox="0 0 32 24" class="arrow480" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true"><path d="m5 4 8 8-8 8" opacity=".48"/><path d="m17 4 8 8-8 8"/></svg>
   </a>
+  <div class="links593"><button id="fresh593" hidden type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.2 7"/></svg>從零開始</button> <button type="button" id="arcade480" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h10q3.4 0 4.2 4.5l1.1 6q.4 6-4 2.5L15.6 16H8.4l-2.7 2.5Q1.3 22 1.7 16l1.1-6Q3.6 5.5 7 5.5Z"/><path d="M6 11h4m-2-2v4m7-1h.2M18 10h.2" stroke-width="2.3"/></svg><span>旺角試玩</span>
+ </button>
+</div>
   <div class="device480"><svg viewBox="0 0 18 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="1.5" width="12" height="19" rx="3"/><path d="M7 17.5h4"/></svg><span id="local480">遊客登入 · 本機存檔</span></div>
  </div>
 </div>
-<div id="menu-note" translate="no">v0.59.2 · 佈置後繼續營業</div>
+<div id="menu-note" translate="no">v0.59.3 · 旺角試玩室</div>
+<dialog class="sheet480" id="future593" aria-labelledby="roadTitle593">
+ <header><h2 id="roadTitle593">未來更新</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
+ <div class="road593">
+  <div class="cover593"><div><small>MEOW KEE　/　茶記預告</small><h3>旺角之後，去邊度？</h3><p>由一間街坊小店，慢慢做到跨區名店。</p></div><img alt="" src="./friend0-59fc20461f40.webp"></div>
+  <section><b>近期打磨</b><h3>繁忙晚市，拍檔幫到手</h3><p>改善多人同場嘅流暢度、繁忙時等餐時間，同手機裝修手勢。</p></section>
+  <section><b>下一步構思</b><h3>熟客送嘅手信，擺出嚟！</h3><p>想將街坊送嘅紀念品、同拍檔嘅合照，變成可以擺喺店入面嘅收藏。</p></section>
+  <section><b>長遠構思</b><h3>帶住招牌菜去旅行</h3><p>探索台北、東京等新城市嘅地道餐牌，亦想試吓畀朋友互相探店。</p></section>
+  <footer>以上係研發方向，內容同推出日期未定。</footer>
+ </div>
+</dialog>
+<dialog class="sheet480" id="new593" aria-labelledby="newTitle593">
+ <header><h2 id="newTitle593">從零開始</h2><button type="button" aria-label="取消" data-close480>×</button></header>
+ <article><h3>由第一杯奶茶開始</h3><p>新一局會獨立儲存。原有進度會保留，返主選單撳等級就可以揀返。</p>
+ <button type="button" id="confirm593">另開新局</button><p id="error593" hidden>無法使用本機存檔，請先檢查瀏覽器設定。</p></article>
+</dialog>
+<dialog class="sheet480" id="books593" aria-labelledby="booksTitle593">
+ <header><h2 id="booksTitle593">揀存檔</h2><button type="button" aria-label="關閉" data-close480>×</button></header>
+ <div id="list593"></div>
+</dialog>
 <dialog class="sheet480" id="news480" aria-labelledby="newsTitle480">
  <header><h2 id="newsTitle480">遊戲公告</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
- <article><small>MEOW KEE　/　v0.59.2 · 佈置後繼續營業</small>
- <h3>茶記拍檔</h3><p>喺「員工」撳頭像睇專長、試制服。升到 Lv.12 後，可以揀人做門面。親自招呼相熟街坊，仲有合照留念。</p><h3>旺角街坊相簿</h3><p>堂食埋單留足印。喺「經營」打開相簿，撳剪影睇線索，揀一位想遇見嘅街坊。熟客會叫私房單、送手信，仲可以擺佢嘅立牌。</p><h3>旺角新鮮上架</h3><p>「餐品」揀心水加配同分享菜，「建設」換新裝。收藏 6 款即獎 $80。旺角收枱儲小費，下次返嚟自動入帳。</p>
+ <article><small>MEOW KEE　/　v0.59.3 · 旺角試玩室</small>
+ <h3>一部手機，多間小店</h3><p>從零開始會另存新局。想試唔同階段，去「旺角試玩」揀一間，離開後示範場會重設。</p><h3>茶記拍檔</h3><p>喺「員工」撳頭像睇專長、試制服。升到 Lv.12 後，可以揀人做門面。親自招呼相熟街坊，仲有合照留念。</p><h3>旺角街坊相簿</h3><p>堂食埋單留足印。喺「經營」打開相簿，撳剪影睇線索，揀一位想遇見嘅街坊。熟客會叫私房單、送手信，仲可以擺佢嘅立牌。</p><h3>旺角新鮮上架</h3><p>「餐品」揀心水加配同分享菜，「建設」換新裝。收藏 6 款即獎 $80。旺角收枱儲小費，下次返嚟自動入帳。</p>
  <p>由旺角三張枱開始，沖奶茶、焗菠蘿油，請貓咪拍檔一齊開店。</p>
  <h3>老闆 Lv.7 開放擴建</h3>
  <p>入「佈置」預覽新樓面，首次擴建 $800。想試晒七級，可以去試玩室。</p>
@@ -49,37 +70,39 @@
  </article>
 </dialog>
 <dialog class="sheet480" id="labs480" aria-labelledby="trialTitle480">
- <header><h2 id="trialTitle480">試玩室</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
- <div id="trialGrid480"><p>試玩唔會改動正式進度。</p>
-<a id="trial590" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=team&amp;v=0592"><b>茶記拍檔</b><small>試衫同睇合照 · 不存檔</small></a>
-<a id="trial580" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=album&amp;v=0592"><b>街坊相簿</b><small>試睇角色 · 不存檔</small></a>
-<a id="trial570" href="?play=story&amp;school=profit&amp;room=studio&amp;v=0592"><b>自由裝修</b><small>試襯花園 · $400,000 試玩金</small></a>
-<a id="trial160" href="?play=story&amp;school=solo&amp;v=0592"><b>由零試玩</b><small>三張枱起步 · 不存檔</small></a>
-<a href="?play=story&amp;school=profit&amp;boss=1&amp;counter=8&amp;v=0592"><b>八枱廚房</b><small>輕撳快煮 · 長按手作</small></a>
-<a href="?play=story&amp;school=profit&amp;boss=1&amp;counter=18&amp;auto=1&amp;v=0592"><b>滿級廚房</b><small>18 張枱 · 14 部融合機</small></a>
-<details class="lab550"><summary>更多試玩場</summary><div><a id="trial470" href="?play=story&amp;school=profit&amp;room=build&amp;v=0592"><b>七級擴建</b><small>$400,000 試玩金</small></a>
-<a id="trial530" href="?play=story&amp;school=profit&amp;boss=1&amp;tea=1&amp;v=0592"><b>下午茶配搭</b><small>配茶點 · 儲街坊口碑</small></a>
-<a id="trial520"  href="?play=story&amp;school=profit&amp;boss=1&amp;review=3&amp;v=0592"><b>旺角摘星</b><small>差一組晚市　·　不存檔</small></a>
-<a id="trial510" href="?play=story&amp;school=profit&amp;boss=1&amp;street=1&amp;v=0592"><b>旺角招牌菜</b><small>試做茶水冰室 · 留住回頭客</small></a>
-<a id="trial500" href="?play=story&amp;school=profit&amp;boss=1&amp;team=1&amp;v=0592"><b>金牌拍檔</b><small>試配員工 · 旺角名店</small></a>
-<a id="trial490" href="?play=story&amp;school=profit&amp;boss=1&amp;v=0592"><b>四市策略</b><small>試配餐市同冰室孖寶</small></a>
-<a id="trial450" href="?play=story&amp;school=profit&amp;v=0592"><b>旺角晚市</b><small>1 位廚師 · 8 部副機</small></a>
-<a id="trial441" href="?play=story&amp;school=hire&amp;kitchen=3&amp;v=0592"><b>融合練習</b><small>滿格試合併副機</small></a>
-<a id="trialLink440" href="?play=story&amp;school=hire&amp;kitchen=2&amp;v=0592"><b>半自由廚房</b><small>調位、升級同加副機</small></a>
-<a id="trial430" href="?play=story&amp;school=hire&amp;kitchen=1&amp;v=0592"><b>一人廚房</b><small>兩枱試排程</small></a>
-<a id="trial220" href="?play=story&amp;school=recipes&amp;v=0592"><b>手作練習室</b><small>14 款餐品</small></a>
+ <header><h2 id="trialTitle480">旺角試玩室</h2><button aria-label="關閉" type="button" data-close480>×</button></header>
+ <div id="trialGrid480"><p>即揀即玩 · 六個階段不存檔</p>
+<a class="stop593" id="trial160" href="?play=story&amp;school=solo&amp;v=0593"><img alt="" loading="lazy" src="./friend1-5c3c2cbe4821.webp"><span>開張</span><b>三枱小店</b><small>親手沖第一杯茶</small></a>
+<a class="stop593" id="trial250" href="?play=story&amp;school=hire&amp;v=0593"><img alt="" loading="lazy" src="./friend2-75d7f5f28b16.webp"><span>起步</span><b>第一位拍檔</b><small>試請廚師或侍應</small></a>
+<a class="stop593" id="trial4593" href="?play=story&amp;school=breakfast&amp;v=0593"><img alt="" loading="lazy" src="./friend3-b35a63206daf.webp"><span>小店</span><b>四枱早餐</b><small>奶茶配菠蘿油</small></a>
+<a class="stop593" id="trial8593" href="?play=story&amp;school=profit&amp;boss=1&amp;counter=8&amp;review=2&amp;v=0593"><img alt="" loading="lazy" src="./friend0-59fc20461f40.webp"><span>中期</span><b>八枱廚房</b><small>一星挑戰二星</small></a>
+<a class="stop593" id="trial12593" href="?play=story&amp;school=profit&amp;boss=1&amp;counter=12&amp;auto=1&amp;v=0593"><img alt="" loading="lazy" src="./friend1-5c3c2cbe4821.webp"><span>後期</span><b>十二枱晚市</b><small>團隊自動接單</small></a>
+<a class="stop593" id="trial18593" href="?play=story&amp;school=profit&amp;boss=1&amp;counter=18&amp;auto=1&amp;v=0593"><img alt="" loading="lazy" src="./friend2-75d7f5f28b16.webp"><span>滿級</span><b>十八枱大店</b><small>14 部融合機</small></a>
+<details class="lab550"><summary>更多玩法 · 裝修、街坊、摘星</summary><div><a id="trial590" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=team&amp;v=0593"><b>茶記拍檔</b><small>試衫同睇合照 · 不存檔</small></a>
+<a id="trial580" href="?play=story&amp;school=profit&amp;counter=8&amp;boss=1&amp;auto=1&amp;room=album&amp;v=0593"><b>街坊相簿</b><small>試睇角色 · 不存檔</small></a>
+<a id="trial570" href="?play=story&amp;school=profit&amp;room=studio&amp;v=0593"><b>自由裝修</b><small>試襯花園 · $400,000 試玩金</small></a>
+<a id="trial470" href="?play=story&amp;school=profit&amp;room=build&amp;v=0593"><b>七級擴建</b><small>$400,000 試玩金</small></a>
+<a id="trial530" href="?play=story&amp;school=profit&amp;boss=1&amp;tea=1&amp;v=0593"><b>下午茶配搭</b><small>配茶點 · 儲街坊口碑</small></a>
+<a id="trial520"  href="?play=story&amp;school=profit&amp;boss=1&amp;review=3&amp;v=0593"><b>旺角摘星</b><small>差一組晚市　·　不存檔</small></a>
+<a id="trial510" href="?play=story&amp;school=profit&amp;boss=1&amp;street=1&amp;v=0593"><b>旺角招牌菜</b><small>試做茶水冰室 · 留住回頭客</small></a>
+<a id="trial500" href="?play=story&amp;school=profit&amp;boss=1&amp;team=1&amp;v=0593"><b>金牌拍檔</b><small>試配員工 · 旺角名店</small></a>
+<a id="trial490" href="?play=story&amp;school=profit&amp;boss=1&amp;v=0593"><b>四市策略</b><small>試配餐市同冰室孖寶</small></a>
+<a id="trial450" href="?play=story&amp;school=profit&amp;v=0593"><b>旺角晚市</b><small>1 位廚師 · 8 部副機</small></a>
+<a id="trial441" href="?play=story&amp;school=hire&amp;kitchen=3&amp;v=0593"><b>融合練習</b><small>滿格試合併副機</small></a>
+<a id="trialLink440" href="?play=story&amp;school=hire&amp;kitchen=2&amp;v=0593"><b>半自由廚房</b><small>調位、升級同加副機</small></a>
+<a id="trial430" href="?play=story&amp;school=hire&amp;kitchen=1&amp;v=0593"><b>一人廚房</b><small>兩枱試排程</small></a>
+<a id="trial220" href="?play=story&amp;school=recipes&amp;v=0593"><b>手作練習室</b><small>14 款餐品</small></a>
 <button type="button" id="practice69"><b>斬叉燒飯</b><small>練刀法同擺碟</small></button>
-<a id="trial250" href="?play=story&amp;school=hire&amp;v=0592"><b>第一位拍檔</b><small>試請第一位幫手</small></a>
-<a id="trialBun260" href="?play=story&amp;school=bun&amp;v=0592"><b>菠蘿油</b><small>三杯奶茶之後</small></a>
-<a id="trialPath260" href="?play=story&amp;school=career&amp;stage=120&amp;v=0592"><b>技能分配</b><small>試配 100 點技能</small></a>
-<a id="freeTrial170" href="?play=story&amp;school=free&amp;v=0592"><b>指揮阿喵</b><small>拖餐幫手</small></a>
-<a id="try140" href="?play=story&amp;school=walk&amp;v=0592"><b>試做貓老闆</b><small>改名同行路</small></a>
-<a id="look240" href="?play=story&amp;school=walk&amp;look=art&amp;v=0592"><b>阿喵造型館</b><small>睇廚具同枱凳</small></a>
-<a id="mapTrial130" href="?play=story&amp;school=map&amp;v=0592"><b>香港地圖</b><small>旺角一星</small></a>
-<a id="trial280" href="?play=story&amp;school=venture&amp;v=0592"><b>分店投資</b><small>90 秒短約</small></a>
-<a id="practice124" href="?play=story&amp;school=skills&amp;v=0592"><b>三大流派</b><small>Lv.41 · 獨立存檔</small></a>
-<a id="practice125" href="?play=story&amp;school=mastery&amp;v=0592"><b>滿級旺角店</b><small>Lv.120 · 獨立存檔</small></a>
-<a id="schoolLink110" href="?play=story&amp;school=1&amp;v=0592" hidden><b>新手試玩</b><small>獨立存檔</small></a>
+<a id="trialBun260" href="?play=story&amp;school=bun&amp;v=0593"><b>菠蘿油</b><small>三杯奶茶之後</small></a>
+<a id="trialPath260" href="?play=story&amp;school=career&amp;stage=120&amp;v=0593"><b>技能分配</b><small>試配 100 點技能</small></a>
+<a id="freeTrial170" href="?play=story&amp;school=free&amp;v=0593"><b>指揮阿喵</b><small>拖餐幫手</small></a>
+<a id="try140" href="?play=story&amp;school=walk&amp;v=0593"><b>試做貓老闆</b><small>改名同行路</small></a>
+<a id="look240" href="?play=story&amp;school=walk&amp;look=art&amp;v=0593"><b>阿喵造型館</b><small>睇廚具同枱凳</small></a>
+<a id="mapTrial130" href="?play=story&amp;school=map&amp;v=0593"><b>香港地圖</b><small>旺角一星</small></a>
+<a id="trial280" href="?play=story&amp;school=venture&amp;v=0593"><b>分店投資</b><small>90 秒短約</small></a>
+<a id="practice124" href="?play=story&amp;school=skills&amp;v=0593"><b>三大流派</b><small>Lv.41 · 獨立存檔</small></a>
+<a id="practice125" href="?play=story&amp;school=mastery&amp;v=0593"><b>滿級旺角店</b><small>Lv.120 · 獨立存檔</small></a>
+<a id="schoolLink110" href="?play=story&amp;school=1&amp;v=0593" hidden><b>新手試玩</b><small>獨立存檔</small></a>
 </div></details></div>
 </dialog>
 </section><div id="app"></div><div id="grade"></div>
@@ -130,7 +153,7 @@
 </dialog>
 <button type="button" id="wide410"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#563426" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h14V10m-9 10v-7h4v7" stroke="currentColor"/></svg>全店</button>
 
-<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0592">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
+<output id="score340" hidden aria-live="polite"></output><div id="dishFlash230" aria-hidden="true" hidden></div><dialog id="recipes220" aria-label="手作練習室"><header><a href="?v=0593">‹ 主選單</a><strong>手作練習室</strong><small>不存檔</small></header><p>揀一款試吓，完成後可以再揀。</p><div></div></dialog>
 <dialog id="choose310"><header>手作餐品<form method="dialog"><button>返回</button></form></header><section></section></dialog><dialog id="cook220"  aria-labelledby="name220"><header><i id="dish220"></i><div><small id="step220"></small><strong id="name220"></strong></div><button id="quit220">稍後再做</button></header><div id="tabs230" aria-label="製作步驟"></div>
 <div id="board220" aria-describedby="task220 note220"><svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="art230"></g><g id="stage230"></g></svg><span id="feedback230" role="status" hidden></span></div>
 <footer><strong id="result230" hidden></strong><h3 id="task220" aria-live="polite"></h3><div id="note220"></div><button id="action230" hidden></button><button id="again230" hidden>再整一份</button></footer></dialog>
@@ -271,8 +294,8 @@
  </div>
 </section>
 <button id="hire270" hidden></button>
-<script src="./dispatch-0591-62d3ed57c82f.js"></script>
-<script src="./restaurant-0592-2e3689d5d283.js"></script>
+<script src="./dispatch-0593-0d9f928c8ecd.js"></script>
+<script src="./restaurant-0593-ce943eb8a79a.js"></script>
 <script src="./fallback-0130-9808f858693b.js"></script></body><!--
 The MIT License
 
