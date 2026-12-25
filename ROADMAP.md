@@ -1,5 +1,13 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.59.2　佈置後繼續營業　2026-12-24
+
+[主畫面](https://jackie971205.github.io/meowkee-3d/?v=0592) · [獨立新手試玩](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0592)
+
+- 修復新手第 6 枱儲存免費木枱後可能停喺餐廳畫面嘅問題。放手後由介面補上完成提示，領取開張獎金就可以繼續。保留防誤觸、原有佈局及存檔格式。
+- Chrome 390×844 用舊版教學進度實測，擺好第 4 張枱、領獎、帶客、落單，奶茶進入製作，全程毋須重新載入。
+- 10 次模擬開局全部完成 15 枱。4、8、12、18 枱測試取消、儲存再營業，全部恢復出餐收款。原有 64 項回歸通過。未做實體手機驗收。
+
 **0.59.1　出餐枱拖送**　2026-12-24
 
 [主畫面](https://jackie971205.github.io/meowkee-3d/?v=0591)　｜　[由零試玩](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0591)　｜　[菠蘿油教學](https://jackie971205.github.io/meowkee-3d/?play=story&school=bun&v=0591)

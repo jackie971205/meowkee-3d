@@ -11,7 +11,7 @@
   "print420-4f6cfaa23faa.webp": "4f6cfaa23faa7b5ea1bb19ced0fb16819332777c",
   "fallback-0130-9808f858693b.js": "9808f858693b9d4f56f5afc0d571396b18b645f6",
   "staff-0420-b59c5783f32c.js": "b59c5783f32c242126e96ec9b2ad44cadd50e547",
-  "index.html": "563a4ac94be3507e00ab0cfc618e836cd6a39b9c",
+  "index.html": "6253bb5d8056b3968d55a0ece189ea8e4fd6b009",
   "tests/owner-0130.cjs": "1ed3181b423e54602165bea8f60dd0706585e823",
   "tests/hero-0140.cjs": "600a46897f1697642e501f7dcce0f82c60d72a02",
   "tests/model-0150.cjs": "22d30dd37321315e79a32f1e4051ddbdfcfdfa1c",
@@ -26,7 +26,7 @@
   "tests/economy-0270.cjs": "22a0dbc786c9dc94e585f797dfaac3ad123fc785",
   "tests/ventures-0280.cjs": "6ce96964bbaea01f09bd761d6b5595931411fa67",
   "tests/locale-0300.cjs": "62f0dc752dfdd6409f21db3817437860d308f7f1",
-  "ROADMAP.md": "ca3587190b9b80b1ba4480b049cbf503b72ebe68",
+  "ROADMAP.md": "b5e7c985ecd59e7feb231caecf812919484f131b",
   "AGENTS.md": "b3b2bfd36f4bd0392c9b84e8fd116fab0b85aba1",
   "tests/opening-0330.cjs": "bf71bdcb946d914d0608a5f20be8c1e47e17d98b",
   "tests/coach-0310.cjs": "37ca433703022496ca68acafc8fcc517a6402606",
@@ -56,7 +56,7 @@
   "tests/rounds-0470.cjs": "5e885f5ccdbf6edcd76b123370238ec6a8b14162",
   "tests/tier-0470.cjs": "e057d309439b33261b19fe854900e455cac6c434",
   "tests/score-0480.cjs": "7e86f916a97c47c63d4228b89893a6b7ece759c9",
-  "tests/welcome-0480.cjs": "270b6b630b3025de9b8977c899006b9a7fb7f5c1",
+  "tests/welcome-0480.cjs": "d27de0bfdedd2b2e88a4f6e228a354fbdbefcac4",
   "welcome-c-0480-ee9770e99fca.webp": "ee9770e99fca011d1a13df48ab969eb1d33eab6b",
   "welcome-cw-0480-baef708914ac.webp": "baef708914acb88aac55c85f13b7ab26e87944a6",
   "welcome-logo-0480-f889931171c9.webp": "f889931171c96aa2e090d64927401036a55fa83e",
@@ -105,5 +105,8 @@
   "tests/orders-0540.cjs": "66be59ac8afd2e66bf7c57cfab5e3db2307a6543",
   "tests/pass-0591.cjs": "636ea90df19069f1bf52db0b5becb621dca98147",
   "tests/patience-0560.cjs": "e0a7ef88e17f0368f3c35e30234ab41eeeebab75",
-  "tests/rack-0591.cjs": "1b0941cde8ee6a1a9374f0f20e5722949c0f7dff"
+  "tests/rack-0591.cjs": "1b0941cde8ee6a1a9374f0f20e5722949c0f7dff",
+  "restaurant-0592-2e3689d5d283.js": "2e3689d5d2837fc7ef83edb418175e287ac57281",
+  "tests/ops-0592.cjs": "9089cf475a76b92bede99927f17ee76691f49be1",
+  "tests/resume-0592.cjs": "cf6aa7aea1ed9c9c960fa9077e46e3508899b5cc"
 }
