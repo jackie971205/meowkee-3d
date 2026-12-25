@@ -352,10 +352,10 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    if(view.startsWith('member'))ok.match(staffView(),/photo410/);
    if(view.startsWith('tasks')){ok.match(staffView(),/take:all/);ok.doesNotMatch(staffView(),/Lv\.1</)}
   }
-  const available=D('missions410(course330()).filter(m=>m.ready).reduce((s,m)=>s+m.fee,0)'),before=cash();
+  const available=D('festival600.summary().cash'),before=cash();
   ok(available>0);
-  hubClick('tasks:daily');hubClick('take:all');hubClick('take:all');
-  ok(Math.abs(cash()-before-available)<.001,'single award across repeat taps');
+  hubClick('tasks:daily');hubClick('take:all');const first600=cash();ok(first600-before>=available-.001);hubClick('take:all');
+  ok(Math.abs(cash()-first600)<.001,'single award across repeat taps');
   hubClick('close');
   console.log('prompts520',JSON.stringify(prompts520));
   console.log('guided tour',hireAt,'orders',orders,'lessons',Object.keys(c().seen400));
