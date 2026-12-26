@@ -32,7 +32,12 @@ s=s.replace("b.style.left='170px';b.style.top='490px';", `
     ok(Math.abs((point.x+1)*innerWidth/2-x)<.52);
     ok(Math.abs((1-point.y)*innerHeight/2-y)<.52);
     ok(!b.hidden&&!node('pass350').hidden,'pass not reachable');
-    if(n()<4){
+    if(n()>0&&n()<4&&Number.isInteger(c().ops610)){
+     ok(node('route591').hidden&&node('end591').hidden,'a successful drag retires the teaching route');
+     ok(!node('hint330').textContent.includes('拖'),'no repeated delivery hint');
+     ok(w>=44,'later pickups retain a usable touch target');
+    }
+    if(n()===0||n()<4&&!Number.isInteger(c().ops610)){
      ok(!node('route591').hidden,'tutorial route');
      ok(!node('end591').hidden,'destination');
      ok.equal(parseFloat(node('route591').style.left),x);

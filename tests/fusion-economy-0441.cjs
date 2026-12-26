@@ -3,14 +3,14 @@
  Set only starting inventory, availability and roster. Averages are operating
  income before capital cost. Start from supplied late or top campaign fixtures.
 */
-// Main shop, 14 physical bays, 8 active dishes and 10 or 14 unlocked.
+// Main shop, 14 physical bays, all unlocked dishes active from v0.61 and 10 or 14 unlocked.
 // GEAR=2 DISHES=10 MACHINE=bench node tests/economy-0270.cjs fusion441 41 late idle 180 mixed
 // GEAR=2 DISHES=10 MACHINE=dual node tests/economy-0270.cjs fusion441 41 late idle 180 mixed
 // GEAR=2 DISHES=14 MACHINE=all COOKS=1 node tests/economy-0270.cjs fusion441 41 late idle 180 mixed
 module.exports=({D,R,W,Cw,ok,shop})=>{
 const dishCount=Number(process.env.DISHES||10),gearLevel=Number(process.env.GEAR||1);
 const cooks=Number(process.env.COOKS||0),mode=process.env.MACHINE||'none';
-const active=Math.min(dishCount,8),priority=[0,2,3,4,6,5,1,7];
+const active=shop().profile.supply610?dishCount:Math.min(dishCount,8),priority=[0,2,3,4,6,5,1,7];
 ok([10,14].includes(dishCount));ok([1,2,3].includes(gearLevel));
 ok(['none','bench','dual','all','shelf','first'].includes(mode));
 if(mode==='bench')ok.equal(dishCount,10);

@@ -75,7 +75,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  const bun=()=>{
   const b=node('board220'),game=D('cook220');b.getBoundingClientRect=()=>({left:0,top:0,width:400,height:320});
   const drag=(...pts)=>{b.onpointerdown(ptr210(...pts[0]));for(const v of pts.slice(1)){advance(137);b.onpointermove(ptr210(...v))}b.onpointerup(ptr210(...pts.at(-1)))};
-  if(n()===3)ok(node('quit220').hidden);ok(game.active);drag([124,177],[251,174],[137,180],[248,174]);
+  if(n()===3)ok(!node('quit220').hidden,'return remains visible during first bun');ok(game.active);drag([124,177],[251,174],[137,180],[248,174]);
   if(process.env.FIFTY&&n()===3){advance(30500);ok(node('step220').textContent.includes('不限時'))}
   drag([228,163],[325-game.test,159]);drag([98,265],[216,168]);ok(!game.active);ok(c().made)
  };
@@ -114,6 +114,10 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
  const prompts520=[];
 
  function respond(){
+  // v0.61 success ledger. A coupon now waits until the player chooses to open it.
+  if(!hub.open&&Number.isInteger(c().ops610)&&c().seen400?.offer552&&D('voucher390(course330())')&&hireAt==null){
+   ok(!hub.open);D("open390('recruit')");ok(hub.open);
+  }
   if(brief.open){
    frozen();
    const body=node('body400');
@@ -129,7 +133,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   }
   if(hub.open){
    frozen();
-   if(hub.dataset.lesson400==='hire'){
+   if(hub.dataset.lesson400==='hire'||Number.isInteger(c().ops610)&&D('voucher390(course330())')){
     // A resized WebGL buffer must repaint even when the simulation is paused.
     const timeBefore=D('nn');
     D('zl()');ok(D('redraw410'));D('Z0()');ok(!D('redraw410'));ok.equal(D('nn'),timeBefore);
@@ -140,7 +144,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
     ok.equal(D('crew70.team().length'),chef?1:0);
     ok.equal(D('wr()'),chef?0:1);
     ok.match(node('inside390').innerHTML,/data-hub="use"/);
-    hubClick('close');ok(!hub.open,'can postpone');D("open390('staff')");ok(hub.open);ok.match(node('inside390').innerHTML,/data-hub="use"/);
+    hubClick('close');ok(!hub.open,'can postpone');D("open390('recruit')");ok(hub.open);ok.match(node('inside390').innerHTML,/data-hub="use"/);
     const bal=cash();hireAt=n();hubClick('use');
     ok(c().used390,'sponsored second hire must succeed');
     ok(!brief.open&&!hub.open&&c().seen400.team,'hire confirmation must not interrupt service');
@@ -174,6 +178,16 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
 
  for(let z=0;z<12000&&(!c().done||prev<goal);z++){
   if(n()<goal)tick(2);
+  if(Number.isInteger(c().ops610)&&!c().done){
+   const tip=node('hint330').textContent||'';
+   if(n()>0){
+    ok(c().ops610&1,'seated once');ok(c().ops610&2,'ordered once');
+    ok(c().ops610&8,'delivered once');ok(c().ops610&16,'paid once');
+    ok.doesNotMatch(tip,/撳「收錢」|按住門口客人|拖到空枱|拖到有座位|撳客人上面|由出餐枱拖/);
+    if(c().ops610&32){ok(node('demo290').hidden,'no repeat gesture');ok.doesNotMatch(tip,/抹布/)}
+   }
+   if(n()>1)ok.equal(c().ops610,127,'all six actions plus boost complete');
+  }
   if(process.env.MATES500){
    const lv=D('school110.level()'),go=D('live490()');
    if(!go)ok(!D('mates500.roster().length'));
@@ -192,7 +206,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   if(!guided&&process.env.VOUCHER390&&n()===10&&!c().used390){
    const hub=node('hub390');hub.showModal=()=>hub.open=true;hub.close=()=>hub.open=false;
    const hit=k=>hub.onclick({target:{closest:()=>({dataset:{hub:k}})}});
-   const before=cash();ok(R[2].unlocked);R[2].unlocked=false;D('rankPaint350()');ok(R[2].unlocked);ok.equal(cash(),before);D("open390('staff')");
+   const before=cash();ok(R[2].unlocked);R[2].unlocked=false;D('rankPaint350()');ok(R[2].unlocked);ok.equal(cash(),before);D("open390('recruit')");
    ok(node('inside390').innerHTML.includes('data-hub="use"'));
    hit('use');ok(c().used390);ok.equal(cash(),before);
    ok.equal(D('wr()'),1);ok.equal(D('crew70.team().length'),1);
@@ -258,7 +272,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
    if(ticket){
     ok(!ticket.hidden&&ticket.dataset.mode330==='staff');
     ok.match(ticket.pair350.play.innerHTML,/小遊戲/);
-    ok.match(node('hint330').textContent,/廚師煮緊.+長按接手，連撳加速/);
+    ok.match(node('hint330').textContent,/廚師煮緊.+長按接手/);
     press(ticket.pair350.play);
     ok(F.job?.hand180||H.brewing()||D('cook220.active'),'cannot take over '+ticket.row330.id);
     console.log('takeover',ticket.row330.id);took=true;continue
@@ -342,6 +356,11 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   ok(hireAt>=8&&hireAt<=10,'must teach before table 11');
   if(c().seen400.queue)ok.equal(orders,0,'order tip must not force-open the book');
   if(D('dayView67().i')>0)ok(c().seen400.market,'missing first shift lesson');
+  if(process.env.LEARN610){
+   ok.equal(c().ops610,127);ok(c().seen400.offer552&&c().used390);ok(!hub.open);
+   console.log('PASS v0.61 task ledger, first-only cues and optional voucher',n(),c().ops610,hireAt);
+  }
+  if(!process.env.LEARN610){
   const staffView=()=>node('inside390').innerHTML;
   D("open390('staff')");
   ok.match(staffView(),/data-hub="member:0"/);ok.match(staffView(),/data-hub="member:1"/);
@@ -359,6 +378,7 @@ module.exports=({D,F,ok,W,H,R,tick,wait,cash,key,node,clock,advance,ptr210,seat2
   hubClick('close');
   console.log('prompts520',JSON.stringify(prompts520));
   console.log('guided tour',hireAt,'orders',orders,'lessons',Object.keys(c().seen400));
+  }
  }
  if(process.env.MATES500){
   ok(opened500>0);ok(D('live490()'));

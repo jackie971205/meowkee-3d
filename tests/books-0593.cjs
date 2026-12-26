@@ -9,6 +9,7 @@ if(process.argv[2]){
     .replace('nodes={},store={}',"nodes={},store=JSON.parse(fs.readFileSync(0,'utf8'))")
     .replace('localStorage:{getItem:',"localStorage:{get length(){return Object.keys(store).length},key:i=>Object.keys(store)[i],getItem:");
  new Function('require',h+`
+ if(process.env.SC.includes('crew=48')&&(D('school110.level()')!==48||D('team410().length')!==9))throw Error('Lv48 demo not full');
  const start=[D('cn.length'),Math.round(cash())],m=mkBooks593;
  W.save();const rows=m.entries(localStorage,D('mkReadStory60')).map(r=>r.id);
  console.log('RESULT'+JSON.stringify({store,start,rows,selected:m.active(localStorage),id:m.id}));
@@ -39,5 +40,7 @@ stages.forEach(([,url],i)=>{
  const a=run(url.replaceAll('&amp;','&'));assert.equal(JSON.stringify(db)===before,true,'stage must not write');
  assert.equal(a.start[0],[3,3,4,8,12,18][i]);if(i===2)assert.equal(a.start[1],2072)
 });
+const extra=fs.readFileSync('index.html','utf8').match(/id="crewTest640" href="\?play=([^"]+)"/)[1];
+assert.deepEqual(run(extra.replaceAll('&amp;','&')).start,[12,98000]);assert.equal(JSON.stringify(db)===before,true,'Lv48 demo must not write');
 assert.equal(run('story&slot=0').selected,'0');assert.equal(snapshot(key),preserved);
-assert.equal(run('story').id,'0');console.log('PASS switching, independent games, all six stage links');
+assert.equal(run('story').id,'0');console.log('PASS switching, independent games, all six stage links and Lv.48');
