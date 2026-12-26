@@ -1,0 +1,163 @@
+{
+  "release": "v0.68.0",
+  "pass": true,
+  "method": "Node. Real game handlers, mock DOM and memory-only storage. Synthetic test saves. No browser or device claims.",
+  "scenarios": [
+    "stability-0670",
+    "growth-swap-0640",
+    "growth-0640",
+    "market-0640",
+    "floors-0640",
+    "journal-0640",
+    "worker-ui-0640",
+    "staff-live-0680"
+  ],
+  "legacy": [
+    {
+      "source": "legacy-energy48",
+      "level": 48,
+      "tables": 4,
+      "groups": 2,
+      "originalFunds": true
+    },
+    {
+      "source": "v0.64.0",
+      "level": 50,
+      "tables": 8,
+      "groups": 8,
+      "originalFunds": true
+    },
+    {
+      "source": "v0.66.0",
+      "level": 50,
+      "tables": 8,
+      "groups": 8,
+      "originalFunds": true
+    }
+  ],
+  "live": {
+    "reloads": 27,
+    "edits": 14,
+    "staffCap": 7,
+    "floor": 5,
+    "chefs": 2,
+    "groups": 8,
+    "ordersToServe": 28,
+    "groupsPaid": 8,
+    "gameSeconds": 26.5
+  },
+  "branches": {
+    "visits": 8,
+    "conversion": "house > ship > house",
+    "homePeriodBoundaries": 4,
+    "branchPeriodBoundaries": 4,
+    "draftGuards": [
+      "openNext",
+      "visit",
+      "importSaveCode"
+    ]
+  },
+  "training": {
+    "owner": 48,
+    "roster": [
+      "c0",
+      "w0"
+    ],
+    "successfulActions": 120,
+    "cap": 60,
+    "capWork": 22000,
+    "reload": true,
+    "rejectDoubleCharge": true
+  },
+  "market": {
+    "owner": 48,
+    "cap": 7,
+    "offers": [
+      {
+        "role": "chef",
+        "name": "荔枝",
+        "stars": 5,
+        "cost": 28180
+      },
+      {
+        "role": "floor",
+        "name": "青檸",
+        "stars": 5,
+        "cost": 16172
+      }
+    ],
+    "freeReturn": true,
+    "invalidOffersRejected": true,
+    "rollback": true
+  },
+  "legacyFloor": {
+    "swap": [
+      "w0",
+      "w11",
+      "w0"
+    ],
+    "from": 7,
+    "to": 8,
+    "outfit": 1,
+    "cards": 3
+  },
+  "journal": {
+    "employees": 192,
+    "uniqueLines": 192,
+    "uniquePortraits": 192,
+    "matchedGuests": 24,
+    "floorCharacters": 12,
+    "wardrobePoses": 36,
+    "photoPersistence": true
+  },
+  "staffUI": {
+    "pass": true,
+    "lv": 48,
+    "old": 7,
+    "new": 8,
+    "cost": 235,
+    "profile": true,
+    "compare": true
+  },
+  "allMax": {
+    "pass": true,
+    "owner": 48,
+    "staff": 6,
+    "level": 60,
+    "paidUpgrades": 6,
+    "pairedBills": 6,
+    "swapped": [
+      {
+        "role": "floor",
+        "stars": 5,
+        "restored": "w0",
+        "returnedFree": true
+      },
+      {
+        "role": "chef",
+        "stars": 5,
+        "restored": "c0",
+        "returnedFree": true
+      }
+    ],
+    "reloads": 5,
+    "layouts": 4,
+    "photoCounts": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "outfits": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ]
+  },
+  "fixtureNotes": "Step across each meal boundary. Inject cash and work credit for threshold tests. For allMax set each member to Lv.59 and seed photo counts, then pay for the final level. Repeat each matching synthetic bill twice to ensure only one photo. Staff limits vary with fixture progression."
+}

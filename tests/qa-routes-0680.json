@@ -1,0 +1,591 @@
+{
+  "build": {
+    "index.html": "a9f36481b4c2f581cff7e22ee314020d1baef1f9d6ef5aafdbfe1ae355436531",
+    "restaurant-0660-4e2a214f7111.js": "18676906a06241704c2b346af6257a16b79b5397accd5b03de4a1b46a70719e2",
+    "dispatch-0660-4151e96a1ff3.js": "022cdec6b3ce0f6e0b214e22dfe68d54aa86514d13d987e6af6312d0e3cdefac"
+  },
+  "routeProfiles": {
+    "auto": {
+      "n": 200,
+      "medians": {
+        "60min": {
+          "lv": 20.0,
+          "net": 21116.5,
+          "bills": 172.0,
+          "promos": 19.0,
+          "auto": 0.0,
+          "buys": 68.0,
+          "mainDishes": 7.0,
+          "skuLevels": 27.0,
+          "maxGap": 3.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 6.77,
+          "jarUnits": 3.35,
+          "vsAuto": 1.0
+        },
+        "180min": {
+          "lv": 32.0,
+          "net": 82748.0,
+          "bills": 497.5,
+          "promos": 19.0,
+          "auto": 0.0,
+          "buys": 184.0,
+          "mainDishes": 7.0,
+          "skuLevels": 71.0,
+          "maxGap": 3.0,
+          "homeGap": 3.0,
+          "noBuyAtHome": 2.0,
+          "walletUnits": 0.26,
+          "jarUnits": 3.48,
+          "vsAuto": 1.0
+        },
+        "720min": {
+          "lv": 49.0,
+          "net": 609772.5,
+          "bills": 2755.5,
+          "promos": 19.0,
+          "auto": 349.0,
+          "buys": 397.0,
+          "mainDishes": 7.0,
+          "skuLevels": 127.0,
+          "maxGap": 31.0,
+          "homeGap": 30.0,
+          "noBuyAtHome": 29.0,
+          "walletUnits": 0.11,
+          "jarUnits": 3.48,
+          "vsAuto": 1.0,
+          "holdUnits": 16.335
+        },
+        "2880min": {
+          "lv": 80.0,
+          "net": 7623759.5,
+          "bills": 13126.0,
+          "promos": 19.0,
+          "auto": 3218.0,
+          "buys": 935.5,
+          "mainDishes": 13.0,
+          "skuLevels": 198.0,
+          "maxGap": 41.0,
+          "homeGap": 39.5,
+          "noBuyAtHome": 38.0,
+          "walletUnits": 0.13,
+          "jarUnits": 3.48,
+          "vsAuto": 1.0,
+          "holdUnits": 18.69
+        }
+      },
+      "qualifyingEvents": {
+        "firstStar": {
+          "n": 200,
+          "medianMin": 179.0
+        },
+        "branchMin": {
+          "n": 200,
+          "medianMin": 190.0
+        },
+        "lv48Min": {
+          "n": 200,
+          "medianMin": 642.0
+        },
+        "mongMin": {
+          "n": 0,
+          "medianMin": null
+        },
+        "seasonMin": {
+          "n": 0,
+          "medianMin": null
+        },
+        "first30minOverTen": {
+          "n": 0,
+          "medianMin": null
+        }
+      },
+      "p90GapMin": 44.0,
+      "lossPct": 0.0,
+      "holdCoverageAt48hPct": 5.645,
+      "holdOpenCoverageAt48hPct": 49.27
+    },
+    "casual": {
+      "n": 200,
+      "medians": {
+        "60min": {
+          "lv": 24.0,
+          "net": 36628.5,
+          "bills": 242.0,
+          "promos": 89.0,
+          "auto": 0.0,
+          "buys": 88.0,
+          "mainDishes": 7.0,
+          "skuLevels": 37.0,
+          "maxGap": 3.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 3.985,
+          "jarUnits": 3.48,
+          "vsAuto": 1.725
+        },
+        "180min": {
+          "lv": 37.0,
+          "net": 170601.5,
+          "bills": 819.5,
+          "promos": 290.0,
+          "auto": 0.0,
+          "buys": 234.0,
+          "mainDishes": 7.0,
+          "skuLevels": 96.0,
+          "maxGap": 6.0,
+          "homeGap": 5.0,
+          "noBuyAtHome": 4.0,
+          "walletUnits": 0.12,
+          "jarUnits": 3.48,
+          "vsAuto": 2.081
+        },
+        "720min": {
+          "lv": 54.0,
+          "net": 1332144.5,
+          "bills": 4042.5,
+          "promos": 1172.0,
+          "auto": 388.0,
+          "buys": 518.5,
+          "mainDishes": 9.0,
+          "skuLevels": 151.0,
+          "maxGap": 16.0,
+          "homeGap": 16.0,
+          "noBuyAtHome": 15.0,
+          "walletUnits": 0.12,
+          "jarUnits": 3.48,
+          "vsAuto": 2.208,
+          "holdUnits": 22.655
+        },
+        "2880min": {
+          "lv": 99.0,
+          "net": 15834908.5,
+          "bills": 19494.0,
+          "promos": 6369.0,
+          "auto": 3320.0,
+          "buys": 1116.0,
+          "mainDishes": 14.0,
+          "skuLevels": 241.0,
+          "maxGap": 22.0,
+          "homeGap": 21.0,
+          "noBuyAtHome": 20.0,
+          "walletUnits": 0.315,
+          "jarUnits": 3.48,
+          "vsAuto": 2.078,
+          "holdUnits": 22.81
+        }
+      },
+      "qualifyingEvents": {
+        "firstStar": {
+          "n": 200,
+          "medianMin": 108.5
+        },
+        "branchMin": {
+          "n": 200,
+          "medianMin": 115.0
+        },
+        "lv48Min": {
+          "n": 200,
+          "medianMin": 431.0
+        },
+        "mongMin": {
+          "n": 200,
+          "medianMin": 2239.0
+        },
+        "seasonMin": {
+          "n": 200,
+          "medianMin": 2239.0
+        },
+        "first30minOverTen": {
+          "n": 0,
+          "medianMin": null
+        }
+      },
+      "p90GapMin": 23.0,
+      "lossPct": 0.18,
+      "holdCoverageAt48hPct": 11.89,
+      "holdOpenCoverageAt48hPct": 98.895
+    },
+    "semi": {
+      "n": 200,
+      "medians": {
+        "60min": {
+          "lv": 29.0,
+          "net": 69213.0,
+          "bills": 348.5,
+          "promos": 196.0,
+          "auto": 0.0,
+          "buys": 138.0,
+          "mainDishes": 7.0,
+          "skuLevels": 62.0,
+          "maxGap": 3.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 0.5,
+          "jarUnits": 3.48,
+          "vsAuto": 3.278
+        },
+        "180min": {
+          "lv": 42.0,
+          "net": 317480.5,
+          "bills": 1198.5,
+          "promos": 613.5,
+          "auto": 13.5,
+          "buys": 315.0,
+          "mainDishes": 7.0,
+          "skuLevels": 116.0,
+          "maxGap": 6.0,
+          "homeGap": 3.0,
+          "noBuyAtHome": 2.0,
+          "walletUnits": 0.1,
+          "jarUnits": 3.48,
+          "vsAuto": 3.825
+        },
+        "720min": {
+          "lv": 62.0,
+          "net": 2483805.0,
+          "bills": 5536.5,
+          "promos": 2641.0,
+          "auto": 226.0,
+          "buys": 649.5,
+          "mainDishes": 11.0,
+          "skuLevels": 169.0,
+          "maxGap": 11.0,
+          "homeGap": 10.0,
+          "noBuyAtHome": 9.0,
+          "walletUnits": 0.11,
+          "jarUnits": 3.48,
+          "vsAuto": 4.068,
+          "holdUnits": 23.695
+        },
+        "2880min": {
+          "lv": 120.0,
+          "net": 27092322.0,
+          "bills": 26931.0,
+          "promos": 15141.0,
+          "auto": 1560.0,
+          "buys": 1180.5,
+          "mainDishes": 14.0,
+          "skuLevels": 270.0,
+          "maxGap": 31.0,
+          "homeGap": 31.0,
+          "noBuyAtHome": 30.0,
+          "walletUnits": 0.515,
+          "jarUnits": 3.59,
+          "vsAuto": 3.576,
+          "holdUnits": 21.075
+        }
+      },
+      "qualifyingEvents": {
+        "firstStar": {
+          "n": 200,
+          "medianMin": 72.0
+        },
+        "branchMin": {
+          "n": 200,
+          "medianMin": 80.0
+        },
+        "lv48Min": {
+          "n": 200,
+          "medianMin": 288.0
+        },
+        "mongMin": {
+          "n": 200,
+          "medianMin": 1402.5
+        },
+        "seasonMin": {
+          "n": 200,
+          "medianMin": 1402.5
+        },
+        "first30minOverTen": {
+          "n": 0,
+          "medianMin": null
+        }
+      },
+      "p90GapMin": 36.0,
+      "lossPct": 0.765,
+      "holdCoverageAt48hPct": 19.365,
+      "holdOpenCoverageAt48hPct": 146.925
+    },
+    "chef": {
+      "n": 200,
+      "medians": {
+        "60min": {
+          "lv": 31.0,
+          "net": 87960.5,
+          "bills": 392.5,
+          "promos": 241.0,
+          "auto": 0.0,
+          "buys": 134.0,
+          "mainDishes": 7.0,
+          "skuLevels": 58.5,
+          "maxGap": 3.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 2.225,
+          "jarUnits": 3.48,
+          "vsAuto": 4.154
+        },
+        "180min": {
+          "lv": 43.0,
+          "net": 404590.0,
+          "bills": 1340.0,
+          "promos": 730.5,
+          "auto": 28.0,
+          "buys": 329.0,
+          "mainDishes": 8.0,
+          "skuLevels": 126.0,
+          "maxGap": 6.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 0.09,
+          "jarUnits": 3.48,
+          "vsAuto": 4.838
+        },
+        "720min": {
+          "lv": 64.0,
+          "net": 3347413.5,
+          "bills": 6198.0,
+          "promos": 3184.0,
+          "auto": 349.0,
+          "buys": 712.0,
+          "mainDishes": 11.0,
+          "skuLevels": 178.0,
+          "maxGap": 8.0,
+          "homeGap": 7.0,
+          "noBuyAtHome": 7.0,
+          "walletUnits": 0.14,
+          "jarUnits": 3.48,
+          "vsAuto": 5.501,
+          "holdUnits": 26.9
+        },
+        "2880min": {
+          "lv": 120.0,
+          "net": 34795914.5,
+          "bills": 30253.0,
+          "promos": 17939.0,
+          "auto": 2403.0,
+          "buys": 1197.0,
+          "mainDishes": 14.0,
+          "skuLevels": 281.0,
+          "maxGap": 50.0,
+          "homeGap": 38.0,
+          "noBuyAtHome": 37.0,
+          "walletUnits": 0.8,
+          "jarUnits": 4.26,
+          "vsAuto": 4.601,
+          "holdUnits": 27.04
+        }
+      },
+      "qualifyingEvents": {
+        "firstStar": {
+          "n": 200,
+          "medianMin": 62.0
+        },
+        "branchMin": {
+          "n": 200,
+          "medianMin": 65.0
+        },
+        "lv48Min": {
+          "n": 200,
+          "medianMin": 260.0
+        },
+        "mongMin": {
+          "n": 200,
+          "medianMin": 1068.5
+        },
+        "seasonMin": {
+          "n": 200,
+          "medianMin": 1122.0
+        },
+        "first30minOverTen": {
+          "n": 0,
+          "medianMin": null
+        }
+      },
+      "p90GapMin": 42.1,
+      "lossPct": 0.45,
+      "holdCoverageAt48hPct": 25.175,
+      "holdOpenCoverageAt48hPct": 193.29
+    },
+    "active": {
+      "n": 200,
+      "medians": {
+        "60min": {
+          "lv": 32.0,
+          "net": 99126.0,
+          "bills": 431.0,
+          "promos": 282.0,
+          "auto": 0.0,
+          "buys": 162.0,
+          "mainDishes": 7.0,
+          "skuLevels": 73.0,
+          "maxGap": 3.0,
+          "homeGap": 1.0,
+          "noBuyAtHome": 0.0,
+          "walletUnits": 0.42,
+          "jarUnits": 3.48,
+          "vsAuto": 4.676
+        },
+        "180min": {
+          "lv": 44.0,
+          "net": 448414.5,
+          "bills": 1472.0,
+          "promos": 883.5,
+          "auto": 9.0,
+          "buys": 356.0,
+          "mainDishes": 8.0,
+          "skuLevels": 128.0,
+          "maxGap": 6.0,
+          "homeGap": 2.0,
+          "noBuyAtHome": 1.0,
+          "walletUnits": 0.1,
+          "jarUnits": 3.48,
+          "vsAuto": 5.346
+        },
+        "720min": {
+          "lv": 66.0,
+          "net": 3698201.5,
+          "bills": 6753.0,
+          "promos": 3997.0,
+          "auto": 84.0,
+          "buys": 748.0,
+          "mainDishes": 11.0,
+          "skuLevels": 180.0,
+          "maxGap": 8.0,
+          "homeGap": 7.0,
+          "noBuyAtHome": 6.0,
+          "walletUnits": 0.11,
+          "jarUnits": 3.48,
+          "vsAuto": 6.069,
+          "holdUnits": 26.61
+        },
+        "2880min": {
+          "lv": 120.0,
+          "net": 37119591.5,
+          "bills": 32666.5,
+          "promos": 22407.5,
+          "auto": 575.0,
+          "buys": 1201.0,
+          "mainDishes": 14.0,
+          "skuLevels": 283.0,
+          "maxGap": 49.0,
+          "homeGap": 41.0,
+          "noBuyAtHome": 40.0,
+          "walletUnits": 0.905,
+          "jarUnits": 4.38,
+          "vsAuto": 4.913,
+          "holdUnits": 28.39
+        }
+      },
+      "qualifyingEvents": {
+        "firstStar": {
+          "n": 200,
+          "medianMin": 58.0
+        },
+        "branchMin": {
+          "n": 200,
+          "medianMin": 65.0
+        },
+        "lv48Min": {
+          "n": 200,
+          "medianMin": 240.0
+        },
+        "mongMin": {
+          "n": 200,
+          "medianMin": 1026.0
+        },
+        "seasonMin": {
+          "n": 200,
+          "medianMin": 1068.5
+        },
+        "first30minOverTen": {
+          "n": 0,
+          "medianMin": null
+        }
+      },
+      "p90GapMin": 46.0,
+      "lossPct": 1.03,
+      "holdCoverageAt48hPct": 26.43,
+      "holdOpenCoverageAt48hPct": 203.515
+    }
+  },
+  "trajectories": 1000,
+  "pairedSensitivity": 1000,
+  "censorMinutes": 2880,
+  "notes": [
+    "Node gameplay opening trials use mock DOM, clock, audio and renderer. No browser or device tests included.",
+    "Minute-resolution operating model uses production price lists, income estimates and randomized service. No offline income in wallet figures.",
+    "Each sensitivity replay stops buying, opening sites and training at minute 180. Not counted as an extra trajectory.",
+    "Medians of event times are conditional on reaching the event before the 48-hour cutoff. Null means no route reached it.",
+    "Wallet units and jar units divide by the current-level item price used by the tip jar. Loss percentage counts waiting parties in Mong Kok."
+  ],
+  "opening": {
+    "driver": "Node gameplay pointer/gesture handlers, mock DOM/renderer/audio and simulated clock",
+    "attempted": 10,
+    "passed": 10,
+    "failed": [],
+    "median": {
+      "firstTeaSec": 15.3,
+      "finishSec": 101.405,
+      "seconds": 267.0,
+      "lv": 6.0,
+      "cash": 2134.5,
+      "hireAt": 8.0,
+      "orders": 0.0
+    },
+    "totals": {
+      "n": 150,
+      "reloads": 50,
+      "firstOnlyChecks": 2600
+    },
+    "actions": {
+      "seat": 150,
+      "wipe": 147,
+      "send": 198,
+      "cup": 20,
+      "bun": 10,
+      "press": 1213
+    },
+    "resolutions": {
+      "320×568": 4,
+      "390×844": 3,
+      "430×932": 3
+    },
+    "roles": {
+      "chef": 5,
+      "floor": 5
+    },
+    "ranges": {
+      "n": [
+        15,
+        15
+      ],
+      "seconds": [
+        261,
+        273.4
+      ],
+      "firstTeaSec": [
+        15.3,
+        15.3
+      ],
+      "finishSec": [
+        97.005,
+        105.805
+      ],
+      "hireAt": [
+        8,
+        8
+      ],
+      "lv": [
+        6,
+        6
+      ],
+      "cash": [
+        2077,
+        2171
+      ]
+    }
+  }
+}

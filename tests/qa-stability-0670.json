@@ -1,0 +1,163 @@
+{
+  "build": "0.67.0",
+  "method": "Node game code with mock DOM and temporary storage, simulated game seconds. No real player data, browser or mobile hardware.",
+  "pass": true,
+  "integration": [
+    {
+      "kind": "Node game handlers with synthetic saves",
+      "editions": [
+        {
+          "level": 48,
+          "tables": 4,
+          "groups": 2,
+          "originalFunds": true,
+          "source": "legacy-energy48 fixture"
+        }
+      ],
+      "reloads": 21,
+      "layoutCommits": 10,
+      "periods": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "branchVisits": 8,
+      "staff": {
+        "floor": 3,
+        "chefs": 3,
+        "limits": {
+          "total": 6,
+          "cooks": 3,
+          "floor": 3,
+          "kitchenHint": "已達基本上限",
+          "floorHint": "已達基本上限"
+        },
+        "live": 2,
+        "pending": 4,
+        "paidInitial": 2,
+        "elapsed": 17.5
+      },
+      "interruptedDraftGuards": [
+        "openNext",
+        "visit",
+        "importSaveCode"
+      ],
+      "conversion": "house > ship > house",
+      "branchPeriods": 4
+    },
+    {
+      "kind": "Node game handlers with synthetic saves",
+      "editions": [
+        {
+          "level": 48,
+          "tables": 4,
+          "groups": 2,
+          "originalFunds": true,
+          "source": "legacy-energy48 fixture"
+        },
+        {
+          "level": 50,
+          "tables": 8,
+          "groups": 8,
+          "originalFunds": true,
+          "source": "v0.64.0 fresh export"
+        },
+        {
+          "level": 50,
+          "tables": 8,
+          "groups": 8,
+          "originalFunds": true,
+          "source": "v0.66.0 fresh export"
+        }
+      ],
+      "reloads": 27,
+      "layoutCommits": 14,
+      "periods": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "branchVisits": 8,
+      "staff": {
+        "floor": 5,
+        "chefs": 2,
+        "limits": {
+          "total": 7,
+          "cooks": 2,
+          "floor": 5,
+          "kitchenHint": "已達基本上限",
+          "floorHint": "已達基本上限"
+        },
+        "live": 8,
+        "pending": 28,
+        "paidInitial": 8,
+        "elapsed": 26.5
+      },
+      "interruptedDraftGuards": [
+        "openNext",
+        "visit",
+        "importSaveCode"
+      ],
+      "conversion": "house > ship > house",
+      "branchPeriods": 4
+    }
+  ],
+  "pauseAndRetry": [
+    {
+      "pass": true,
+      "mode": "headless",
+      "stage": "late",
+      "tables": 4,
+      "groups": 3,
+      "pending": 9,
+      "paid": 3,
+      "switches": 8,
+      "reloads": 4,
+      "hiddenSeconds": 125,
+      "rollback": true,
+      "elapsed": 39.5
+    },
+    {
+      "pass": true,
+      "mode": "headless",
+      "stage": "top",
+      "tables": 8,
+      "groups": 8,
+      "pending": 28,
+      "paid": 8,
+      "switches": 8,
+      "reloads": 4,
+      "hiddenSeconds": 125,
+      "rollback": true,
+      "elapsed": 36.5
+    }
+  ],
+  "coverage": "Reload counts are successful export/import cycles. Period checks step across all four meal boundaries at home and at the branch. Quota errors were deliberately injected. Staff and shop levels are fixture values.",
+  "fix": "Before the guard, calling visit or importSaveCode directly during an edit could apply the draft to a different shop. The patch rejects both plus openNext and retains the original draft. Verified in both integration runs."
+}

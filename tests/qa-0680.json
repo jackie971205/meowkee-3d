@@ -1,0 +1,804 @@
+{
+  "version": "0.68.0",
+  "engine": "Node, game code and simulated clock. DOM, sound and renderer stubs. Discarded profiles.",
+  "checks": [
+    "shop-0660",
+    "speed 0 hand",
+    "crew-0650",
+    "speed 0 1",
+    "speed 2 hand",
+    "flyer-0650",
+    "speed 2 1",
+    "branch-0660",
+    "speed 6 hand",
+    "jar-0660 fresh",
+    "speed 6 1",
+    "flow-0660 88 top auto 180",
+    "jar-0660 late",
+    "goods-0660 late",
+    "flow-0660 88 top active 180",
+    "goods-0660 top",
+    "flow-0660 88 top semi 180",
+    "nav-0610",
+    "welcome-0480",
+    "cast-0580",
+    "verify-0600 daily late 411",
+    "verify-0600 replay late 411",
+    "verify-0600 sweep late 411",
+    "verify-0600 fullShelf late 411",
+    "market-0640 top",
+    "market-0640 late",
+    "hour0",
+    "growth-swap-0640 tests/legacy-energy48.json",
+    "carry-0660 41",
+    "carry-0660 42",
+    "books-0593",
+    "isolation-0680",
+    "frontage-0670",
+    "camera-0670"
+  ],
+  "firstHour": {
+    "lv": 29,
+    "t": 3600,
+    "bills": 355,
+    "cash": 1744.7026666666702,
+    "sales": 98670.20000000001,
+    "food": 22043.970000000012,
+    "rent": 1973.4039999999993,
+    "wages": 5041.153333333345,
+    "care": 385.53000000000026,
+    "net": 69226.14266666665,
+    "tables": 6,
+    "dishes": 7,
+    "economy": {
+      "spend": 89554,
+      "transactions": 125,
+      "bonus": 21562,
+      "auto": 1505,
+      "claimed": 6965,
+      "maxGap": 118.4,
+      "last": 3560.6,
+      "waitMoney": 1844.5,
+      "waitingSince": 0,
+      "current": 178.5,
+      "longest": 240,
+      "added": [
+        0,
+        5,
+        3,
+        20,
+        6,
+        7,
+        4,
+        2,
+        8,
+        9,
+        10,
+        26,
+        27,
+        15,
+        21,
+        16,
+        12,
+        23,
+        25,
+        31,
+        13,
+        28,
+        11
+      ],
+      "sources": {
+        "cards": 11112,
+        "start": 180,
+        "claims": 6965,
+        "market": 660,
+        "earned": 1505,
+        "collection": 1140
+      },
+      "claimCount": 32,
+      "menu": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "gap": 10.560000000026776
+    },
+    "flyers": {
+      "need": 11,
+      "held": true,
+      "period": 0,
+      "taps": 5,
+      "manual": 208,
+      "robot": 0,
+      "auto": 0,
+      "busy": false
+    }
+  },
+  "flow": [
+    {
+      "seed": 88,
+      "stage": "top",
+      "mode": "auto",
+      "duration": 180,
+      "lv": 120,
+      "tables": 8,
+      "cooks": 2,
+      "servers": 2,
+      "meal": "dinner",
+      "end": "breakfast",
+      "sales": 6543.88,
+      "rent": 130.88,
+      "food": 2211.62,
+      "care": 63.97,
+      "wages": 583.44,
+      "net": 4153.97,
+      "plates": 68,
+      "rep": -0.22,
+      "other": 600,
+      "perMinute": 1384.66,
+      "checks": 15,
+      "people": 36,
+      "waitingSeconds": 17.4,
+      "parties": {
+        "new": 10,
+        "left": 2,
+        "decline": 0,
+        "in": 14,
+        "oversize": 1
+      },
+      "diners": {
+        "new": 18,
+        "left": 4,
+        "decline": 0,
+        "in": 32,
+        "oversize": 6
+      },
+      "unseated": 2,
+      "lostTables": 0,
+      "lostDiners": 0,
+      "walkouts": 2,
+      "partial": 0,
+      "maxQueue": 6,
+      "queueSeconds": 66,
+      "avgQueue": 1.05,
+      "readySeconds": 56,
+      "ownerSeconds": 0,
+      "meanPots": 1.64,
+      "highPots": 6,
+      "rewarded": 0,
+      "premium": 0,
+      "flyers": {
+        "need": 7,
+        "held": true,
+        "period": 25,
+        "taps": 0,
+        "manual": 0,
+        "robot": 4,
+        "auto": 12.199999999999973,
+        "busy": false
+      },
+      "actions": {
+        "invites": 0,
+        "cook": 0,
+        "send": 0,
+        "boost": 0,
+        "staffBoost": 0,
+        "decisions": 0,
+        "miss": 0
+      },
+      "jobsDone": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 88,
+      "stage": "top",
+      "mode": "semi",
+      "duration": 180,
+      "lv": 120,
+      "tables": 8,
+      "cooks": 2,
+      "servers": 2,
+      "meal": "dinner",
+      "end": "breakfast",
+      "sales": 6543.88,
+      "rent": 130.88,
+      "food": 2211.62,
+      "care": 63.97,
+      "wages": 583.44,
+      "net": 4153.97,
+      "plates": 68,
+      "rep": -0.22,
+      "other": 600,
+      "perMinute": 1384.66,
+      "checks": 15,
+      "people": 36,
+      "waitingSeconds": 17.4,
+      "parties": {
+        "new": 10,
+        "left": 2,
+        "decline": 0,
+        "in": 14,
+        "oversize": 1
+      },
+      "diners": {
+        "new": 18,
+        "left": 4,
+        "decline": 0,
+        "in": 32,
+        "oversize": 6
+      },
+      "unseated": 2,
+      "lostTables": 0,
+      "lostDiners": 0,
+      "walkouts": 2,
+      "partial": 0,
+      "maxQueue": 6,
+      "queueSeconds": 66,
+      "avgQueue": 1.05,
+      "readySeconds": 56,
+      "ownerSeconds": 0,
+      "meanPots": 1.64,
+      "highPots": 6,
+      "rewarded": 0,
+      "premium": 0,
+      "flyers": {
+        "need": 7,
+        "held": true,
+        "period": 25,
+        "taps": 0,
+        "manual": 0,
+        "robot": 4,
+        "auto": 12.199999999999973,
+        "busy": false
+      },
+      "actions": {
+        "invites": 0,
+        "cook": 0,
+        "send": 0,
+        "boost": 0,
+        "staffBoost": 0,
+        "decisions": 0,
+        "miss": 0
+      },
+      "jobsDone": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 88,
+      "stage": "top",
+      "mode": "active",
+      "duration": 180,
+      "lv": 120,
+      "tables": 8,
+      "cooks": 2,
+      "servers": 2,
+      "meal": "dinner",
+      "end": "breakfast",
+      "sales": 8118.98,
+      "rent": 162.38,
+      "food": 2545.12,
+      "care": 70.98,
+      "wages": 583.44,
+      "net": 5672.06,
+      "plates": 82,
+      "rep": -0.1,
+      "other": 915,
+      "perMinute": 1890.69,
+      "checks": 21,
+      "people": 46,
+      "waitingSeconds": 17.05,
+      "parties": {
+        "new": 23,
+        "left": 2,
+        "decline": 0,
+        "in": 24,
+        "oversize": 0
+      },
+      "diners": {
+        "new": 39,
+        "left": 4,
+        "decline": 0,
+        "in": 47,
+        "oversize": 0
+      },
+      "unseated": 2,
+      "lostTables": 0,
+      "lostDiners": 0,
+      "walkouts": 2,
+      "partial": 0,
+      "maxQueue": 6,
+      "queueSeconds": 135,
+      "avgQueue": 2.23,
+      "readySeconds": 88,
+      "ownerSeconds": 0,
+      "meanPots": 2.09,
+      "highPots": 6,
+      "rewarded": 13,
+      "premium": 518.9100000000001,
+      "flyers": {
+        "need": 7,
+        "held": true,
+        "period": 25,
+        "taps": 0,
+        "manual": 20,
+        "robot": 1,
+        "auto": 25,
+        "busy": true
+      },
+      "actions": {
+        "invites": 140,
+        "cook": 0,
+        "send": 0,
+        "boost": 0,
+        "staffBoost": 0,
+        "decisions": 0,
+        "miss": 0
+      },
+      "jobsDone": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "offline": {
+    "legacy": {
+      "rate": 702,
+      "capacity": 84240,
+      "hours": 2,
+      "available": 424,
+      "last": 0,
+      "totalLast": 0,
+      "eligible": true,
+      "rateLevel": 1,
+      "capLevel": 1,
+      "rateCost": 16200,
+      "capCost": 16200,
+      "nextRate": 723.6,
+      "nextHours": 3,
+      "nextCapacity": 87750,
+      "rateGain": 2592,
+      "capGain": 3510
+    },
+    "rows": [
+      {
+        "lv": 1,
+        "tier": 1,
+        "total": 189.8,
+        "tips": 187,
+        "items": 3.163
+      },
+      {
+        "lv": 1,
+        "tier": 7,
+        "total": 330.8,
+        "tips": 314,
+        "items": 5.513
+      },
+      {
+        "lv": 6,
+        "tier": 1,
+        "total": 316.67,
+        "tips": 312,
+        "items": 3.167
+      },
+      {
+        "lv": 6,
+        "tier": 7,
+        "total": 551,
+        "tips": 523,
+        "items": 5.51
+      },
+      {
+        "lv": 12,
+        "tier": 1,
+        "total": 950,
+        "tips": 936,
+        "items": 3.167
+      },
+      {
+        "lv": 12,
+        "tier": 7,
+        "total": 1654,
+        "tips": 1570,
+        "items": 5.513
+      },
+      {
+        "lv": 18,
+        "tier": 1,
+        "total": 3213.33,
+        "tips": 3120,
+        "items": 3.213
+      },
+      {
+        "lv": 18,
+        "tier": 7,
+        "total": 5796,
+        "tips": 5236,
+        "items": 5.796
+      },
+      {
+        "lv": 24,
+        "tier": 1,
+        "total": 7768,
+        "tips": 7488,
+        "items": 3.237
+      },
+      {
+        "lv": 24,
+        "tier": 7,
+        "total": 14246,
+        "tips": 12566,
+        "items": 5.936
+      },
+      {
+        "lv": 30,
+        "tier": 1,
+        "total": 16183.33,
+        "tips": 15600,
+        "items": 3.237
+      },
+      {
+        "lv": 30,
+        "tier": 7,
+        "total": 29680,
+        "tips": 26180,
+        "items": 5.936
+      },
+      {
+        "lv": 40,
+        "tier": 1,
+        "total": 47514.68,
+        "tips": 46800,
+        "items": 3.168
+      },
+      {
+        "lv": 40,
+        "tier": 7,
+        "total": 82828.07,
+        "tips": 78540,
+        "items": 5.522
+      },
+      {
+        "lv": 48,
+        "tier": 1,
+        "total": 84954.68,
+        "tips": 84240,
+        "items": 3.146
+      },
+      {
+        "lv": 48,
+        "tier": 7,
+        "total": 145660.07,
+        "tips": 141372,
+        "items": 5.395
+      },
+      {
+        "lv": 60,
+        "tier": 1,
+        "total": 187914.68,
+        "tips": 187200,
+        "items": 3.132
+      },
+      {
+        "lv": 60,
+        "tier": 7,
+        "total": 318448.07,
+        "tips": 314160,
+        "items": 5.307
+      },
+      {
+        "lv": 80,
+        "tier": 1,
+        "total": 468714.68,
+        "tips": 468000,
+        "items": 3.125
+      },
+      {
+        "lv": 80,
+        "tier": 7,
+        "total": 789688.07,
+        "tips": 785400,
+        "items": 5.265
+      },
+      {
+        "lv": 120,
+        "tier": 1,
+        "total": 1404714.68,
+        "tips": 1404000,
+        "items": 3.122
+      },
+      {
+        "lv": 120,
+        "tier": 7,
+        "total": 2360488.07,
+        "tips": 2356200,
+        "items": 5.246
+      }
+    ],
+    "checkpoints": [
+      [
+        1,
+        831
+      ],
+      [
+        30,
+        24948
+      ],
+      [
+        120,
+        99792
+      ],
+      [
+        180,
+        103950
+      ],
+      [
+        360,
+        116424
+      ],
+      [
+        600,
+        133056
+      ],
+      [
+        719,
+        141302
+      ],
+      [
+        720,
+        141372
+      ],
+      [
+        900,
+        141372
+      ]
+    ]
+  },
+  "cook": [
+    {
+      "id": 0,
+      "staff": true,
+      "count": 2,
+      "time": 9.1,
+      "level": 1,
+      "chef": 2,
+      "stars": 2,
+      "equip": 1
+    },
+    {
+      "id": 0,
+      "staff": false,
+      "busy": false,
+      "count": 2,
+      "time": 3.6,
+      "grades": [
+        3,
+        3
+      ],
+      "quality": [
+        29,
+        29
+      ],
+      "incomePct": [
+        45,
+        45
+      ],
+      "equip": 1
+    },
+    {
+      "id": 2,
+      "staff": true,
+      "count": 2,
+      "time": 8.8,
+      "level": 1,
+      "chef": 2,
+      "stars": 2,
+      "equip": 1
+    },
+    {
+      "id": 2,
+      "staff": false,
+      "busy": false,
+      "count": 2,
+      "time": 3.8,
+      "grades": [
+        3,
+        3
+      ],
+      "quality": [
+        26,
+        26
+      ],
+      "incomePct": [
+        45,
+        45
+      ],
+      "equip": 1
+    },
+    {
+      "id": 6,
+      "staff": true,
+      "count": 2,
+      "time": 12.8,
+      "level": 1,
+      "chef": 2,
+      "stars": 2,
+      "equip": 1
+    },
+    {
+      "id": 6,
+      "staff": false,
+      "busy": false,
+      "count": 2,
+      "time": 5.4,
+      "grades": [
+        4,
+        4
+      ],
+      "quality": [
+        31,
+        31
+      ],
+      "incomePct": [
+        45,
+        45
+      ],
+      "equip": 1
+    }
+  ],
+  "stage67": {
+    "space": {
+      "trials": [
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          6,
+          5.4,
+          4
+        ],
+        [
+          8,
+          6.5,
+          5
+        ],
+        [
+          10,
+          7.6,
+          4
+        ],
+        [
+          12,
+          8.6,
+          6
+        ],
+        [
+          14,
+          9.7,
+          5
+        ],
+        [
+          16,
+          11.1,
+          7
+        ],
+        [
+          18,
+          11.8,
+          7
+        ]
+      ],
+      "amounts": {
+        "expansions": 7,
+        "plans": 43,
+        "seats": 2259,
+        "paths": 596,
+        "applied": 7,
+        "saves": 8
+      },
+      "controls": true
+    },
+    "live": [
+      {
+        "pass": true,
+        "mode": "headless",
+        "stage": "late",
+        "tables": 4,
+        "groups": 3,
+        "pending": 9,
+        "paid": 3,
+        "switches": 8,
+        "reloads": 4,
+        "hiddenSeconds": 125,
+        "rollback": true,
+        "elapsed": 39.5
+      },
+      {
+        "pass": true,
+        "mode": "headless",
+        "stage": "top",
+        "tables": 8,
+        "groups": 8,
+        "pending": 28,
+        "paid": 8,
+        "switches": 8,
+        "reloads": 4,
+        "hiddenSeconds": 125,
+        "rollback": true,
+        "elapsed": 36.5
+      }
+    ],
+    "dining": [
+      {
+        "count": 4,
+        "bills": 10,
+        "plates": 52,
+        "peak": 4,
+        "elapsed": 119.99999999999746,
+        "pieces": 5
+      },
+      {
+        "count": 8,
+        "bills": 13,
+        "plates": 69,
+        "peak": 8,
+        "elapsed": 119.99999999999746,
+        "pieces": 9
+      },
+      {
+        "count": 12,
+        "bills": 13,
+        "plates": 67,
+        "peak": 11,
+        "elapsed": 119.99999999999746,
+        "pieces": 13
+      },
+      {
+        "count": 16,
+        "bills": 20,
+        "plates": 82,
+        "peak": 16,
+        "elapsed": 119.99999999999746,
+        "pieces": 17
+      },
+      {
+        "count": 18,
+        "bills": 21,
+        "plates": 87,
+        "peak": 18,
+        "elapsed": 119.99999999999746,
+        "pieces": 19
+      }
+    ],
+    "camera": [
+      "camera-0670 [tables,w,h,serving,absX,top,bottom] [[16,320,568,false,0.8838,0.0933,-0.4071],[16,390,844,false,0.8859,0.0784,-0.3358],[16,430,932,false,0.8859,0.0783,-0.3353],[16,320,568,true,0.9028,0.1865,-0.3427],[16,390,844,true,0.9043,0.1563,-0.2825],[16,430,932,true,0.9044,0.1561,-0.2821],[18,320,568,false,0.828,0.0949,-0.3818],[18,390,844,false,0.8308,0.0797,-0.3152],[18,430,932,false,0.8309,0.0796,-0.3147],[18,320,568,true,0.8453,0.1882,-0.3158],[18,390,844,true,0.8476,0.1577,-0.2606],[18,430,932,true,0.8476,0.1575,-0.2602]]",
+      "camera-0670 resumed {\"bills\":13,\"plates\":88,\"elapsed\":119.99999999999746}"
+    ],
+    "frontage": [
+      "frontage-0670 [tier,edge,dessertZ,roastZ,walkerZ] [[0,4,5.076,5.076,11.85],[1,5.4,6.547,6.547,11.85],[2,6.5,7.702,7.702,11.85],[3,7.6,8.857,8.857,12.65],[4,8.6,9.877,9.877,13.65],[5,9.7,10.977,10.977,14.75],[6,11.1,12.377,12.377,16.15],[7,11.8,13.077,13.077,16.85]]"
+    ]
+  },
+  "browser": "Chrome. Native main menu. Gameplay ran with test-only CPU renderer on real scene meshes. Cloud browser could not create WebGL 2 context. No device or GPU tests. No player saves."
+}

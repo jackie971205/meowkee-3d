@@ -18,6 +18,10 @@ s=s.slice(0,i)+`
      m.onpointerdown(pt);advance(460);m.onpointerup({...pt,timeStamp:clock()});
      if(n()===2)ok(c().held400);
     }else press(m);
+    if(F.job?.k===2&&F.job.jobs.length>1){
+     ok(F.job.jobs.every(a=>a.station===F.job.j.station),'batch includes another station');
+     batches++
+    }
     continue
    }
   }
