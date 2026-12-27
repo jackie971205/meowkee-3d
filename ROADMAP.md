@@ -1,5 +1,14 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.71.1　慢慢歎　2026-12-27
+
+[開店與續玩](https://jackie971205.github.io/meowkee-3d/?v=0711) · [繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&v=0711) · [獨立試玩室](https://jackie971205.github.io/meowkee-3d/?v=0711#stages)
+
+- v0.69.8 至 v0.70.1 更新角色造型、動作、四市光影、廚房特效及窗外街景。
+- v0.71.0 至 v0.71.1 重製餐品及餐牌，改善燒味焦邊、扒類切面、雞翼油光及升級配料。枱上食物跟進食進度逐步減少，飲品液面下降，食完保留杯碟等候收拾。
+- 保留原有 GitHub Pages 網址、正式存檔鍵及獨立模擬樣本。用原本裝置、瀏覽器及瀏覽模式續玩。不同網域的瀏覽器存檔不會自動互通。
+- 發佈核對涵蓋資源引用、檔案雜湊及存檔鍵。今版未做遊玩、真機效能或實際舊檔回讀測試。待確認手機遠景辨識度及滿座時進食動態。
+
 ## v0.69.7　旺角開餐　2026-12-27
 
 [繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&fps=1&v=0697) · [16 枱 66 客](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=studio&counter=16&boss=1&auto=1&full=1&fps=1&v=0697)

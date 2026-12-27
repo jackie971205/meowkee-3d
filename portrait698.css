@@ -1,0 +1,2 @@
+/* Inline sticker drawings normally overflow. Only one cell of a cast sheet is visible. */
+svg.plate698 { overflow: hidden !important; pointer-events:none }
