@@ -1,5 +1,13 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.69.7　旺角開餐　2026-12-27
+
+[繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&fps=1&v=0697) · [16 枱 66 客](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=studio&counter=16&boss=1&auto=1&full=1&fps=1&v=0697)
+
+- 主角、廚師、樓面及普通貓客共用 28 點骨架、三段精度及營業動作。加入鏡頭復位、三種人物大小、四種畫質及 FPS 監察。沿用舊存檔，獨立試玩沿用 v0.68.0 公開模擬樣本。
+- 同鏡頭 16 枱滿座軟件 GLES 對照上版完整模型，602 → 176 次繪製，847,300 → 661,005 三角面。989 個程式模擬快照一致。
+- 未完成真機幀率、發熱及瀏覽器持續操作驗收。下一步核對手機觸控及繁忙交接遮擋，改善啟動及緩衝記憶體。
+
 ## v0.68.0　喵記新裝　2026-12-26
 
 [開店與續玩](https://jackie971205.github.io/meowkee-3d/?v=0680) · [獨立新局](https://jackie971205.github.io/meowkee-3d/?v=0680#new) · [試玩室](https://jackie971205.github.io/meowkee-3d/?v=0680#stages) · [16 枱混搭](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&room=studio&counter=16&boss=1&auto=1&v=0680)
