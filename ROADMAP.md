@@ -1,5 +1,12 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.74.0　趁熱上枱　2026-12-28
+
+[主目錄](https://jackie971205.github.io/meowkee-3d/?v=0740) · [開店練習](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0740)
+
+- 修復送餐延遲、繁忙時拖客帶位、批量連按及人物走位。新店 Lv.30 起長按、Lv.60 起間歇宣傳，轉市可預約一組。舊存檔及已解鎖能力保留。
+- 7 次瀏覽器開局，10 局模擬新手、50 次存取。人多時仍可能局部重疊，未驗證真機。
+
 ## v0.73.3　五區共煮　2026-12-28
 
 [繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&v=0733) · [試用共用廚房](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&counter=12&crew=48&room=zones&boss=1&auto=1&v=0733)
