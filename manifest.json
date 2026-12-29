@@ -11,7 +11,7 @@
   "print420-4f6cfaa23faa.webp": "4f6cfaa23faa7b5ea1bb19ced0fb16819332777c",
   "fallback-0130-9808f858693b.js": "9808f858693b9d4f56f5afc0d571396b18b645f6",
   "staff-0420-b59c5783f32c.js": "b59c5783f32c242126e96ec9b2ad44cadd50e547",
-  "index.html": "414f8847ae65a41f04ff46b5efd103209d4ec94f",
+  "index.html": "58bf310a004e2b594fd741671414649d5ca707bf",
   "tests/owner-0130.cjs": "1ed3181b423e54602165bea8f60dd0706585e823",
   "tests/hero-0140.cjs": "600a46897f1697642e501f7dcce0f82c60d72a02",
   "tests/model-0150.cjs": "22d30dd37321315e79a32f1e4051ddbdfcfdfa1c",
@@ -26,7 +26,7 @@
   "tests/economy-0270.cjs": "22a0dbc786c9dc94e585f797dfaac3ad123fc785",
   "tests/ventures-0280.cjs": "6ce96964bbaea01f09bd761d6b5595931411fa67",
   "tests/locale-0300.cjs": "62f0dc752dfdd6409f21db3817437860d308f7f1",
-  "ROADMAP.md": "764d024c6c41abe8d97d08327d4906d0400fab09",
+  "ROADMAP.md": "e577c4391b3a53bbc72f764a6de3d708ea30e629",
   "AGENTS.md": "b3b2bfd36f4bd0392c9b84e8fd116fab0b85aba1",
   "tests/opening-0330.cjs": "2fd7d265632233dd2167846dcb18e5a117062a1f",
   "tests/coach-0310.cjs": "37ca433703022496ca68acafc8fcc517a6402606",
@@ -209,5 +209,11 @@
   "portrait698-3.webp": "1da3960d4caaf0598e36b4b7dc6c9a8dae61b68a",
   "portrait698.css": "d26e1e632ad23e36d846fa8d2121acbfee4e2c34",
   "restaurant-0711-b6ec4afaa408.js": "b6ec4afaa40895c1f9b61384299100faafa40767",
-  "start-0711-444c2514b209.js": "444c2514b209c8b7cbda2226f3b38468f81737fb"
+  "start-0711-444c2514b209.js": "444c2514b209c8b7cbda2226f3b38468f81737fb",
+  "restaurant-0733-399fdeb612bc.js": "399fdeb612bcb689f4ab628582d6fc29ec5a1e53",
+  "dispatch-0733-547a8a47ca20.js": "547a8a47ca20618f7c63391c6a5fd39fbb3d2568",
+  "enamel-0721-189b4b1bb0c8.js": "189b4b1bb0c89e8f9969a3ad082332029ffc0e44",
+  "enamel-0733-fd66543871c0.css": "fd66543871c0e8f999118646a1c162fe43cc5986",
+  "start-0733-88522f536fc3.js": "88522f536fc37510ad4ecafa3abd9f158ed01dc8",
+  "staff-0733-731d3057ebf2.js": "731d3057ebf2159b8c8b8400de6e2223caf45278"
 }

@@ -1,5 +1,12 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.73.3　五區共煮　2026-12-28
+
+[繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&v=0733) · [試用共用廚房](https://jackie971205.github.io/meowkee-3d/?play=story&school=profit&counter=12&crew=48&room=zones&boss=1&auto=1&v=0733)
+
+- 同步餐牌、招聘、成長指引、五區工作位、買斷聘請、共享招牌配方及廚神招待。保留原存檔與舊設備折抵。獨立試玩不寫入正式存檔。
+- 16 枱測試 3 增至 4 廚，32 組有 26 組限時淨利提高。後期現金過剩及新手齊餐節奏待跟進。未測 iPhone 真機。
+
 ## v0.71.1　慢慢歎　2026-12-27
 
 [開店與續玩](https://jackie971205.github.io/meowkee-3d/?v=0711) · [繼續經營](https://jackie971205.github.io/meowkee-3d/?play=story&v=0711) · [獨立試玩室](https://jackie971205.github.io/meowkee-3d/?v=0711#stages)
