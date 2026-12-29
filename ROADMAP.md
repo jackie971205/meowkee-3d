@@ -1,5 +1,12 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.77.0　茶記好生意　2026-12-29
+
+[主目錄](https://jackie971205.github.io/meowkee-3d/?v=0770) · [開店練習](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0770)
+
+- 同步角色畫質、店長手帳、自動存檔、商店兩步升級、裝飾收藏及自動配菜。保留舊存檔鍵、商品級數及已領獎記錄。
+- 5 次瀏覽器開張，其中 3 次降低繪製頻率。36 場四市引擎測試，另有 6 對首小時測試。個別路線盈利會有波動，高階消費節奏及手機真機表現仍待驗證。
+
 ## v0.74.0　趁熱上枱　2026-12-28
 
 [主目錄](https://jackie971205.github.io/meowkee-3d/?v=0740) · [開店練習](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0740)
