@@ -1,0 +1,103 @@
+/* 喵記｜借出餐口做唯一嘅送餐位。細圖，大觸控區。 */
+html body #work170 #pass350 button:not([hidden]){
+ --diam591:35px;min-width:44px;min-height:44px;width:44px;height:44px;box-sizing:border-box;line-height:1
+}
+html body #work170 #pass350 button[data-art591=small] b{
+ position:relative;background:#fff8e5;border:2px solid #ffda80;border-radius:50%;
+ box-shadow:0 0 0 1px #764420ab,0 2px 3px #592e1a4d
+}
+html body #work170 #pass350 button b[data-n540]::after{
+ content:attr(data-n540);position:absolute;right:-6px;bottom:-5px;border:1px solid #fff4cc;border-radius:10px;
+ background:#115746;color:white;padding:1px 4px;font:800 12px/1.1 system-ui;letter-spacing:-.4px
+}
+html body #work170 #pass350 button:not(.held200):active b{transform:scale(.94)}
+html body #work170 #pass350 small{display:none!important}
+html body.quiet312 #mk-tickets button.mk-order.act792:not([hidden]){
+ position:absolute;display:grid;place-items:center;box-sizing:border-box;width:44px;min-width:44px;height:44px;
+ transform:translate(-50%,-100%);padding:0;overflow:visible;border:0;box-shadow:none;
+ background:none;animation:none;pointer-events:auto;touch-action:manipulation
+}
+html body #mk-tickets button.act792::before,html body #mk-tickets button.act792::after{display:none}
+html body #mk-tickets button.act792 svg{
+ display:block;box-sizing:border-box;width:29px;height:29px;padding:2px;pointer-events:none;
+ background:#17584b;box-shadow:0 1px 4px #43221166;border:1.5px solid #fff3ca;border-radius:50%
+}
+html body #mk-tickets button.pay792 svg{background:#fff7da;border-color:#a45a20}
+html body #work170 button.compact792.cloth210:not([hidden]){background:transparent;padding:0;min-width:44px;width:44px;height:44px;border:0;box-shadow:none}
+html body #work170 button.compact792.cloth210 i{scale:.78;animation:none}
+html body #work170 button.compact792.cloth210:not(:active) span{display:none}
+html body #work170 #line782:not([hidden]){
+ gap:3px;padding:2px 3px;border-radius:15px;background:#103f35ed;border:1px solid #eece86;
+ box-shadow:0 2px 4px #31150536;bottom:calc(var(--b72,8px) + var(--dock72,64px) + 65px)
+}
+html body #work170 #line782 button.ticket782{width:clamp(44px,12.5vw,54px);min-width:44px;flex:none;padding-inline:1px}
+html body #line782 .ticket782 b{font-size:15px;line-height:18px}
+html body #line782 .ticket782 small{font-size:12px}
+html body #work170 #line782 button:is(#counter782,#flip782){padding:0 2px}
+html body #work170 #line782[data-small=true]{border-radius:19px;padding:0 3px}
+html body:has(#line782:not([hidden])) :is(#mk-front,#door731[data-kind=bank],#work170 #call200[data-task=lead]){display:none!important}
+html body #work170 #kitchen330 #rail400 #more330{min-width:55px;gap:4px;padding:4px 6px;background:#155b4c;border-radius:15px}
+html body #work170[data-training=no] #kitchen330 #rail400 #more330 span{display:none}
+html body #work170 #kitchen330 #rail400 #more330 b{background:#ffde91;border-radius:10px;font-size:13px}
+html body #hot790 button:not(#learn791):not([hidden]){height:44px;width:44px;border-radius:50%;padding:0}
+html body #hot790 button:not(#learn791):enabled:not(.first791) span:not(.cue791){display:none}
+html body #hot790 button:not(#learn791):disabled .em790{width:22px;height:22px}
+html body #hot790 button:not(#learn791):disabled span{font-size:11px;line-height:1}
+html body.quiet312.brief697 #invite560#invite560#invite560:not([hidden]){
+ width:94px;height:48px;min-height:46px;gap:3px;padding:3px 5px 8px;border-radius:18px;
+ bottom:calc(var(--b72) + var(--dock72) + 9px)!important;box-shadow:0 2px 0 #91361a,0 3px 6px #59290836
+}
+html body.quiet312.brief697 #invite560#invite560 svg{max-width:27px;max-height:27px}
+html body.quiet312.brief697 #invite560#invite560 b{font-size:14px}
+html body #guide731[data-paper731=fold] .fold731{width:44px;height:44px;min-width:44px;animation:none}
+html body.brief697:has(#guide731[data-paper731=fold]:not([hidden])) #fps697{left:max(64px,env(safe-area-inset-left) + 58px)}
+@media(max-height:620px){html body #work170 #line782:not([hidden]){bottom:calc(var(--b72,8px) + var(--dock72,64px) + 60px)}}
+html body.quiet312 #hud697 #actions697 .go72-more330{
+ min-width:65px;padding:0 7px;gap:4px;border-radius:16px
+}
+html body #hud697 #actions697 .go72-more330 b{display:none}
+html body #hud697 #actions697 .go72-more330 svg{width:23px;height:23px}
+html body #hud697 #actions697 .go72-more330 em{min-width:23px;line-height:23px;font-size:13px}
+html body.quiet312.brief697 #invite560#invite560#invite560:not([hidden]){width:101px}
+/* Keep the numerator fully clear of the progress track. */
+html body.brief697 #invite560#invite560 .inviteCopy650{display:grid;align-content:center;row-gap:0;gap:0;transform:translateY(-1px)}
+html body.brief697 #invite560#invite560 .inviteCopy650 b{font-size:13px;line-height:15px}
+html body.brief697 #invite560#invite560 .inviteCopy650 small{font-size:12px;line-height:13px;padding:0;margin:0}
+html body.brief697 #invite560#invite560 progress{height:5px;bottom:4px}
+html body #work170 #pass350 button b[data-n540]::after{right:-4px}
+html body #work170 #pass350 button[data-art591=small] b::before{
+ content:'';position:absolute;width:12px;height:2px;background:#9c5b2c;left:50%;margin-left:-6px;bottom:-4px;border-radius:2px
+}
+/* At 320 px the overflow row would cover the first customers. Move
+   both lanes together. The two shortcuts share the top right corner. */
+@media(min-width:312px) and (max-width:355px) and (min-height:530px) and (max-height:635px){
+ html body #work170:has(#pass350:not([hidden])>button:nth-child(8):not([hidden])) :is(#pass350 button,button.light390):not([hidden]){translate:0 -30px}
+ html body:has(#pass350:not([hidden])>button:nth-child(8):not([hidden])) #hot790:not([hidden]){flex-direction:row}
+ html body:has(#guide731:not([data-paper731=fold]):not([hidden])) #hot790:not([hidden]){visibility:hidden}
+}
+html body.quiet312 #hud697 #actions697 .go72-more330 .sign72{display:block;flex:none;width:21px;height:21px}
+@media(max-width:355px) and (max-height:635px) and (orientation:portrait){
+ html body.brief697:has(#pass350:not([hidden])>button:nth-child(8):not([hidden])) #toast#toast#toast.show{
+  box-sizing:border-box;left:calc(50% - 25px)!important;max-width:calc(100vw - 168px)!important;
+  padding:5px 8px;white-space:normal;text-align:center;font-size:12px;line-height:15px
+ }
+}
+
+html body #mk-tickets .target65,html body #mk-tickets .target65.two122{
+ width:34px;height:34px;box-sizing:border-box;background:#48dca023;color:#0d523c;
+ border:2px solid #f8ffed;outline:2px solid #119361;box-shadow:0 0 7px 3px #38de9999;
+ font:900 13px/1 system-ui;text-shadow:0 1px 2px #fff;pointer-events:none
+}
+html body #mk-tickets .target65.two122{background:#e4ffdae0}
+html body #mk-tickets .target65.over210{border-color:#fffddc;outline-color:#008858;box-shadow:0 0 8px 5px #69ff9eaa;background:#fff9c787}
+html body #mk-tickets .target65.over210:not(.two122)::after{content:'✓';font-size:19px}
+/* The scene already paints a light on the tabletop. Use its projected DOM
+   handle for the small confirmation mark only. Retain legacy tap indicators. */
+html body #mk-tickets .target65.floor792:is(.two122,.over210){
+ width:22px;height:22px;border-width:1px;outline:0;box-shadow:0 1px 4px #1361435e;background:#e2ffdd;
+ color:#075b41;font-size:12px
+}
+html body #mk-tickets .target65.floor792:not(.two122):not(.over210){visibility:hidden}
+html body #mk-tickets .target65.floor792.over210:not(.two122)::after{font-size:15px}
+html body #mk-tickets.picking123 .target65{pointer-events:auto}
+html body #mk-tickets .float65{width:40px;height:40px;box-shadow:0 3px 7px #35262940;background:#fff7e5df;border:2px solid #ffdf96}

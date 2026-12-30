@@ -1,0 +1,145 @@
+/* 旺角老闆天賦 • lacquer, brass & fired tiles */
+html body #biz60.paper790[open]{display:block!important;width:min(438px,calc(100vw - 18px))!important;max-width:100%!important;max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - env(safe-area-inset-bottom))!important;height:fit-content!important;min-height:0!important;margin:auto!important;inset:0!important;overflow-y:auto!important;overflow-x:hidden;padding:0!important;border-radius:25px!important;border:2px solid #ffeab5!important;background:#fff8e7!important;box-shadow:0 14px 50px #27160269,0 0 0 3px #114c43!important;color:#573826;scrollbar-width:none}
+#biz60.paper790::backdrop{background:#142b35aa}
+html body #biz60.paper790>header{position:sticky;top:0;z-index:5;display:flex!important;align-items:center;gap:9px;padding:7px 12px 9px!important;background:#12584e!important;color:#ffefbe!important;border:0!important;box-shadow:0 3px #dcb06b!important;min-height:0!important}
+html body #biz60.paper790>header b{font:bold 21px/1.25 'Noto Serif TC','PingFang HK',serif!important;letter-spacing:2px;color:#fff3c4!important;flex:0 0 auto!important}
+html body #biz60.paper790>header small{color:#f0e4bf;font-size:12px}
+html body #biz60.paper790>header button[data-route]{margin:0 0 0 auto!important;background:#fff4d8!important;min-height:39px!important;color:#154f45!important;min-width:64px!important;width:auto!important}
+html body #biz60 .tree790{--color:#9f3e25;--light:#ffdec5;padding:12px 14px 13px;font:600 15px/1.36 system-ui,"PingFang HK","Noto Sans CJK TC",sans-serif;letter-spacing:.1px;color:#553523;box-sizing:border-box;background:radial-gradient(ellipse at 50% 12%,#fffaec,#f8edd0);text-align:left}
+#biz60 .tree790.track1,#biz60 .tree790 .route1{--color:#0c6357;--light:#cff2de}
+#biz60 .tree790.track2,#biz60 .tree790 .route2{--color:#78421a;--light:#ffe89d}
+#biz60 .tree790 .route0{--color:#9f3e25;--light:#ffdec5}
+html body #biz60 .tree790 *{box-sizing:border-box;min-width:0}
+html body #biz60 .tree790 :is(b,span,strong,small,i,h3){margin:0;letter-spacing:normal;line-height:1.35;color:inherit;font-size:inherit;font-weight:inherit;text-align:inherit}
+html body #biz60 .tree790 b{font-weight:850}
+html body #biz60 .tree790 small{font-size:12px;color:#765740;display:block}
+#biz60 .tree790 .em790,#hot790 .em790{display:inline-block;width:23px;height:23px;vertical-align:middle;margin:0 3px 1px 0;flex:none}
+html body #biz60 .tree790 button{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;flex:0 1 auto;padding:6px 9px;min-width:0;width:auto;height:auto;min-height:42px;font-family:inherit;font-size:14px;font-weight:820;letter-spacing:0;line-height:1.18;color:#523625;background:#fffcf1;box-shadow:0 2px 0 #c7a974;border:1px solid #dfc595;border-radius:14px;margin:0;text-align:center;touch-action:manipulation;outline-offset:-3px;-webkit-tap-highlight-color:transparent}
+html body #biz60 .tree790 button:disabled{opacity:.58;filter:none;cursor:default}
+html body #biz60 .tree790 button:enabled:active{transform:translateY(2px) scale(.98);box-shadow:none}
+#biz60 .tree790 :is(.title790,.quick790,.pair790,.line790,.cta790,.quest790,.spell790,.hint790>div){display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body #biz60 .tree790 h3{text-align:left;margin:10px 0 6px;color:#115547;font-size:18px;font-weight:860}
+html body #biz60 .tree790 button.link790{background:none;color:#106352;border:none;box-shadow:none;padding:3px;min-height:34px}
+html body #biz60 .tree790 .title790{justify-content:space-between;position:relative}
+html body #biz60 .tree790 .title790>span{font-size:14px}
+html body #biz60 .tree790 .title790>strong{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:6px 14px;color:#fff4c8;background:#19574a;border-radius:23px;border:1px solid #f9cb7e;box-shadow:0 0 0 2px #1e5748;font-size:17px;font-weight:900;white-space:nowrap}
+html body #biz60 .tree790 .title790 .light790{min-height:36px;min-width:60px;font-size:14px}
+html body #biz60 .tree790 .fork790{height:12px;position:relative;margin:0 16.3%}
+#biz60 .tree790 .fork790:before,#biz60 .tree790 .fork790:after{content:"";position:absolute;bottom:0;height:5px;border:2px solid #c79953;border-bottom:0;left:0;right:0;border-radius:9px 9px 0 0}
+#biz60 .tree790 .fork790:after{height:12px;left:50%;width:0;border-width:0 0 0 2px}
+#biz60 .tree790 .paths790{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+html body #biz60 .tree790 button.cat790{color:var(--color);display:flex;flex-direction:column;gap:0;padding:2px 1px 6px;background:linear-gradient(160deg,#fffcf0,var(--light));border-radius:23px 23px 15px 15px;box-shadow:0 2px 0 #be985e4d;border:1.5px solid #d6b883;isolation:isolate}
+html body #biz60 .tree790 button.cat790[aria-pressed=true]{border-color:var(--color);box-shadow:inset 0 0 0 2px #fff6d9,0 0 0 2px var(--color),0 4px 0 #92642b4d}
+#biz60 .tree790 button.cat790[aria-pressed=true]::before{content:"✓";background:var(--color);position:absolute;top:2px;right:3px;border-radius:50%;width:21px;height:21px;font-size:14px;line-height:21px;color:#fff9e4;z-index:1}
+html body #biz60 .tree790 .cat790 i{display:block;position:relative;width:clamp(56px,20vw,86px);aspect-ratio:1;margin:0 auto 3px;overflow:hidden;border-radius:45%;background:radial-gradient(circle at 50% 55%,#fff4ba 0 49%,#dfad4f66 51% 54%,transparent 56%)}
+#biz60 .tree790 .cat790 i::before{position:absolute;content:"";inset:0;background:url('./tart781.webp') center bottom / contain no-repeat}
+#biz60 .tree790 .cat790 i.face0::before{background-image:url('./tiger781.webp')}
+#biz60 .tree790 .cat790 i.face2::before{background-image:url('./portrait750-0.webp');background-size:1680% 1260%;background-position:6.56% .1%;filter:drop-shadow(0 1px 1px #94562255)}
+html body #biz60 .tree790 .cat790 b{font-size:17px;font-weight:900}
+html body #biz60 .tree790 .cat790 span{font-size:14px;line-height:1.5}
+#biz60 .tree790 .rail790{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin:13px 0 4px;isolation:isolate}
+#biz60 .tree790 .rail790:before{position:absolute;content:"";height:4px;top:15px;left:10%;right:10%;background:#d5b77f;z-index:-1}
+html body #biz60 .tree790 button.dot790{background:none;color:#745638;padding:0;border:0;box-shadow:none;flex-direction:column;gap:3px}
+html body #biz60 .tree790 button.dot790 i{display:block;line-height:30px;height:33px;width:33px;border-radius:50%;background:#fff9e9;border:2px solid #dbc18f;font-size:14px;font-style:normal;font-weight:900}
+html body #biz60 .tree790 button.lit i{background:var(--color);color:#fff5ce;border-color:var(--color)}
+html body #biz60 .tree790 button.soon i{background:#ffdc75;color:#763916;border-color:#dd9433}
+html body #biz60 .tree790 button.picked790 i{box-shadow:0 0 0 2px #ffffed,0 0 0 4px var(--color)}
+html body #biz60 .tree790 .gift790{text-align:center;color:var(--color);font-size:14px;line-height:1.4;min-height:25px;padding:3px 0 4px;font-weight:800}
+#biz60 .tree790 .calc790{background:#fffdf3;border:1px solid #e1c69c;border-radius:15px;display:grid;grid-template-columns:1.21fr .9fr 1fr;align-items:center;text-align:right;padding:1px 12px 8px;line-height:1.6;margin-top:4px}
+html body #biz60 .tree790 .calc790 span{text-align:left;font-size:14px}
+html body #biz60 .tree790 .calc790 b{font-weight:600;font-variant-numeric:tabular-nums}
+html body #biz60 .tree790 .calc790 strong{color:#08715c;font-weight:900}
+html body #biz60 .tree790 .calc790 button{justify-self:start;text-decoration:underline;text-underline-offset:3px;padding:0}
+#biz60 .tree790 .cta790{margin-top:10px}
+html body #biz60 .tree790 .cta790 button,#biz60 .tree790 .hint790 button{flex:1;font-size:16px;min-height:47px}
+html body #biz60 .tree790 button.go790{color:#fff7d6;background:linear-gradient(#27806c,#0d6254);box-shadow:0 3px 0 #0d453b,inset 0 1px #64b697;border:1px solid #0e5b4e}
+html body #biz60 .tree790 button.light790{background:linear-gradient(#fff3bf,#ffdf87);color:#6e4219;box-shadow:0 2px 0 #d09943;border-color:#e5bb5d}
+html body #biz60 .tree790 button.dark790{color:#fff6d6;background:#246554;border:0;box-shadow:0 2px 0 #14352c}
+#biz60 .tree790 .hint790{padding:10px 0 7px;text-align:center;font-size:13px;color:#704825;line-height:1.45}
+#biz60 .tree790 .hint790>div{margin-top:12px}
+#biz60 .tree790 .spell790{padding:9px 9px;color:#fff8d5;background:#164f46;border-radius:16px;gap:5px}
+html body #biz60 .tree790 .spell790 b{font-size:16px}
+html body #biz60 .tree790 .spell790 .em790{width:30px;height:30px}
+html body #biz60 .tree790 .spell790 span{flex:1;font-size:12px;text-align:left}
+html body #biz60 .tree790 .spell790 small{margin-top:2px;color:white}
+html body #biz60 .tree790 button.tag790{min-height:37px;font-size:13px;padding:5px 7px;color:#6b420e;background:#ffdf8e;opacity:1}
+#biz60 .tree790 .quick790{margin-top:8px;gap:6px}
+html body #biz60 .tree790 button.set790{flex:1 1 auto;box-shadow:none;background:#fff9e8;padding:3px 6px;color:#70401d;border-style:dashed}
+#biz60 .tree790 .quest790{justify-content:center;flex-wrap:wrap}
+#biz60 .tree790 .quest790:not(:empty){margin-top:9px}
+#biz60 .tree790 .line790{justify-content:space-between;min-height:62px;padding:8px 0;border-bottom:1px dashed #cbab76;font-size:14px}
+#biz60 .tree790 .line790>div{flex:1}
+#biz60 .tree790 .line790>b{flex:none}
+#biz60 .tree790 .line790>span{flex:1;text-align:right}
+#biz60 .tree790 .pair790>div{width:50%;text-align:center;border-radius:15px;color:#fff6d4;background:#1e594a;padding:7px}
+html body #biz60 .tree790 .pair790 button{min-height:33px;width:100%;margin-top:6px}
+#biz60 .tree790 .explain790{margin:12px 0 5px;line-height:1.6;font-weight:530}
+html body #hot790:not([hidden]){position:fixed;display:flex;flex-direction:column;right:max(env(safe-area-inset-right),8px);top:calc(max(6px,env(safe-area-inset-top)) + 61px);z-index:151;gap:7px;pointer-events:none}
+html body:has(dialog[open],#upgradePanel.show,#card.show,#mk-chain.show,#decorPanel.show) #hot790,html body:not(.brief697):has(#mk-layout.lesson340) #hot790,#hot790[hidden]{display:none!important}
+html body #hot790 button:not([hidden]){width:48px;min-width:44px;height:53px;padding:1px 0;display:grid;justify-items:center;align-content:center;border:2px solid #ffe7ae;border-radius:17px;background:#145749;color:#fff2c8;box-shadow:0 2px 5px #38210676;pointer-events:auto;font:850 12px/1.04 system-ui;touch-action:manipulation}
+html body #hot790 .em790{width:30px;height:30px;margin:0}
+html body #hot790 button:disabled{background:#3a4245;color:white;opacity:.91}
+html body #hot790 button:disabled.lit49{background:#99441e;border-color:#ffdb57;color:#fff}
+@media(max-height:730px),(max-width:355px){
+ html body #biz60 .tree790{padding:7px 9px 10px}
+ html body #biz60 .tree790 .cat790 i{width:52px}
+ html body #biz60 .tree790 .cat790 b{font-size:15px}
+ html body #biz60 .tree790 .rail790{margin-top:7px}
+ html body #biz60 .tree790 .calc790{font-size:14px}
+ html body #biz60 .tree790 .cta790{margin-top:6px}
+ html body #biz60 .tree790 .spell790 .em790{width:23px;height:23px}
+ html body #biz60 .tree790 .spell790 b{font-size:14px}
+ html body #biz60 .tree790 .spell790 span{font-size:11px}
+ html body #biz60 .tree790 .title790>strong{font-size:15px;padding:5px 8px}
+ html body #biz60 .tree790 .hint790{padding:7px 0 4px}
+ html body #biz60 .tree790 button.set790{font-size:13px}
+}
+html body #biz60 .tree790 .cat790 i.face2::before{background-position:6.8% 0}
+html body #biz60 .tree790 .pair790>div{min-width:0}
+html body #biz60 .tree790 .calc790 button.link790{min-height:37px}
+html body #biz60 .tree790 .hint790>div{margin-top:16px}
+html body #biz60 .tree790 .title790 .light790,html body #biz60 .tree790 .title790 .link790{min-height:42px}
+html body #biz60 .tree790 button.go790:enabled{box-shadow:0 3px #073d33,inset 0 1px #6eb590}
+/* 0.79.1 · stamped milestones, receipt and first-cast prompt */
+html body #biz60 .tree790 .rail790 {grid-template-columns:repeat(6,minmax(0,1fr));margin-top:10px}
+html body #biz60 .tree790 .rail790:before{left:8%;right:8%;height:3px}
+html body #biz60 .tree790 button.dot790 {font-size:13px;min-height:49px;touch-action:manipulation}
+html body #biz60 .tree790 button.half791 i{border-radius:11px;border-color:#b78230;outline:1px solid #dca950;outline-offset:2px;font-size:15px}
+html body #biz60 .tree790 button.half791:after{content:"✦";position:absolute;right:5%;top:-9px;color:#de8a13;font-size:18px;line-height:18px;text-shadow:1px 1px 0 #fff8de,-1px -1px 0 #fff8de}
+html body #biz60 .tree790 .gift790{margin:6px 0;min-height:24px;font-size:13px;line-height:1.5;padding:1px 2px}
+html body #biz60 .tree790 .gift790 b{background:var(--light);color:var(--color);padding:2px 7px;border-radius:9px;white-space:nowrap}
+html body #biz60 .tree790 .calc790{grid-template-columns:1.52fr .88fr 1fr;padding-bottom:0;box-shadow:inset 0 2px 2px #6f43110a;overflow:hidden}
+html body #biz60 .tree790 .calc790 .example791{display:grid;grid-template-columns:1.52fr .88fr 1fr;grid-column:1/-1;align-items:center;border-top:1px dashed #d8b983;margin:8px -12px 0;padding:9px 12px;background:#fff4d6;font-size:14px;line-height:1.4}
+html body #biz60 .tree790 .example791 span{font-size:12px;font-weight:800;color:#79522d}
+html body #biz60 .tree790 .time791,html body #biz60 .tree790 .coach791{display:flex;align-items:center;text-align:left;justify-content:center;gap:4px;font-size:13px}
+html body #biz60 .tree790 .time791{font-weight:750;color:#79512f;margin:6px 0 2px}
+html body #biz60 .tree790 .time791 svg{width:18px;height:18px}
+html body #biz60 .tree790 .time791 b{color:#99501d}
+html body #biz60 .tree790 .coach791{margin:8px 0 4px;line-height:1.25;color:#744221}
+html body #biz60 .tree790 .coach791 button.link790{margin-left:auto;min-width:40px;padding:0}
+html body #biz60 .tree790 .coach791 span{font-weight:850}
+html body #biz60 .tree790 .cta790 button.aim791{outline:2px solid #c17726;outline-offset:1px;background:#ffd470;color:#672d13}
+html body #biz60 .tree790 .feedback791{color:#11594b;font-weight:850}
+html body #hot790 #learn791:not([hidden]),html body #hot790 button.chance791:enabled{background:#76391e;border-color:#ffd558;color:#fff5b9;box-shadow:inset 0 0 0 1px #b16918,0 0 0 2px #fff6c9,0 1px 7px #944710}
+html body #hot790 button.chance791:enabled::before{content:"✦";position:absolute;top:-11px;right:-3px;color:#ffd558;font-size:23px;text-shadow:0 1px 2px #7e4212}
+html body #hot790 button {position:relative}
+html body #hot790 #learn791 span {font-size:24px;color:#ffdb77;line-height:1.05}
+html body #hot790 .cue791{position:absolute;right:calc(100% + 10px);top:14px;font:800 12px/1.2 system-ui;color:#67401d;padding:6px 9px;background:#ffedb5;border-radius:10px;box-shadow:0 2px 4px #6e38083b;pointer-events:none;white-space:nowrap}
+html body #hot790 .cue791:after{content:"";position:absolute;right:-4px;top:8px;width:9px;height:9px;background:#ffedb5;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes stamp791{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes glow791{0%,100%{transform:scale(1)}40%{transform:scale(1.075)}}
+ html body #biz60 .tree790 .feedback791{animation:stamp791 .23s ease-out}
+ html body #hot790 button.chance791:enabled,html body #hot790 #learn791:not([hidden]),html body #hot790 button.first791{animation:glow791 .64s ease-out 2}
+ html body #hot790 button.lit49{animation:glow791 .26s ease-out}
+}
+@media(max-height:750px),(max-width:355px){
+ html body #biz60 .tree790 .rail790{margin-top:6px}
+ html body #biz60 .tree790 button.dot790{font-size:12px}
+ html body #biz60 .tree790 button.dot790 i{height:29px;width:29px;line-height:26px;font-size:13px}
+ html body #biz60 .tree790 .gift790{font-size:12px;margin:3px 0}
+ html body #biz60 .tree790 .calc790{font-size:13px;padding:0 8px}
+ html body #biz60 .tree790 .calc790 .example791{margin:5px -8px 0;padding:6px 8px;font-size:13px}
+ html body #biz60 .tree790 .example791 span{font-size:11px}
+ html body #biz60 .tree790 .time791{font-size:12px}
+}

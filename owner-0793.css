@@ -1,0 +1,69 @@
+/* v0.79.3 • 喵記手帳 */
+html body #biz60.paper790 .unified793{
+ padding:7px 14px 12px; font-size:15px; font-variant-numeric:tabular-nums; text-align:left;
+ background:linear-gradient(90deg,#95591c08 1px,transparent 1px) 0 0 / 22px 22px,linear-gradient(#95591c08 1px,transparent 1px) 0 0 / 22px 22px,#fff6e2;
+}
+#biz60.paper790 .unified793 :is(.bar793,.goal793,.note793,.power793>div,.level793,.save793,.actions793,.foldTabs793){display:flex;align-items:center;gap:7px}
+html body #biz60.paper790 .bar793{justify-content:space-between;margin:0 0 7px;font-size:14px;position:relative;min-height:42px}
+html body #biz60.paper790 .bar793 strong{background:#175949;color:#fff2c0;padding:5px 11px;border:1px solid #aa7839;border-radius:22px;font-size:16px;white-space:nowrap;font-weight:820;position:absolute;left:50%;transform:translateX(-50%)}
+html body #biz60.paper790 .unified793 .plain793{box-shadow:none;background:none;color:#135c51;min-height:40px;border:0;padding:4px}
+html body #biz60.paper790 .cat790 i{width:clamp(54px,9dvh,78px);margin:0 auto}
+html body #biz60.paper790 .cat790 span{font-weight:730;font-size:14px}
+html body #biz60.paper790 .unified793 .dot790{min-height:50px;font-size:13px}
+html body #biz60.paper790 .goal793{margin:6px 0 0;justify-content:center;padding:7px 6px;color:var(--color);background:var(--light);border-radius:12px;min-height:42px;font-size:14px}
+html body #biz60.paper790 .goal793 b{white-space:nowrap;border-right:1px solid #78573555;padding:0 8px 0 1px}
+html body #biz60.paper790 .unified793 :is(.stat793,.example791){display:grid;align-items:center;grid-template-columns:1.15fr .78fr 1fr;gap:2px;font-size:14px;padding:8px 2px}
+html body #biz60.paper790 .unified793 :is(.stat793,.example791) b{text-align:right}
+html body #biz60.paper790 .unified793 :is(.stat793,.example791) strong{font-weight:850;color:#12634f;text-align:right}
+html body #biz60.paper790 .actions793 button{flex:1 1 0;min-height:44px;font-size:16px}
+html body #biz60.paper790 .unified793 .note793{justify-content:center;text-align:center;min-height:35px;font-size:13px;color:#735030;font-weight:690;padding:5px 0 3px}
+html body #biz60.paper790 .unified793 .coach791{min-height:38px;margin:3px 0}
+html body #biz60.paper790 .power793{background:#fffef8;border:1px solid #dcba80;border-radius:16px;padding:7px 12px 9px;box-shadow:0 2px 0 #dcba8055}
+html body #biz60.paper790 .power793>div{gap:4px;min-height:36px;line-height:1.22}
+html body #biz60.paper790 .power793>div:first-child>b:first-of-type{color:var(--color);font-size:17px}
+html body #biz60.paper790 .power793>div:first-child span{font-size:13px;color:#775336;text-align:center}
+html body #biz60.paper790 .power793 :is(button,.mark793){margin-left:auto;white-space:nowrap;padding:4px 8px;font-size:13px}
+html body #biz60.paper790 .power793 .mark793{color:var(--color);background:var(--light);border-radius:9px}
+html body #biz60.paper790 .power793 small{font-size:14px;color:#4e3b28;padding-left:30px}
+html body #biz60.paper790 .power793 .timing793{margin-top:6px;border-top:1px dashed #d8bf97;padding-top:4px;font-size:14px;color:#854415;min-height:31px}
+html body #biz60.paper790 .timing793 b{margin-left:auto;white-space:nowrap}
+html body #biz60.paper790 .belt793{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+html body #biz60.paper790 .belt793 :is(button,.empty793){display:flex;align-items:center;justify-content:center;padding:5px;border-radius:14px;min-height:44px;font-size:14px}
+html body #biz60.paper790 .belt793 .empty793{background:#eddbb864;border:1px dashed #c3a577;color:#765538}
+html body #biz60.paper790 .belt793 .in793{border:1.5px solid var(--color);color:var(--color);background:var(--light)}
+html body #biz60.paper790 .swap793 button{border:2px solid #b36018;background:#ffdf89}
+html body #biz60.paper790 .foldTabs793{justify-content:space-evenly;gap:0;margin-top:7px;border-top:1px dashed #d6b88b}
+html body #biz60.paper790 .foldTabs793 button{flex:1 1 0}
+html body #biz60.paper790 .foldTabs793 button:after{content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-4px 0 0 4px}
+html body #biz60.paper790 .foldTabs793 button[aria-expanded=true]:after{transform:rotate(225deg);margin:4px 0 0 4px}
+html body #biz60.paper790 .fold793{padding:9px 11px;background:#fffdf5;border-radius:13px;line-height:1.5;font-size:14px}
+html body #biz60.paper790 .fold793 .stat793{padding:4px 0}
+html body #biz60.paper790 .fold793 .stat793:first-child b:first-child{text-align:left}
+html body #biz60.paper790 .fold793 .level793{padding:6px 0;border-top:1px dashed #d8bc95}
+html body #biz60.paper790 .fold793 .level793 b{flex:none;min-width:52px;color:var(--color)}
+html body #biz60.paper790 .fold793 p{font-size:14px;line-height:1.55;margin:9px 0}
+html body #biz60.paper790 .fold793 small{font-size:13px;line-height:1.45}
+html body #biz60.paper790 .fold793 .save793{justify-content:space-between;border-bottom:1px dashed #dcc296;padding:8px 0;gap:5px}
+html body #biz60.paper790 .save793 div{margin-right:auto}
+html body #biz60.paper790 .save793 button{flex:none}
+html body #biz60.paper790 .fold793 .actions793{margin:10px 0}
+html body #biz60.paper790 :is(.fold793,.tasks793) button{font-size:14px}
+html body #biz60.paper790 .confirm793{padding:16px;background:#fffdf4;border:1px solid #cdb381;border-radius:18px;line-height:1.45}
+html body #biz60.paper790 .confirm793 .actions793{margin-top:17px}
+html body #biz60.paper790 .tasks793{margin-top:6px}
+html body #biz60.paper790 .unified793 button:focus-visible{outline:3px solid #196d95}
+html body #hot790 button.lit49:disabled span{font-size:12px;color:#fff8d5;white-space:nowrap}
+@media(max-width:370px),(max-height:730px){
+ html body #biz60.paper790 .unified793{padding:4px 8px 7px}
+ html body #biz60.paper790 .unified793 .cat790 i{width:48px}
+ html body #biz60.paper790 .bar793 strong{font-size:14px;padding:4px 6px}
+ html body #biz60.paper790 .power793{padding:4px 7px 7px}
+ html body #biz60.paper790 .power793>div:first-child>b:first-of-type{font-size:15px}
+ html body #biz60.paper790 .power793 small{font-size:13px;padding-left:5px}
+ html body #biz60.paper790 .power793 .mark793{font-size:12px;padding:4px}
+ html body #biz60.paper790 .power793 .timing793{font-size:13px}
+ html body #biz60.paper790 .power793 .em790{width:20px;height:20px;margin-right:0}
+ html body #biz60.paper790 .belt793 button{gap:1px;padding:3px;font-size:13px}
+ html body #biz60.paper790 .belt793 small{font-size:12px}
+ html body #biz60.paper790 .goal793{min-height:34px;font-size:13px}
+}

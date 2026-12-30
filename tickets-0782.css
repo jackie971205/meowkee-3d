@@ -1,0 +1,31 @@
+/* Handheld tickets share the existing lower control band. */
+#line782,#line782 *{box-sizing:border-box}
+body #work170 #line782{position:fixed;bottom:calc(var(--b72,8px) + var(--dock72,64px) + 80px);left:max(9px,env(safe-area-inset-left),50% - 312px);z-index:19;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 18px - env(safe-area-inset-right) - env(safe-area-inset-left));padding:3px;border:1.5px solid #e8be7b;border-radius:15px;background:#123e36ed;box-shadow:0 2px 0 #683f2ee3,0 4px 9px #382a1850;pointer-events:auto;font:800 14px/1.1 var(--mk-font,system-ui);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html body #work170 #line782[hidden],html body #line782 [hidden],body:has(dialog[open],#upgradePanel.show,#cue552:not([hidden]),#card.show) #line782,body.mk-editing #line782{display:none!important}
+html body #line782 button{color:#fff7d4;flex:none;display:flex;position:relative;justify-content:center;align-items:center;flex-direction:column;gap:3px;min-width:44px;height:44px;min-height:44px;padding:0 4px;border:none;border-radius:9px;font:inherit;background:none;box-shadow:none;touch-action:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;overflow:visible;line-height:1;letter-spacing:0}
+html body #line782 button.ticket782{flex:0 1 76px;min-width:57px;width:clamp(57px,19vw,82px);padding:0 3px;background:linear-gradient(180deg,#fffcf0 0 57%,#ffebbe 57%);border:1px solid #fff6d9;color:#15493e;box-shadow:inset 0 -2px 0 #e0aa63;cursor:grab;gap:1px}
+#line782 .ticket782:before,#line782 .ticket782:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;top:calc(57% - 3px);background:#1a4137}#line782 .ticket782:before{left:-4px}#line782 .ticket782:after{right:-4px}
+#line782 .ticket782 b{font-size:18px;font-variant-numeric:tabular-nums;line-height:21px}#line782 b i{font-size:13px;font-style:normal;margin-left:1px}
+#line782 .ticket782 small{font-size:13px;line-height:16px;color:#874419;font-weight:800}
+#line782 #count782,#line782 #page782{font-size:12px;font-weight:700;color:#ffdb8d;white-space:nowrap}
+#line782[data-full=true] #count782{color:#ffd5bf}
+#line782 #flip782 b{font-size:21px;line-height:14px;font-weight:850}
+#line782 #counter782 b{font-size:13px;color:#fff7d4}#line782 #counter782 b:after{content:"⌄";margin-left:2px;font-size:12px}#line782[data-small=true] #counter782 b:after{content:"⌃"}
+html body #line782 .ticket782[data-hurry=yes]{color:#9a351c;background:linear-gradient(#fff1d8 57%,#ffbb8c 57%)}
+html body #line782 .ticket782.active782{background:#ffdc73;transform:translateY(-3px);box-shadow:inset 0 -2px #dd8a3a}
+html body:has(#line782:not([hidden])) #door731{bottom:calc(var(--b72) + var(--dock72) + 139px)}
+body:has(#line782:not([hidden])) #door731[data-kind=seat],body:has(#line782:not([hidden])) #door731[data-kind=tables],body:has(#line782:not([hidden])[data-small=false]) #mk-front{display:none!important}
+body #work170.drag210 #line782{opacity:.45}
+body #work170.drag210 .seat210[data-fit=no]{opacity:.22;transform:translate(-50%,-50%) scale(.65)}
+body #work170.drag210 .seat210[data-fit=extra]{border-color:#a9f4c7;background:#237553;color:white}
+body #work170.drag210 .seat210.over210{background:#ffe284;color:#432817}
+@media(max-height:680px){body #work170 #line782{bottom:calc(var(--b72,8px) + var(--dock72,64px) + 70px)}}
+@media(max-width:363px){body #work170 #line782{gap:3px}html body #line782 button.ticket782{width:clamp(58px,22vw,72px)}}
+@media(orientation:landscape) and (max-height:540px){body #work170 #line782{bottom:calc(var(--b72,8px) + var(--dock72,64px) + 7px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 260px)}html body #line782 button.ticket782{min-width:52px;flex-basis:65px}html body:has(#line782:not([hidden])) #door731{bottom:calc(var(--b72) + var(--dock72) + 75px)}}
+/* Tickets take over the floating receive prompt when expanded only. */
+body #line782:not([hidden])[data-small=false] ~ #call200[data-task="lead"],body #work170:has(#line782:not([hidden])[data-small=false]) #call200[data-task="lead"]{display:none!important}
+body #line782:not([hidden])[data-small=false] #counter782 b{font-size:14px}
+body #work170.drag210 #line782[data-hold]{opacity:.86}
+body #work170.drag210 #line782[data-hold] button:not(.active782){opacity:.46}
+details.terms733 > summary{padding:5px 2px;cursor:pointer;touch-action:manipulation}
+details.terms733 > div{padding:6px 5px 4px;text-align:left;font-weight:500;line-height:1.65}

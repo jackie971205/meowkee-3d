@@ -1,5 +1,12 @@
 # 喵記茶餐廳 3D 開發路線圖
 
+## v0.79.3　老闆天賦　2026-12-29
+
+[主目錄](https://jackie971205.github.io/meowkee-3d/?v=0793) · [新手配點](https://jackie971205.github.io/meowkee-3d/?play=story&school=first791&lang=hk&v=0793) · [滿級配點](https://jackie971205.github.io/meowkee-3d/?play=story&school=mastery&lang=hk&v=0793)
+
+- 同步動態主頁、雙主角、分組等位、精簡送餐及三派天賦。天賦、技能、收藏配搭合併。保留原冷卻，收緊金邊。改善培養折扣、名額及小費記錄。沿用原存檔鍵。
+- 版本驗收共 248 對引擎模擬及 25 組舊檔。滿級半手動策略出招每四分鐘平均 6.31 → 5.63 次，淨利 −1.23%。離隊組數增加，真機效能及長期平衡待驗證。
+
 ## v0.77.0　茶記好生意　2026-12-29
 
 [主目錄](https://jackie971205.github.io/meowkee-3d/?v=0770) · [開店練習](https://jackie971205.github.io/meowkee-3d/?play=story&school=solo&v=0770)
